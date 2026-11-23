@@ -3,7 +3,7 @@
 **Product:** CampusZen  
 **Type:** Student-focused social media web application  
 **Inspiration:** X-style social networking, adapted for college students  
-**Status:** MVP complete (September 2026)  
+**Status:** MVP complete (September 2026); V1 largely shipped (November 2026)  
 **Primary goal:** Build a focused social platform where students can discover people, share thoughts, and interact around student life, technology, academics, and campus culture.
 
 ---
@@ -727,19 +727,26 @@ The complete core social loop must work without manual database intervention.
 - [x] Avatar and cover image uploads
 - [x] Bookmarks and pinned posts
 - [x] Hashtags with trending
-- [x] College system
+- [x] College system (expanded: self-service join/leave, "Active now" presence, delegated college moderation)
 - [x] User suggestions
-- [x] SSE real-time notifications
+- [x] SSE real-time notifications + Web Push
 - [x] Guest access with blur
+- [x] Ranked "For you" feed (`/posts/ranked`)
+- [x] Real-time 1:1 direct messages (typing indicators, read receipts, unread counts)
+- [x] Achievement ladder (9 badge tiers) + daily posting streaks
+- [x] Per-device sessions (list / revoke / sign out other devices)
+- [x] DPDP compliance (age gate, one-shot DOB, consent ledger, guardian consent for 13–17)
+- [x] Cosmetic profile perks (accents, themes, handle styles; Pro values admin-granted) + custom links
+- [x] Admin moderation suite (broadcasts, restrict/ban, account standing, hidden-post restore, Pro grant)
+- [x] Articles (long-form), anonymous hub posts, interest Hub, post views + author analytics, blue-tick verification
 
 ---
 
 # 23. Explicitly Out of MVP
 
-The following should NOT be required for the first release:
+The following were not required for the first release (several shipped since — marked):
 
-- Direct messages
-- Group chats
+- Group chats (1:1 direct messages shipped post-MVP)
 - Communities
 - Voice chat
 - Video calls
@@ -748,12 +755,12 @@ The following should NOT be required for the first release:
 - Events
 - Virtual currency
 - Marketplace
-- Premium subscriptions
-- Complex recommendation algorithms
+- Premium subscriptions (cosmetic profile perks exist but are admin-granted only; nothing is sold)
+- Complex recommendation algorithms (the ranked "For you" feed is a simple engagement + recency score with a diversity cap)
 - AI features
 - Advanced college verification
 - Advanced media editing
-- Advanced analytics
+- Advanced analytics (basic post impressions + author overview shipped)
 - Realtime WebSocket notifications (SSE + Web Push are shipped instead)
 
 ---
@@ -796,7 +803,7 @@ The following should NOT be required for the first release:
 >
 > ---
 >
-> ### V1 — Rich Student Social Platform (partially complete)
+> ### V1 — Rich Student Social Platform (largely complete, November 2026)
 >
 > **Goal:** Make CampusZen useful enough for regular daily student usage.
 >
@@ -805,13 +812,17 @@ The following should NOT be required for the first release:
 > SSE realtime + Web Push, avatar/cover uploads, pinned posts,
 > private accounts + follow requests, admin dashboard, appeals,
 > articles (long-form), anonymous hub posts, post views + analytics,
-> blue-tick verification (merit-based, 50+ posts or 100+ followers).
+> blue-tick verification (merit-based, 50+ posts or 100+ followers),
+> ranked "For you" feed, real-time 1:1 DMs, achievement ladder + streaks,
+> college join/leave + "Active now" + delegated college moderation,
+> cosmetic profile perks + custom links, per-device sessions,
+> DPDP consent (DOB, guardian flow, consent ledger).
 >
-> Remaining:
-> - Improved feed ranking
-> - College information pages (expanded)
-> - Profile customization
-> - Better notifications
+> The V1 remainder has also shipped: improved feed ranking (ranked For you),
+> expanded college pages, profile customization, better notifications
+> (mention, badge unlock, admin broadcast, college kick/ban).
+>
+> V1 is functionally complete. Remaining ideas moved into V2/V3 or Future Exploration.
 >
 > ---
 >
@@ -832,23 +843,23 @@ The following should NOT be required for the first release:
 >
 > ---
 >
-> ### V3 — Realtime Campus Platform
+> ### V3 — Realtime Campus Platform (partially shipped)
 >
 > **Goal:** Expand CampusZen into a broader student communication platform.
 >
-> - Direct messages
-> - Group chats
-> - Realtime messaging
-> - Typing indicators
-> - Online status
-> - Read receipts
-> - Voice/video communication
-> - Short-form video / Clips
-> - Events
-> - Event discovery
-> - Student creator profiles
-> - Advanced notifications
-> - More powerful discovery and recommendation systems
+> - [x] Direct messages (1:1, realtime over SSE)
+> - [x] Realtime messaging
+> - [x] Typing indicators
+> - [x] Online status (college "Active now" presence strip)
+> - [x] Read receipts
+> - [ ] Group chats
+> - [ ] Voice/video communication
+> - [ ] Short-form video / Clips
+> - [ ] Events
+> - [ ] Event discovery
+> - [ ] Student creator profiles
+> - [ ] Advanced notifications
+> - [ ] More powerful discovery and recommendation systems
 >
 > ---
 >
@@ -857,16 +868,16 @@ The following should NOT be required for the first release:
 > Features to consider only after the core product has strong usage:
 >
 > - Virtual currency
-> - Rewards and badges
-> - Gamification
 > - Student marketplace
-> - Premium features
+> - Premium tiers (cosmetic perks exist but are admin-granted only)
 > - Campus-specific services
 > - Career networking
 > - Internship opportunities
 > - AI-powered discovery
 > - Mobile applications
 > - International student communities
+>
+> (Gamification and badges shipped: achievement ladder + daily streaks, November 2026.)
 
 ---
 
