@@ -58,8 +58,25 @@ const capsBody = z.object({
   moderatePosts: z.boolean().optional(),
 });
 
+const requestBody = z.object({
+  name: z.string().trim().min(3, "Enter your college's full name").max(120),
+  city: z.string().trim().max(80).optional(),
+  note: z.string().trim().max(300).optional(),
+});
+
 // order matters: "/" before "/:slug"
 router.get("/", limiter, optionalAuth, validate(listQuery, "query"), collegeController.search);
+
+// A college that isn't listed yet — queued for the admin console, which is
+// the only place a College can be created now. Must stay above "/:slug".
+router.post(
+  "/requests",
+  modLimiter,
+  protect,
+  validate(requestBody),
+  collegeController.requestCollege,
+);
+
 router.get("/:slug", limiter, optionalAuth, validate(slugParam, "params"), collegeController.getBySlug);
 router.get("/:slug/members", limiter, optionalAuth, validate(slugParam, "params"), validate(pageQuery, "query"), collegeController.listMembers);
 router.get("/:slug/posts", limiter, optionalAuth, validate(slugParam, "params"), validate(pageQuery, "query"), collegeController.listPosts);

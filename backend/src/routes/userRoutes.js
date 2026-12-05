@@ -22,6 +22,10 @@ const updateMeSchema = z.object({
   fullName: z.string().trim().min(2).max(50).optional(),
   bio: z.string().trim().max(160).nullable().optional(),
   college: z.string().trim().max(100).nullable().optional(),
+  // Canonical membership: a slug chosen from the directory. A bare `college`
+  // name is still accepted here only so the service can answer with a clear
+  // "pick from the list" error instead of silently dropping the write.
+  collegeSlug: z.string().trim().toLowerCase().min(1).max(80).regex(/^[a-z0-9-]+$/).nullable().optional(),
   course: z.string().trim().max(100).nullable().optional(),
   academicYear: z.enum(["1st Year", "2nd Year", "3rd Year", "4th Year", "5th Year", "Graduated"]).nullable().optional(),
   avatarUrl: z.string().url().nullable().optional().or(z.literal("").transform(() => null)),

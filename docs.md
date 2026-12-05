@@ -256,6 +256,7 @@ campus-zen/
 │   │   │   ├── Otp.js              # TTL-indexed OTPs (verify / reset / guardian)
 │   │   │   ├── College.js
 │   │   │   ├── CollegeAdmin.js     # Delegated in-college moderation (kick/ban/moderatePosts caps)
+│   │   │   ├── CollegeRequest.js   # Missing-college requests (admin-reviewed; approval creates the College)
 │   │   │   ├── Conversation.js     # 1:1 DM thread (2 participants, participantKey, unreadCounts)
 │   │   │   ├── Message.js          # DM messages (readAt, soft-deletedAt)
 │   │   │   ├── Session.js          # Per-device signed-in sessions (sid claim, rotation, theft detection)
@@ -462,6 +463,8 @@ bun run dev
 |--------|---------|-------------|
 | `dev` | `node --watch src/server.js` | Start dev server with auto-reload |
 | `start` | `node src/server.js` | Start production server |
+| `college:report` | `node scripts/college-report.js` | Read-only duplicate-college report (writes JSON to `scripts/out/`) |
+| `college:merge` | `node scripts/college-merge.js` | Merge duplicate colleges (dry run by default; `--exact`, `--map=a:b`, `--apply`) |
 
 > Note: `package.json` still lists a `seed` script (`node src/utils/seed.js`), but the seed file no longer exists — the script fails. Database seeding was intentionally removed (commit `6429bda`).
 
@@ -601,6 +604,7 @@ api.listColleges(params)
 api.getCollegeMembers(slug, params)
 api.getCollegePosts(slug, params)
 api.claimCollege(slug) / api.unclaimCollege(slug) // Join / leave my college
+api.requestCollege({ name, city?, note? }) // Ask for a college that isn't listed
 api.getCollegeMyCaps(slug)
 api.getCollegeActiveNow(slug)
 api.getCollegeAdmins(slug) / addCollegeAdmin(slug, username) / updateCollegeAdminCaps(slug, userId, caps) / removeCollegeAdmin(slug, userId)
@@ -620,6 +624,7 @@ api.adminVerifications(params) / adminReviewVerification(id, payload) / adminSet
 api.adminHiddenPosts(params) / adminRestorePost(id)
 api.adminDeletePost(id)
 api.adminSuspendUser(id, reason) / adminUnsuspendUser(id)
+api.adminCollegeRequests(params) / adminReviewCollegeRequest(id, { status })
 
 // Verification (blue tick)
 api.getVerificationStatus() / api.requestVerification(payload)
@@ -944,6 +949,8 @@ Signup requires `dob` (13+; under-13 rejected; 13–17 additionally requires `gu
 
 College pages have their own moderation layer separate from `/admin`: the platform owner grants scoped caps (`kick`, `ban`, `moderatePosts`) to joined users via `CollegeAdmin` docs (DB re-checked per request — no caps in the JWT). Colleges also self-manage membership: `POST/DELETE /api/colleges/:slug/claim` (join/leave).
 
+Membership is **canonical**: a college is only ever set from a `College` slug picked in the directory (`CollegePicker`), never from typed free text. `PATCH /api/users/me` takes `collegeSlug` and copies the display name from the doc (a bare `college` write returns `COLLEGE_PICKER_REQUIRED`; an unknown slug returns `COLLEGE_NOT_FOUND`), and signup requires a valid `collegeSlug`. `collegeService.resolveCollege(slug)` follows `College.aliases`, so legacy URLs and old stored slugs still resolve after a merge, and `/c/<alias>` redirects to the canonical page. The only way a new `College` doc is created is an admin approving a `POST /api/colleges/requests` entry; `ensureCollege` is otherwise confined to backfill/migration. Duplicate cleanup: `bun run college:report` (read-only) then `bun run college:merge` (`--exact` for identical names, `--map=alias:canonical` for owner-approved pairs, `--apply` to write).
+
 #### Other Services
 
 | Service | Responsibility |
@@ -1200,6 +1207,13 @@ http://localhost:4000/api
 
 Admin routes are also guarded by `requireTrustedOrigin` (see Middleware) since the `adminToken` cookie carries no CSRF token.
 
+### College Request Endpoints (admin)
+
+| Method | Endpoint | Auth | Description |
+|--------|----------|------|-------------|
+| `GET` | `/admin/college-requests?status=` | Admin | Missing-college queue (`pending`/`approved`/`rejected`/`all`) |
+| `PATCH` | `/admin/college-requests/:id` | Admin | Approve (creates the college) or reject (`{ status, note? }`) |
+
 ### Hashtag Endpoints
 
 | Method | Endpoint | Auth | Description |
@@ -1219,6 +1233,7 @@ Admin routes are also guarded by `requireTrustedOrigin` (see Middleware) since t
 | `GET` | `/colleges/:slug/my-caps` | Optional | Viewer's moderation caps for this college |
 | `POST` | `/colleges/:slug/claim` | Yes | Join my college |
 | `DELETE` | `/colleges/:slug/claim` | Yes | Leave my college |
+| `POST` | `/colleges/requests` | Yes | Request a college that isn't listed (admin-reviewed; never creates one directly) |
 | `GET` | `/colleges/:slug/admins` | Owner | List college admins |
 | `POST` | `/colleges/:slug/admins` | Owner | Grant college admin (`{ username }`) |
 | `PATCH` | `/colleges/:slug/admins/:userId` | Owner | Set caps (`{ kick?, ban?, moderatePosts? }`) |
@@ -1330,8 +1345,9 @@ Refresh tokens rotate on **every** refresh, per session. A presented token match
 | `Appeal` | `appeals` | Report appeals (upheld/rejected) |
 | `PushSubscription` | `pushsubscriptions` | Web Push VAPID subscriptions |
 | `Otp` | `otps` | One-time passwords (TTL index; types: verify / reset / guardian) |
-| `College` | `colleges` | Colleges (slug, members, posts) |
+| `College` | `colleges` | Colleges (canonical slug, `aliases` from merged duplicates, `shortName`, members, posts) |
 | `CollegeAdmin` | `collegeadmins` | Delegated in-college moderation roles (`kick`/`ban`/`moderatePosts` caps) |
+| `CollegeRequest` | `collegerequests` | Student requests for a missing college (`pending`/`approved`/`rejected`, reviewer + `collegeSlug`) |
 | `Conversation` | `conversations` | 1:1 DM threads (exactly 2 participants, `participantKey` unique, `unreadCounts`) |
 | `Message` | `messages` | DM messages (`readAt`, soft-delete `deletedAt`) |
 | `Session` | `sessions` | Per-device signed-in sessions (`sid` JWT claim, rotation, theft detection; TTL on `expiresAt`) |
@@ -1378,6 +1394,10 @@ Refresh tokens rotate on **every** refresh, per session. A presented token match
 | Conversation | `participants + lastMessageAt` | Compound |
 | Message | `conversation + createdAt` | Compound |
 | CollegeAdmin | `collegeSlug + user` | Unique |
+| College | `aliases` | Multikey (legacy slugs resolve to the canonical doc) |
+| CollegeRequest | `slug + status` | Compound (dedupe pending requests) |
+| CollegeRequest | `status + createdAt` | Compound (review queue) |
+| CollegeRequest | `requestedBy + status` | Compound (per-user pending cap) |
 | VerificationRequest | `user + status + createdAt` | Compound |
 | VerificationRequest | `status + createdAt` | Compound |
 

@@ -13,7 +13,7 @@ import {
   Users,
   UserPlus,
 } from "lucide-react";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -37,6 +37,7 @@ const CAP_LABEL = {
 
 export default function CollegePage() {
   const { slug } = useParams();
+  const router = useRouter();
   const [college, setCollege] = useState(null);
   const [tab, setTab] = useState("members");
   const [members, setMembers] = useState([]);
@@ -54,6 +55,12 @@ export default function CollegePage() {
   const isMember = Boolean(me?.collegeSlug && me.collegeSlug === slug);
   // { role: "guest" | "user" | "admin" | "owner", caps } — null until resolved.
   const [caps, setCaps] = useState(null);
+  // A merged college keeps its old slug as an alias on the canonical doc.
+  useEffect(() => {
+    if (college?.canonicalSlug && slug && college.canonicalSlug !== slug) {
+      router.replace(`/c/${college.canonicalSlug}`);
+    }
+  }, [college, slug, router]);
   // Live "online now" for this college — REST initial, then SSE events.
   const [active, setActive] = useState(null);
   const capsRole = caps?.role || null;

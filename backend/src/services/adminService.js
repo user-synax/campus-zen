@@ -1,6 +1,7 @@
 import { Report } from "../models/Report.js";
 import { Appeal } from "../models/Appeal.js";
 import { VerificationRequest } from "../models/VerificationRequest.js";
+import { collegeRequestService } from "./collegeRequestService.js";
 import { Post } from "../models/Post.js";
 import { User, ACCOUNT_STATUSES } from "../models/User.js";
 import { Comment } from "../models/Comment.js";
@@ -852,6 +853,16 @@ export const adminService = {
       await Notification.create({ recipient: appeal.appellant, actor: appeal.appellant, type: "appeal_update" });
     } catch {}
     return appeal;
+  },
+
+  // Missing-college requests. Approval is the only path that creates a College
+  // doc, so the review queue doubles as the directory's gate.
+  async listCollegeRequests({ status = "pending", page = 1, limit = 20 } = {}) {
+    return collegeRequestService.list({ status, page, limit });
+  },
+
+  async reviewCollegeRequest(requestId, { status, note } = {}) {
+    return collegeRequestService.review(requestId, { status, note }, "admin console");
   },
 
   async listVerifications({ status = "open", page = 1, limit = 20 }) {

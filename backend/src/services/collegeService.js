@@ -34,11 +34,17 @@ async function attachFlags(posts, viewerId) {
 async function setMembership(userId, slug, join) {
   const clean = String(slug || "").toLowerCase().trim().slice(0, 80);
   if (!clean) throw new AppError("Invalid college", 400, "INVALID_COLLEGE");
-  // Materialize the College doc (derives from member data when missing).
+  // Materialize the College doc (derives from member data when missing) and
+  // follow an alias to the canonical college it was merged into.
   const college = await collegeService.getBySlug(clean);
+  const canonical = college.canonicalSlug || college.slug;
   const user = await User.findById(userId).select("username collegeSlug").lean();
   if (!user) throw new AppError("User not found", 404, "USER_NOT_FOUND");
   const prevSlug = user.collegeSlug || null;
+  // A member can still hold a slug that has since been merged into another.
+  const prevCanonical = prevSlug
+    ? (await collegeService.resolveCollege(prevSlug))?.slug || prevSlug
+    : null;
 
   if (join) {
     if ((college.bannedUserIds || []).some((b) => String(b) === String(userId))) {
@@ -48,24 +54,28 @@ async function setMembership(userId, slug, join) {
         "COLLEGE_BANNED",
       );
     }
-    if (prevSlug === clean) return { joined: true, memberCount: college.memberCount };
+    if (prevSlug === canonical) {
+      return { joined: true, memberCount: college.memberCount, slug: canonical };
+    }
     await User.updateOne(
       { _id: userId },
-      { $set: { college: college.name, collegeSlug: clean } },
+      { $set: { college: college.name, collegeSlug: canonical } },
     );
-    await College.updateOne({ slug: clean }, { $inc: { memberCount: 1 } });
+    await College.updateOne({ slug: canonical }, { $inc: { memberCount: 1 } });
   } else {
-    if (prevSlug !== clean) return { joined: false, memberCount: college.memberCount };
+    if (prevSlug !== canonical) {
+      return { joined: false, memberCount: college.memberCount, slug: canonical };
+    }
     await User.updateOne({ _id: userId }, { $set: { college: null, collegeSlug: null } });
-    await College.updateOne({ slug: clean }, { $inc: { memberCount: -1 } });
-    await College.updateOne({ slug: clean, memberCount: { $lt: 0 } }, { $set: { memberCount: 0 } });
+    await College.updateOne({ slug: canonical }, { $inc: { memberCount: -1 } });
+    await College.updateOne({ slug: canonical, memberCount: { $lt: 0 } }, { $set: { memberCount: 0 } });
     try {
-      await presenceService.dropUser(userId, clean);
+      await presenceService.dropUser(userId, canonical);
     } catch {}
   }
-  if (join && prevSlug) {
-    await College.updateOne({ slug: prevSlug }, { $inc: { memberCount: -1 } });
-    await College.updateOne({ slug: prevSlug, memberCount: { $lt: 0 } }, { $set: { memberCount: 0 } });
+  if (join && prevCanonical && prevCanonical !== canonical) {
+    await College.updateOne({ slug: prevCanonical }, { $inc: { memberCount: -1 } });
+    await College.updateOne({ slug: prevCanonical, memberCount: { $lt: 0 } }, { $set: { memberCount: 0 } });
   }
   cache.del(CacheKeys.userProfile(user.username));
   cache.delPattern("user:*");
@@ -74,8 +84,12 @@ async function setMembership(userId, slug, join) {
   import("./achievementService.js")
     .then(({ achievementService }) => achievementService.evaluate(userId))
     .catch(() => {});
-  const fresh = await College.findOne({ slug: clean }).select("memberCount").lean();
-  return { joined: join, memberCount: fresh?.memberCount ?? college.memberCount };
+  const fresh = await College.findOne({ slug: canonical }).select("memberCount").lean();
+  return {
+    joined: join,
+    memberCount: fresh?.memberCount ?? college.memberCount,
+    slug: canonical,
+  };
 }
 
 export const collegeService = {
@@ -153,15 +167,35 @@ export const collegeService = {
       College.find(filter).sort({ memberCount: -1, name: 1 }).skip(skip).limit(lim).lean(),
       College.countDocuments(filter),
     ]);
+    // Legacy slug still in someone's bookmark: the canonical doc carries it as
+    // an alias, so an exact alias search still lands on the right college.
+    if (query && rows.length === 0 && pg === 1) {
+      const alias = await College.findOne({ aliases: query.toLowerCase().trim() }).lean();
+      if (alias) return { colleges: [alias], total: 1, page: 1, limit: lim, hasMore: false };
+    }
     return { colleges: rows, total, page: pg, limit: lim, hasMore: skip + lim < total };
+  },
+
+  /**
+   * Canonical college for a slug, following aliases left behind by a merge.
+   * Returns null when nothing matches. Every membership write goes through
+   * this lookup, so a submitted slug is either a real college or it isn't.
+   */
+  async resolveCollege(slug) {
+    const clean = String(slug || "").toLowerCase().trim().slice(0, 80);
+    if (!clean) return null;
+    const direct = await College.findOne({ slug: clean }).lean();
+    if (direct) return direct;
+    return College.findOne({ aliases: clean }).lean();
   },
 
   async getBySlug(slug, viewerId = null) {
     const clean = String(slug || "").toLowerCase().trim().slice(0, 80);
     if (!clean) throw new AppError("Invalid college", 400, "INVALID_COLLEGE");
-    let college = await College.findOne({ slug: clean }).lean();
+    let college = await this.resolveCollege(clean);
     if (!college) {
-      // derive on-read: if users claim this slug, auto-create from most common display name
+      // derive on-read: if users claim this legacy slug, auto-create it from
+      // their most common display name (the migration/backfill path).
       const top = await User.aggregate([
         { $match: { collegeSlug: clean } },
         { $group: { _id: "$college", count: { $sum: 1 } } },
@@ -175,9 +209,10 @@ export const collegeService = {
         { upsert: true, new: true }
       ).lean();
     }
+    const canonical = college.slug;
     const [memberCount, memberIds] = await Promise.all([
-      User.countDocuments({ collegeSlug: clean }),
-      User.find({ collegeSlug: clean }).select("_id").lean(),
+      User.countDocuments({ collegeSlug: canonical }),
+      User.find({ collegeSlug: canonical }).select("_id").lean(),
     ]);
     const ids = memberIds.map((m) => m._id);
     let postCount = 0;
@@ -189,8 +224,8 @@ export const collegeService = {
       if (authorFilter.$in.length) postCount = await Post.countDocuments({ author: authorFilter });
     }
     // lazy refresh cached counters (best-effort, no await chain failure)
-    College.updateOne({ slug: clean }, { $set: { memberCount, postCount } }).catch(() => {});
-    return { ...college, memberCount, postCount };
+    College.updateOne({ slug: canonical }, { $set: { memberCount, postCount } }).catch(() => {});
+    return { ...college, canonicalSlug: canonical, memberCount, postCount };
   },
 
   async listMembers(slug, { page = 1, limit = 20, viewerId = null }) {
@@ -198,14 +233,15 @@ export const collegeService = {
     const lim = Math.max(1, Math.min(50, Number(limit) || 20));
     const pg = Math.max(1, Number(page) || 1);
     const skip = (pg - 1) * lim;
-    const exists = await College.exists({ slug: clean });
-    if (!exists) {
+    const known = await this.resolveCollege(clean);
+    const canonical = known?.slug || clean;
+    if (!known) {
       // allow listing even before College doc exists if users claim the slug
       const anyUser = await User.exists({ collegeSlug: clean });
       if (!anyUser) throw new AppError("College not found", 404, "COLLEGE_NOT_FOUND");
       await this.ensureCollege(clean);
     }
-    const filter = { collegeSlug: clean, isDeactivated: { $ne: true } };
+    const filter = { collegeSlug: canonical, isDeactivated: { $ne: true } };
     if (viewerId) {
       const hidden = await blockService.blockedIdsFor(viewerId);
       if (hidden.length) filter._id = { $nin: hidden };
@@ -267,10 +303,11 @@ export const collegeService = {
     const lim = Math.max(1, Math.min(50, Number(limit) || 20));
     const pg = Math.max(1, Number(page) || 1);
     const skip = (pg - 1) * lim;
-    const members = await User.find({ collegeSlug: clean }).select("_id isPrivate isDeactivated").lean();
+    const known = await this.resolveCollege(clean);
+    const canonical = known?.slug || clean;
+    const members = await User.find({ collegeSlug: canonical }).select("_id isPrivate isDeactivated").lean();
     if (!members.length) {
-      const exists = await College.exists({ slug: clean });
-      if (!exists) throw new AppError("College not found", 404, "COLLEGE_NOT_FOUND");
+      if (!known) throw new AppError("College not found", 404, "COLLEGE_NOT_FOUND");
       return { posts: [], total: 0, page: pg, limit: lim, hasMore: false };
     }
     let ids = members.filter((m) => !m.isDeactivated).map((m) => m._id);

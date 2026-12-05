@@ -143,6 +143,25 @@ export const adminController = {
     res.json({ success: true, message: `Verification ${status}`, data: { request } });
   }),
 
+  listCollegeRequests: asyncHandler(async (req, res) => {
+    const { status, page, limit } = req.query;
+    const data = await adminService.listCollegeRequests({ status, page, limit });
+    res.json({ success: true, data });
+  }),
+
+  reviewCollegeRequest: asyncHandler(async (req, res) => {
+    const { status, note } = req.body;
+    const request = await adminService.reviewCollegeRequest(req.params.id, { status, note });
+    res.json({
+      success: true,
+      message:
+        status === "approved"
+          ? "College added — students can pick it now"
+          : "Request rejected",
+      data: { request },
+    });
+  }),
+
   setUserVerified: asyncHandler(async (req, res) => {
     const { isVerified } = req.body || {};
     const user = await adminService.setUserVerified(req.params.id, isVerified);

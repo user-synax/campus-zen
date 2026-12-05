@@ -104,6 +104,17 @@ const idParamSchema = z.object({
   id: z.string().regex(/^[a-f\d]{24}$/i, "Invalid id"),
 });
 
+const collegeRequestsQuerySchema = z.object({
+  status: z.enum(["pending", "approved", "rejected", "all"]).optional().default("pending"),
+  page: z.coerce.number().int().min(1).optional().default(1),
+  limit: z.coerce.number().int().min(1).max(50).optional().default(20),
+});
+
+const reviewCollegeRequestSchema = z.object({
+  status: z.enum(["approved", "rejected"]),
+  note: z.string().trim().max(300).optional(),
+});
+
 // public (but strictly rate-limited) — env credentials only
 router.post("/login", adminLoginLimiter, validate(loginSchema), adminController.login);
 router.post("/logout", adminController.logout);
@@ -140,5 +151,20 @@ router.get("/verifications", requireAdmin, validate(verificationQuerySchema, "qu
 router.patch("/verifications/:id", requireAdmin, validate(idParamSchema, "params"), validate(reviewVerificationSchema), adminController.reviewVerification);
 router.patch("/users/:id/verified", requireAdmin, validate(idParamSchema, "params"), validate(setVerifiedSchema), adminController.setUserVerified);
 router.patch("/users/:id/pro", requireAdmin, validate(idParamSchema, "params"), validate(setProSchema), adminController.setUserPro);
+
+// Missing-college requests: the only path that creates a new College doc.
+router.get(
+  "/college-requests",
+  requireAdmin,
+  validate(collegeRequestsQuerySchema, "query"),
+  adminController.listCollegeRequests
+);
+router.patch(
+  "/college-requests/:id",
+  requireAdmin,
+  validate(idParamSchema, "params"),
+  validate(reviewCollegeRequestSchema),
+  adminController.reviewCollegeRequest
+);
 
 export default router;

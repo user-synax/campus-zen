@@ -138,7 +138,7 @@ export const authService = {
   },
 
   async signup(
-    { fullName, username, email, password, dob, acceptTerms, guardianName, guardianEmail, analytics },
+    { fullName, username, email, password, dob, acceptTerms, guardianName, guardianEmail, analytics, collegeSlug },
     meta = {}
   ) {
     if (acceptTerms !== true) {
@@ -210,6 +210,18 @@ export const authService = {
     }
     if (userByUsername) throw new AppError("Username is already taken", 409, "USERNAME_TAKEN");
 
+    // College is required and canonical: resolve the picked slug before the
+    // account exists, so a signup can never create a college from free text.
+    const { collegeService } = await import("./collegeService.js");
+    const college = await collegeService.resolveCollege(collegeSlug);
+    if (!college) {
+      throw new AppError(
+        "That college isn't on CampusZen. Pick one from the list.",
+        400,
+        "COLLEGE_NOT_FOUND"
+      );
+    }
+
     const passwordHash = await bcrypt.hash(password, 10);
     const user = await User.create({
       fullName: fullName.trim(),
@@ -217,6 +229,8 @@ export const authService = {
       email: cleanEmail,
       passwordHash,
       isEmailVerified: false,
+      college: college.name,
+      collegeSlug: college.slug,
       dob: dobDate,
       dobSetAt: new Date(),
       isMinor,
@@ -235,7 +249,13 @@ export const authService = {
         : { consentStatus: "not_required" },
     });
 
+    let collegeCounted = false;
     try {
+      // Membership counter is denormalized; the catch below undoes it when the
+      // rest of signup fails and the account row is deleted.
+      const { College } = await import("../models/College.js");
+      await College.updateOne({ slug: college.slug }, { $inc: { memberCount: 1 } });
+      collegeCounted = true;
       // A minor's consent is recorded only when the guardian approves; the
       // guardian record is written in verifyGuardianConsent().
       if (!isMinor) {
@@ -254,6 +274,10 @@ export const authService = {
           : { email: cleanEmail, type: "verify" }
       );
     } catch (err) {
+      if (collegeCounted) {
+        const { College } = await import("../models/College.js");
+        await College.updateOne({ slug: college.slug }, { $inc: { memberCount: -1 } }).catch(() => {});
+      }
       await Promise.allSettled([
         User.deleteOne({ _id: user._id }),
         ConsentRecord.deleteMany({ user: user._id }),

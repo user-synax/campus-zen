@@ -1,5 +1,6 @@
 import { collegeService } from "../services/collegeService.js";
 import { collegeAdminService } from "../services/collegeAdminService.js";
+import { collegeRequestService } from "../services/collegeRequestService.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 
 export const collegeController = {
@@ -13,6 +14,20 @@ export const collegeController = {
     const viewerId = req.user?._id || null;
     const college = await collegeService.getBySlug(req.params.slug, viewerId);
     res.json({ success: true, data: { college } });
+  }),
+
+  // Ask for a college that isn't on CampusZen. Admin-reviewed; never creates
+  // a College directly.
+  requestCollege: asyncHandler(async (req, res) => {
+    const { name, city, note } = req.body;
+    const data = await collegeRequestService.create({ name, city, note }, req.user._id);
+    res.status(201).json({
+      success: true,
+      message: data.alreadyRequested
+        ? "This college is already waiting for review."
+        : "Request sent — we'll review it soon.",
+      data,
+    });
   }),
 
   listMembers: asyncHandler(async (req, res) => {

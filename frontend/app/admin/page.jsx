@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { AdminMobileNav, AdminRail } from "@/components/admin/AdminRail";
 import { AppealsSection } from "@/components/admin/AppealsSection";
 import { BroadcastSection } from "@/components/admin/BroadcastSection";
+import { CollegeRequestsSection } from "@/components/admin/CollegeRequestsSection";
 import { HiddenSection } from "@/components/admin/HiddenSection";
 import { OverviewSection } from "@/components/admin/OverviewSection";
 import { ReportsSection } from "@/components/admin/ReportsSection";
@@ -264,6 +265,8 @@ export default function AdminPage() {
               <ReportsSection refreshStats={fetchStats} onOpenUser={openUser} />
             ) : section === "hidden" ? (
               <HiddenSection onOpenUser={openUser} />
+            ) : section === "colleges" ? (
+              <CollegeRequestsSection refreshStats={fetchStats} />
             ) : section === "appeals" ? (
               <AppealsSection refreshStats={fetchStats} onOpenUser={openUser} />
             ) : (

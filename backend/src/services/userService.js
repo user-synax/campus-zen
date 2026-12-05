@@ -358,7 +358,7 @@ export const userService = {
       for (const k of requestedCosmetics) assertCanUsePerk(current, k, data[k]);
     }
 
-    const allowed = ["fullName", "bio", "college", "course", "academicYear", "avatarUrl", "coverUrl", "accent", "profileTheme", "handleStyle", "isPrivate", "replyPolicy", "mentionPolicy", "profileVisibility", "showSensitive", "customLinks"];
+    const allowed = ["fullName", "bio", "collegeSlug", "course", "academicYear", "avatarUrl", "coverUrl", "accent", "profileTheme", "handleStyle", "isPrivate", "replyPolicy", "mentionPolicy", "profileVisibility", "showSensitive", "customLinks"];
     const update = {};
     for (const k of allowed) if (data[k] !== undefined) update[k] = data[k];
 
@@ -484,40 +484,60 @@ export const userService = {
       update.fullName = v;
     }
 
-    // Phase 0 colleges: maintain collegeSlug + College doc on change
-    if (update.college !== undefined) {
-      const { slugifyCollege } = await import("../utils/college.js");
+    // Colleges are canonical. Membership is set by a slug chosen from the
+    // directory, never by typing a display name — a bare free-text college
+    // write is rejected so no College doc can be created from a typo.
+    if (data.college !== undefined && data.collegeSlug === undefined) {
+      throw new AppError("Pick your college from the list.", 400, "COLLEGE_PICKER_REQUIRED");
+    }
+    if (update.collegeSlug !== undefined) {
+      const { collegeService } = await import("./collegeService.js");
+      const { College } = await import("../models/College.js");
       const prev = await User.findById(userId).select("collegeSlug").lean();
-      const prevSlug = prev?.collegeSlug || null;
-      const nextSlug = update.college ? slugifyCollege(update.college) : null;
-      // A college blacklist blocks any (re-)claim of that membership.
-      if (nextSlug && prevSlug !== nextSlug) {
-        const { College } = await import("../models/College.js");
-        const claimed = await College.findOne({ slug: nextSlug })
-          .select("bannedUserIds")
-          .lean();
-        if (claimed?.bannedUserIds?.some((b) => String(b) === String(userId))) {
-          throw new AppError(
-            "You are banned from this college. Contact the college admin if this is a mistake.",
-            403,
-            "COLLEGE_BANNED",
-          );
-        }
+      const prevRaw = prev?.collegeSlug || null;
+      // A stored slug may be an alias from a merge — decrement the canonical.
+      const prevSlug = prevRaw
+        ? (await collegeService.resolveCollege(prevRaw))?.slug || prevRaw
+        : null;
+      const wanted = update.collegeSlug
+        ? String(update.collegeSlug).toLowerCase().trim().slice(0, 80)
+        : null;
+      const college = wanted ? await collegeService.resolveCollege(wanted) : null;
+      if (wanted && !college) {
+        throw new AppError(
+          "That college isn't on CampusZen. Pick one from the list.",
+          404,
+          "COLLEGE_NOT_FOUND",
+        );
       }
+      const nextSlug = college?.slug || null;
+      // A college blacklist blocks any (re-)claim of that membership.
+      if (
+        nextSlug &&
+        prevSlug !== nextSlug &&
+        (college.bannedUserIds || []).some((b) => String(b) === String(userId))
+      ) {
+        throw new AppError(
+          "You are banned from this college. Contact the college admin if this is a mistake.",
+          403,
+          "COLLEGE_BANNED",
+        );
+      }
+      // The display name always comes from the College doc, never the client.
       update.collegeSlug = nextSlug;
-      // normalize display: collapse whitespace
-      if (update.college) update.college = String(update.college).trim().replace(/\s+/g, " ").slice(0, 120);
+      update.college = college?.name || null;
       const user = await User.findByIdAndUpdate(userId, { $set: update }, { new: true, runValidators: true });
       if (!user) throw new AppError("User not found", 404, "USER_NOT_FOUND");
+      cache.del(CacheKeys.userProfile(user.username));
+      cache.delPattern("user:*");
+      cache.delPattern("publicFeed:*");
+      cache.delPattern("feed:*");
       import("../services/achievementService.js")
         .then(({ achievementService }) => achievementService.evaluate(userId))
         .catch(() => {});
       if (prevSlug !== nextSlug) {
         try {
-          const { College } = await import("../models/College.js");
-          const { collegeService } = await import("./collegeService.js");
           if (nextSlug) {
-            await collegeService.ensureCollege(user.college);
             await College.updateOne({ slug: nextSlug }, { $inc: { memberCount: 1 } });
           }
           if (prevSlug) {

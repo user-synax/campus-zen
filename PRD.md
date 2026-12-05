@@ -564,6 +564,19 @@ Current API structure (MVP complete):
     GET    /:slug                   Get college info
     GET    /:slug/members           Get college members
     GET    /:slug/posts             Get college posts
+    POST   /requests                Request a missing college (admin-reviewed)
+    POST   /:slug/claim             Join a college (canonical slug)
+    DELETE /:slug/claim             Leave a college
+    GET    /:slug/active-now        Live presence snapshot
+    GET    /:slug/my-caps           Viewer's college moderation caps
+    GET    /:slug/admins            Owner: list college admins
+    POST   /:slug/admins            Owner: grant college admin
+    PATCH  /:slug/admins/:userId    Owner: set caps
+    DELETE /:slug/admins/:userId    Owner: revoke college admin
+    DELETE /:slug/members/:userId   Cap kick: remove member
+    POST   /:slug/members/:userId/ban   Cap ban: ban member
+    DELETE /:slug/members/:userId/ban   Cap ban: unban member
+    DELETE /:slug/posts/:postId     Cap moderatePosts: delete member post
 
 /api/events
     GET    / (+ /events alias)      SSE (notification, unread-count, post:update, follow:update, heartbeat, replay)
@@ -573,7 +586,7 @@ Current API structure (MVP complete):
 
 # 18. Database Models
 
-Initial MongoDB/Mongoose models (18 implemented — see `docs.md` §10):
+Initial MongoDB/Mongoose models (19 implemented — see `docs.md` §10):
 
 ```text
 User
@@ -589,7 +602,8 @@ Block
 Report + Appeal
 PushSubscription (Web Push VAPID)
 Otp (TTL)
-College
+College (canonical slug + aliases from merged duplicates)
+CollegeRequest (missing-college request; approval creates the College)
 PostView (deduped impressions)
 VerificationRequest (blue-tick appeals)
 ```
@@ -727,7 +741,7 @@ The complete core social loop must work without manual database intervention.
 - [x] Avatar and cover image uploads
 - [x] Bookmarks and pinned posts
 - [x] Hashtags with trending
-- [x] College system (expanded: self-service join/leave, "Active now" presence, delegated college moderation)
+- [x] College system (expanded: self-service join/leave, "Active now" presence, delegated college moderation, canonical slug picker at signup/profile with admin-reviewed missing-college requests)
 - [x] User suggestions
 - [x] SSE real-time notifications + Web Push
 - [x] Guest access with blur
@@ -925,6 +939,7 @@ Actual implementation sequence (completed):
 19. [x] Hashtags (extraction, trending, posts by tag)
    ↓
 20. [x] Colleges (CRUD, members, posts)
+21. [x] Canonical college picker + duplicate merge tooling (`College.aliases`, `college:report` / `college:merge`)
    ↓
 21. [x] File uploads (avatar, cover via Appwrite)
    ↓

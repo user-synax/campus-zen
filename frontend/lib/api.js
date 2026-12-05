@@ -740,6 +740,9 @@ export const api = {
     request(`/api/colleges/${encodeURIComponent(slug)}`, { method: "GET" }),
   claimCollege: (slug) =>
     request(`/api/colleges/${encodeURIComponent(slug)}/claim`, { method: "POST" }),
+  // Ask for a college that isn't listed yet (admin-reviewed).
+  requestCollege: (payload) =>
+    request("/api/colleges/requests", { method: "POST", body: payload }),
   unclaimCollege: (slug) =>
     request(`/api/colleges/${encodeURIComponent(slug)}/claim`, { method: "DELETE" }),
   listColleges: (params = {}) => {
@@ -950,6 +953,22 @@ export const api = {
   },
   adminReviewVerification: (id, payload) =>
     request(`/api/admin/verifications/${encodeURIComponent(id)}`, {
+      method: "PATCH",
+      body: payload,
+    }),
+  adminCollegeRequests: (params = {}) => {
+    const qs = new URLSearchParams();
+    Object.entries(params).forEach(([k, v]) => {
+      if (v !== undefined && v !== null && String(v).trim() !== "")
+        qs.set(k, String(v));
+    });
+    const q = qs.toString();
+    return request(`/api/admin/college-requests${q ? `?${q}` : ""}`, {
+      method: "GET",
+    });
+  },
+  adminReviewCollegeRequest: (id, payload) =>
+    request(`/api/admin/college-requests/${encodeURIComponent(id)}`, {
       method: "PATCH",
       body: payload,
     }),

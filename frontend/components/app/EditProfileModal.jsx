@@ -16,9 +16,11 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { CollegePicker } from "@/components/app/CollegePicker";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { api } from "@/lib/api";
+import { collegeSlugFor } from "@/lib/college";
 import {
   MAX_CUSTOM_LINK_LABEL,
   MAX_CUSTOM_LINKS,
@@ -38,6 +40,9 @@ export function EditProfileModal({ open, onClose, user, onSaved }) {
   const [fullName, setFullName] = useState(user?.fullName || "");
   const [bio, setBio] = useState(user?.bio || "");
   const [college, setCollege] = useState(user?.college || "");
+  const [collegeSlug, setCollegeSlug] = useState(
+    user?.collegeSlug || collegeSlugFor(user) || "",
+  );
   const [course, setCourse] = useState(user?.course || "");
   const [academicYear, setAcademicYear] = useState(user?.academicYear || "");
   const [github, setGithub] = useState(user?.socialLinks?.github || "");
@@ -66,6 +71,7 @@ export function EditProfileModal({ open, onClose, user, onSaved }) {
       setFullName(user.fullName || "");
       setBio(user.bio || "");
       setCollege(user.college || "");
+      setCollegeSlug(user.collegeSlug || collegeSlugFor(user) || "");
       setCourse(user.course || "");
       setAcademicYear(user.academicYear || "");
       setGithub(user.socialLinks?.github || "");
@@ -261,7 +267,7 @@ export function EditProfileModal({ open, onClose, user, onSaved }) {
       const payload = {
         fullName: fullName.trim(),
         bio: bio.trim() || null,
-        college: college.trim() || null,
+        collegeSlug: collegeSlug || null,
         course: course.trim() || null,
         academicYear: academicYear || null,
         // avatarUrl already updated via /me/avatar if file was uploaded; include only if no file or to keep consistent
@@ -500,15 +506,15 @@ export function EditProfileModal({ open, onClose, user, onSaved }) {
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="flex flex-col gap-1.5">
                 <Label htmlFor="edit-college">College</Label>
-                <div className="cz-input flex h-[44px] items-center rounded-[4px] px-3">
-                  <input
-                    id="edit-college"
-                    value={college}
-                    onChange={(e) => setCollege(e.target.value)}
-                    placeholder="XYZ College"
-                    className="h-full flex-1 bg-transparent text-[15px] text-[var(--cz-text-primary)] outline-none placeholder:text-[var(--cz-text-secondary)]"
-                  />
-                </div>
+                <CollegePicker
+                  id="edit-college"
+                  value={collegeSlug}
+                  valueName={college}
+                  onChange={({ slug, name: collegeName }) => {
+                    setCollegeSlug(slug || "");
+                    setCollege(collegeName || "");
+                  }}
+                />
               </div>
               <div className="flex flex-col gap-1.5">
                 <Label htmlFor="edit-course">Course / Branch</Label>

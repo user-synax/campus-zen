@@ -9,6 +9,7 @@ import {
   LogOut,
   Megaphone,
   Scale,
+  School,
   Users,
 } from "lucide-react";
 import Link from "next/link";
@@ -24,6 +25,7 @@ export const ADMIN_SECTIONS = [
   { id: "broadcast", label: "Broadcast", icon: Megaphone },
   { id: "reports", label: "Reports", icon: Flag, badge: "reports" },
   { id: "hidden", label: "Hidden posts", icon: EyeOff },
+  { id: "colleges", label: "Colleges", icon: School },
   { id: "appeals", label: "Appeals", icon: Scale, badge: "appeals" },
   {
     id: "verification",

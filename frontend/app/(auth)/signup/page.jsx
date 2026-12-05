@@ -11,6 +11,7 @@ import {
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { CollegePicker } from "@/components/app/CollegePicker";
 import { AuthShell } from "@/components/auth/AuthShell";
 import { GuestGuard } from "@/components/auth/GuestGuard";
 import { PasswordStrength } from "@/components/auth/PasswordStrength";
@@ -54,6 +55,9 @@ export default function SignupPage() {
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  // Required: signup attaches the account to an existing College by slug.
+  const [collegeSlug, setCollegeSlug] = useState("");
+  const [collegeName, setCollegeName] = useState("");
   const [showPw, setShowPw] = useState(false);
   const [loading, setLoading] = useState(false);
   const [serverError, setServerError] = useState("");
@@ -137,6 +141,8 @@ export default function SignupPage() {
     if (!password) e.password = "Create a password.";
     else if (password.length < 8) e.password = "Minimum 8 characters.";
 
+    if (!collegeSlug) e.college = "Choose your college from the list.";
+
     if (!dob.trim()) e.dob = "Enter your date of birth.";
     else if (age === null) e.dob = "Enter a valid date of birth.";
     else if (age < 13) e.dob = "You must be at least 13 to use CampusZen.";
@@ -186,6 +192,7 @@ export default function SignupPage() {
         username: username.trim().toLowerCase(),
         email: cleanEmail,
         password,
+        collegeSlug,
         dob: dob.trim(),
         acceptTerms,
         guardianName: isMinor ? guardianName.trim() : undefined,
@@ -226,6 +233,11 @@ export default function SignupPage() {
       } else if (code === "EMAIL_TAKEN") {
         setErrors((p) => ({ ...p, email: "Email already registered" }));
         triggerShake("email");
+      } else if (code === "COLLEGE_NOT_FOUND") {
+        setErrors((p) => ({
+          ...p,
+          college: data.message || "Pick your college from the list.",
+        }));
       } else if (code === "EMAIL_PENDING_VERIFICATION") {
         // The account exists but was never verified. Let the user resend the
         // code instead of dead-ending on "email already registered".
@@ -362,6 +374,30 @@ export default function SignupPage() {
             />
             <p className="mt-1 text-[13px] leading-[17px] text-[var(--cz-text-secondary)]">
               Allowed: gmail.com, proton.me
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-1">
+            <span className="text-[13px] font-bold text-[var(--cz-text-secondary)]">
+              College
+            </span>
+            <CollegePicker
+              id="signup-college"
+              value={collegeSlug}
+              valueName={collegeName}
+              error={errors.college}
+              allowClear={false}
+              onChange={({ slug, name }) => {
+                setCollegeSlug(slug || "");
+                setCollegeName(name || "");
+                if (errors.college)
+                  setErrors((p) => ({ ...p, college: undefined }));
+                setServerError("");
+              }}
+            />
+            <p className="text-[13px] leading-[17px] text-[var(--cz-text-secondary)]">
+              Pick the college you attend. If it isn&apos;t listed, use the
+              request link below the search box.
             </p>
           </div>
 
