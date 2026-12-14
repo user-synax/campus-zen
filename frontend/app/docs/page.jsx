@@ -189,9 +189,9 @@ export default function DocsPage() {
               </li>
               <li>
                 <Strong>Feeds — </Strong>
-                <Strong>Following</Strong> (people you follow) and{" "}
-                <Strong>Discovery</Strong> (recent public posts), newest first.
-                Guests get a public preview.
+                <Strong>Following</Strong> (people you follow, newest first) and{" "}
+                <Strong>For you</Strong> (ranked posts, then recent public posts,
+                one endless scroll). Guests get a public preview.
               </li>
               <li>
                 <Strong>Interactions — </Strong>

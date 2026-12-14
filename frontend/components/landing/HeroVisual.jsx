@@ -212,7 +212,7 @@ export function HeroVisual() {
             aria-label="Feed preview tabs"
           >
             <span ref={pillRef} className="t-tabs-pill" aria-hidden />
-            {["Following", "Discovery"].map((t, i) => (
+            {["Following", "For you"].map((t, i) => (
               <button
                 key={t}
                 type="button"

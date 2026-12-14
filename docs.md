@@ -115,7 +115,7 @@ campus-zen/
 │   │   │   └── parental-consent/    # Guardian-consent approval for minor accounts
 │   │   ├── app/                    # Authenticated app shell
 │   │   │   ├── layout.jsx          # Auth guard + 3-column layout
-│   │   │   ├── page.jsx            # Home feed tabs (Following / For you / Discovery + More: Articles, Anonymous, Hub)
+│   │   │   ├── page.jsx            # Home feed tabs (Following / For you + More: Articles, Anonymous, Hub)
 │   │   │   ├── create/page.jsx     # Create post (text + media[] + poll)
 │   │   │   ├── edit/[id]/          # Edit own post or article
 │   │   │   ├── a/[username]/[slug]/ # Article view by author + slug
@@ -654,7 +654,7 @@ api.getVerificationStatus() / api.requestVerification(payload)
 
 | Route | Component | Description |
 |-------|-----------|-------------|
-| `/app` | `app/page.jsx` | Home feed — tabs: Following / For you / Discovery + More: Articles, Anonymous, Hub |
+| `/app` | `app/page.jsx` | Home feed — tabs: Following / For you + More: Articles, Anonymous, Hub |
 | `/app/anonymous` | `app/anonymous/page.jsx` | Anonymous hub feed (hub-only posts) |
 | `/app/analytics` | `app/analytics/page.jsx` | Author post insights (impressions, likes, replies, reposts, bookmarks, top posts) |
 | `/app/create` | `create/page.jsx` | Create new post (500 chars + media[] + poll, or article/anonymous variants) |

@@ -52,7 +52,7 @@ const small = [
   {
     icon: School,
     title: "Colleges + discovery",
-    desc: "College pages with members and college-only feeds. Suggestions, Following + Discovery tabs, full-text search.",
+    desc: "College pages with members and college-only feeds. Suggestions, Following + For you tabs, full-text search.",
   },
   {
     icon: Hash,

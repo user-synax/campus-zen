@@ -9,7 +9,7 @@ const steps = [
   [
     "02",
     "Follow your people",
-    "Classmates, seniors, hackathon teammates. Private accounts use follow requests; Following + Discovery tabs stay chronological.",
+    "Classmates, seniors, hackathon teammates. Private accounts use follow requests; Following + For you tabs keep the feed endless.",
   ],
   [
     "03",

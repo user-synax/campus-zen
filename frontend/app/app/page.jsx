@@ -22,7 +22,7 @@ import {
   useFeed,
   useHubFeed,
   useAnonymousFeed,
-  useRankedFeed,
+  useForYouFeed,
 } from "@/lib/hooks/queries";
 
 export default function AppHome() {
@@ -34,10 +34,11 @@ export default function AppHome() {
   const [hubTag, setHubTag] = useState(INTEREST_TAGS[0].id);
   const [moreOpen, setMoreOpen] = useState(false);
   const moreWrapRef = useRef(null);
+  // Two tabs only: Discovery merged into For you (ranked, then the public
+  // pool keeps the scroll endless).
   const MAIN_TABS = [
     { id: "following", label: "Following" },
     { id: "forYou", label: "For you" },
-    { id: "discovery", label: "Discovery" },
   ];
   const MORE_TABS = [
     { id: "articles", label: "Articles", hint: "Long-form" },
@@ -80,10 +81,8 @@ export default function AppHome() {
   const { data: meData } = useMe();
   const user = meData?.data?.user || null;
 
-  const feedQuery = useFeed(
-    isArticlesTab || isAnonTab || isHubTab || isRankedTab ? "discovery" : tab,
-  );
-  const rankedQuery = useRankedFeed();
+  const feedQuery = useFeed("following");
+  const forYouQuery = useForYouFeed();
   const articlesQuery = useArticlesInfinite();
   const anonQuery = useAnonymousFeed();
   const hubQuery = useHubFeed(hubTag);
@@ -103,7 +102,7 @@ export default function AppHome() {
       : isHubTab
         ? hubQuery
         : isRankedTab
-          ? rankedQuery
+          ? forYouQuery
           : feedQuery;
 
   // The one cache key the active tab reads+writes (created/deleted/updated
@@ -115,8 +114,8 @@ export default function AppHome() {
       : isHubTab
         ? ["hub", hubTag]
         : isRankedTab
-          ? ["ranked-feed"]
-          : ["feed", tab];
+          ? ["for-you-feed"]
+          : ["feed", "following"];
 
   // Dedupe by _id — cursor sessions can interleave after pull-to-refresh
   // (fresh random top + older session pages) or an order-cache rebuild, so

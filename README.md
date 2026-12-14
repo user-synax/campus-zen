@@ -70,7 +70,7 @@ It shipped the planned MVP and has since grown past it: long-form articles, an a
 - Long-form **articles** (`kind: "article"`, 50k char body, `/app/a/[username]/[slug]`) and **anonymous hub** posts (text + images, masked author, `/app/anonymous`)
 - Interest **Hub** topic feeds (coding, design, cybersecurity, devops, drawing, business — `/app/hub`, `GET /posts/hub?tag=`), 1–3 interest tags per post
 - Like / unlike, reply threads, repost / unrepost, bookmark / unbookmark, poll votes (changeable, expiry-computed)
-- Home feed tabs: **Following**, **For you** (ranked: engagement + recency score with a diversity cap), **Discovery** (per-session randomized, seeded cursor), plus Articles / Anonymous / Hub under "More"; `posts/feed`, `posts/ranked`, `posts/public` — cursor-paginated
+- Home feed tabs: **Following**, **For you** (ranked: engagement + recency score with a diversity cap, then per-session randomized public posts once ranking runs out — one endless scroll on `posts/ranked` + `posts/public`), plus Articles / Anonymous / Hub under "More"; all cursor-paginated
 - Single-post view (`/app/p/[id]`), bookmarks (`/app/bookmarks`), hashtags (`/app/tag/[tag]`), trending sidebar + suggestions rail
 - Search users + posts + colleges (`/search?q=&type=`)
 

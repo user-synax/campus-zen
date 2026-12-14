@@ -106,25 +106,43 @@ export function useFeed(tab = "following") {
   });
 }
 
-export const rankedFeedPage = ({ pageParam }) => {
+// "For you" is one endless feed in two phases: the ranked pages first, then
+// the public (discovery) pool once ranking runs out. Ranking only looks at
+// posts from the last 7–30 days, so without the hand-off the tab dead-ended.
+// Each page carries its source in `__source` so the next cursor knows which
+// endpoint to call.
+export const forYouFeedPage = ({ pageParam } = {}) => {
+  const source = pageParam?.source === "discovery" ? "discovery" : "ranked";
   const params =
     pageParam?.cursor != null
       ? { cursor: pageParam.cursor }
       : pageParam?.page != null
         ? { page: pageParam.page }
         : {};
-  return api.getRankedFeed(params);
+  const req =
+    source === "discovery"
+      ? api.getPublicFeed(params)
+      : api.getRankedFeed(params);
+  return req.then((res) => ({ ...res, __source: source }));
 };
 
-export function useRankedFeed() {
+export function useForYouFeed() {
   return useInfiniteQuery({
-    queryKey: ["ranked-feed"],
-    queryFn: rankedFeedPage,
+    queryKey: ["for-you-feed"],
+    queryFn: forYouFeedPage,
     initialPageParam: undefined,
     getNextPageParam: (lastPage) => {
       const d = lastPage?.data;
-      if (!d?.hasMore) return undefined;
-      return d.nextCursor ? { cursor: d.nextCursor } : { page: (d.page || 1) + 1 };
+      if (!d) return undefined;
+      const source = lastPage.__source === "discovery" ? "discovery" : "ranked";
+      if (d.hasMore) {
+        return d.nextCursor
+          ? { source, cursor: d.nextCursor }
+          : { source, page: (d.page || 1) + 1 };
+      }
+      // Ranked exhausted → switch to discovery for the rest of the scroll.
+      // Discovery exhausted → the feed really ends.
+      return source === "ranked" ? { source: "discovery" } : undefined;
     },
     staleTime: 15_000,
     placeholderData: (prev) => prev,

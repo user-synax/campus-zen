@@ -7,7 +7,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect } from "react";
 import { AnimatedNumber } from "@/components/app/AnimatedNumber";
 import { api } from "@/lib/api";
-import { feedPage, useUnreadCount } from "@/lib/hooks/queries";
+import { forYouFeedPage, useUnreadCount } from "@/lib/hooks/queries";
 import { cn } from "@/lib/utils";
 
 // Mobile tab bar — exactly 5 tabs:
@@ -45,8 +45,8 @@ export function BottomNav() {
       try {
         if (href === "/app") {
           queryClient.prefetchInfiniteQuery({
-            queryKey: ["feed", "discovery"],
-            queryFn: feedPage("discovery"),
+            queryKey: ["for-you-feed"],
+            queryFn: forYouFeedPage,
             initialPageParam: undefined,
             staleTime: 15_000,
           });
@@ -101,8 +101,8 @@ export function BottomNav() {
       );
       try {
         queryClient.prefetchInfiniteQuery({
-          queryKey: ["feed", "discovery"],
-          queryFn: feedPage("discovery"),
+          queryKey: ["for-you-feed"],
+          queryFn: forYouFeedPage,
           initialPageParam: undefined,
           staleTime: 15_000,
         });

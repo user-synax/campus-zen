@@ -26,7 +26,7 @@ frontend/
 ├── app/                          # Next.js App Router pages
 │   ├── (auth)/                  # Auth routes (login, signup, verify-email, forgot/reset-password, parental-consent)
 │   ├── app/                     # Authenticated shell
-│   │   ├── page.jsx             #   Home feed — tabs: Following / For you / Discovery (+ More: Articles, Anonymous, Hub)
+│   │   ├── page.jsx             #   Home feed — tabs: Following / For you (+ More: Articles, Anonymous, Hub)
 │   │   ├── messages/            #   Direct messages (1:1, realtime over SSE)
 │   │   ├── create/  edit/[id]/  #   Create post / edit own post or article
 │   │   ├── a/[username]/[slug]/ #   Article view

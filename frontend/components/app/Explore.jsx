@@ -160,9 +160,8 @@ function ExplorePosts({ posts, loading, user }) {
 
 export function Explore({ me }) {
   const qc = useQueryClient();
-  // Shares the ["feed", "discovery"] cache with the home For-you tab and the
-  // BottomNav idle prefetch — the first page is very often already cached,
-  // so this paints instantly and costs no extra request.
+  // Discovery pool on its own key — For you is ranked-first now, so this
+  // peek at recent public posts no longer shares its cache.
   const feedQuery = useFeed("discovery");
   const suggestions = useSuggestions();
   const trending = useTrendingHashtags();
