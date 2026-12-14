@@ -1,11 +1,14 @@
 import {
+  BarChart3,
   Bell,
+  Bookmark,
   Download,
   EyeOff,
   Flag,
   Lock,
   MonitorSmartphone,
   Palette,
+  School,
   User,
   Users,
 } from "lucide-react";
@@ -84,6 +87,40 @@ export const SECTIONS = [
     sub: "Export, deactivate or delete",
     keywords: "export download delete deactivate restore account json",
     Icon: Download,
+  },
+];
+
+// Mobile has no left rail, so these four product links live at the top of
+// Settings. Desktop keeps them in the rail; the rows are harmless there too
+// and save a jump back to the rail.
+export const EXPLORE = [
+  {
+    id: "students",
+    title: "Students",
+    sub: "Find classmates, seniors and teammates",
+    href: "/u",
+    Icon: Users,
+  },
+  {
+    id: "colleges",
+    title: "Colleges",
+    sub: "Browse colleges and their members",
+    href: "/c",
+    Icon: School,
+  },
+  {
+    id: "bookmarks",
+    title: "Bookmarks",
+    sub: "Posts you saved to read later",
+    href: "/app/bookmarks",
+    Icon: Bookmark,
+  },
+  {
+    id: "analytics",
+    title: "Analytics",
+    sub: "Reach and engagement on your posts",
+    href: "/app/analytics",
+    Icon: BarChart3,
   },
 ];
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { Loader2, Search as SearchIcon, X } from "lucide-react";
+import { Loader2, School, Search as SearchIcon, Users, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
@@ -118,6 +118,33 @@ function SearchInner() {
           ) : null}
         </div>
       </div>
+
+      {/* Shortcuts to the two directory pages — one tap from the mobile
+          Search tab, no trip through Settings. */}
+      {!debouncedQ ? (
+        <div className="flex flex-wrap gap-1.5 border-b border-[var(--cz-border)] px-4 py-2.5">
+          <Link
+            href="/u"
+            className="inline-flex h-[32px] shrink-0 items-center gap-1.5 rounded-full border border-[var(--cz-border)] bg-[var(--cz-surface)] px-3 text-[13px] font-bold text-[var(--cz-text-primary)] transition-colors hover:bg-[var(--cz-surface-strong)]"
+          >
+            <Users
+              className="h-3.5 w-3.5 shrink-0 text-[var(--cz-accent)]"
+              aria-hidden
+            />
+            Students
+          </Link>
+          <Link
+            href="/c"
+            className="inline-flex h-[32px] shrink-0 items-center gap-1.5 rounded-full border border-[var(--cz-border)] bg-[var(--cz-surface)] px-3 text-[13px] font-bold text-[var(--cz-text-primary)] transition-colors hover:bg-[var(--cz-surface-strong)]"
+          >
+            <School
+              className="h-3.5 w-3.5 shrink-0 text-[var(--cz-accent)]"
+              aria-hidden
+            />
+            Colleges
+          </Link>
+        </div>
+      ) : null}
 
       {showTabs ? (
         <div className="flex overflow-x-auto border-b border-[var(--cz-border)] scrollbar-none">

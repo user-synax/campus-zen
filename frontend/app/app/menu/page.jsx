@@ -7,7 +7,7 @@ import { useState } from "react";
 import { PageHeader } from "@/components/app/PageHeader";
 import { api } from "@/lib/api";
 import { useMe } from "@/lib/hooks/queries";
-import { matches, SECTIONS } from "./sections";
+import { EXPLORE, matches, SECTIONS } from "./sections";
 
 /**
  * Settings index — one row per sub-page, plus search.
@@ -79,6 +79,44 @@ export default function MenuPage() {
       </search>
 
       <div className="px-4 py-4">
+        {/* Product links: the mobile home for what the desktop left rail
+            carries. Hidden for a suspended (read-only) session. */}
+        {readOnly ? null : (
+          <>
+            <h2 className="mb-1.5 px-1 text-[13px] font-bold uppercase tracking-wide text-[var(--cz-text-secondary)]">
+              Explore
+            </h2>
+            <nav
+              aria-label="Explore"
+              className="mb-5 overflow-hidden rounded-[16px] border border-[var(--cz-border)] divide-y divide-[var(--cz-border)]"
+            >
+              {EXPLORE.map(({ id, title, sub, href, Icon }) => (
+                <Link
+                  key={id}
+                  href={href}
+                  className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-[var(--cz-surface-strong)]"
+                >
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--cz-surface-strong)] text-[var(--cz-text-primary)]">
+                    <Icon className="h-[18px] w-[18px]" aria-hidden />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[15px] font-bold leading-[20px]">
+                      {title}
+                    </span>
+                    <span className="block truncate text-[13px] leading-[18px] text-[var(--cz-text-secondary)]">
+                      {sub}
+                    </span>
+                  </span>
+                  <ChevronRight
+                    className="h-[18px] w-[18px] shrink-0 text-[var(--cz-text-secondary)]"
+                    aria-hidden
+                  />
+                </Link>
+              ))}
+            </nav>
+          </>
+        )}
+
         {loadingUser ? (
           <div
             className="overflow-hidden rounded-[16px] border border-[var(--cz-border)]"
