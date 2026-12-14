@@ -57,7 +57,7 @@ export function LeftNav({ user, compact = false }) {
 
   return (
     <div
-      className={cn("flex h-full min-h-0 flex-col px-2", !compact && "lg:px-3")}
+      className={cn("flex h-full min-h-0 flex-col px-2", !compact && "md:px-3")}
     >
       <Link
         href="/app"
@@ -104,8 +104,8 @@ export function LeftNav({ user, compact = false }) {
                   </span>
                   <span
                     className={cn(
-                      "hidden truncate text-[20px] leading-none",
-                      !compact && "lg:inline",
+                      "hidden truncate text-[18px] leading-none",
+                      !compact && "md:inline",
                     )}
                   >
                     {it.label}
@@ -131,7 +131,7 @@ export function LeftNav({ user, compact = false }) {
             strokeWidth={2.4}
             aria-hidden
           />
-          <span className={cn("hidden", !compact && "lg:inline")}>Post</span>
+          <span className={cn("hidden", !compact && "md:inline")}>Post</span>
         </Link>
       </nav>
 
@@ -180,7 +180,7 @@ export function LeftUserCard({ user, compact = false }) {
         className="flex min-w-0 flex-1 items-center gap-3"
       >
         <Avatar user={user} />
-        <span className={cn("hidden min-w-0", !compact && "lg:block")}>
+        <span className={cn("hidden min-w-0", !compact && "md:block")}>
           <span className="flex items-center gap-1 text-[15px] leading-tight font-bold text-[var(--cz-text-primary)]">
             <span className="truncate">{user.fullName || user.username}</span>
             <UserBadge user={user} size="sm" />

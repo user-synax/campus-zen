@@ -22,16 +22,15 @@ import { useSSE } from "@/lib/hooks/useSSE";
 import { cn } from "@/lib/utils";
 
 /**
- * The three-column X shell, shared by /app, /u and /c so those routes sit
- * in exactly the same frame as every other tab.
+ * The three-column desktop shell, shared by /app, /u and /c so those routes
+ * sit in exactly the same frame as every other tab.
  *
- *   md   72px  icon-only rail  ·  feed
- *   lg  275px  expanded rail   ·  feed
- *   xl  275px  expanded rail   ·  feed  · 350px right rail
+ *   md   240px left rail  ·  feed (fluid)
+ *   xl   240px left rail  ·  640px feed  ·  340px right rail
  *
- * The article reader (/app/a/…) drops the right rail on xl so the piece
- * gets the full column — reading mode, not browsing mode. Every other
- * route keeps the three-column frame.
+ * Reading (article reader /app/a/…, post page /app/p/…) and messages drop
+ * the right rail on xl, so those pages get the freed width instead of a rail
+ * of links next to a long text column.
  *
  * Columns are separated by hairlines, not gaps — the page is one
  * continuous surface.
@@ -61,9 +60,11 @@ export function AppShell({ children, requireAuth = false }) {
       (user.dobRequired || user.consentRequired || user.guardianConsentPending),
   );
 
-  // /app/a/<username>/<slug> — the long-form reader. On xl the right rail
-  // unmounts and the main column grows to fill the freed width.
+  // Reading surfaces: the long-form reader and the single-post page. On xl
+  // the right rail unmounts and the main column grows into the freed width.
   const isArticleReader = Boolean(pathname?.startsWith("/app/a/"));
+  const isPostPage = Boolean(pathname?.startsWith("/app/p/"));
+  const isReading = isArticleReader || isPostPage;
   const isMessages =
     pathname === "/app/messages" || pathname?.startsWith("/app/messages/");
 
@@ -141,7 +142,7 @@ export function AppShell({ children, requireAuth = false }) {
           rejects every engagement write until the deadline passes. */}
       {restricted && !suspended ? (
         <div className="border-b border-[color-mix(in_srgb,var(--cz-warn)_35%,var(--cz-border))] bg-[color-mix(in_srgb,var(--cz-warn)_10%,var(--cz-bg))]">
-          <div className="mx-auto flex max-w-[1275px] items-start gap-2 px-4 py-2.5 text-[14px] leading-[19px] text-[var(--cz-text-primary)]">
+          <div className="mx-auto flex max-w-[1220px] items-start gap-2 px-4 py-2.5 text-[14px] leading-[19px] text-[var(--cz-text-primary)]">
             <ShieldAlert
               className="mt-0.5 h-[18px] w-[18px] shrink-0 text-[var(--cz-warn)]"
               aria-hidden
@@ -165,24 +166,21 @@ export function AppShell({ children, requireAuth = false }) {
 
       <div
         className={cn(
-          "mx-auto grid w-full max-w-[1275px]",
-          isMessages
-            ? "md:grid-cols-[72px_minmax(0,1fr)]"
-            : "md:grid-cols-[72px_minmax(0,1fr)] lg:grid-cols-[275px_minmax(0,1fr)]",
-          !isMessages &&
-            (isArticleReader
-              ? "xl:grid-cols-[275px_minmax(0,1fr)]"
-              : "xl:grid-cols-[275px_minmax(0,1fr)_350px]"),
+          "mx-auto grid w-full max-w-[1220px]",
+          "md:grid-cols-[240px_minmax(0,1fr)]",
+          isReading || isMessages
+            ? "xl:grid-cols-[240px_minmax(0,1fr)]"
+            : "xl:grid-cols-[240px_minmax(0,640px)_340px]",
         )}
       >
         <aside className="sticky top-0 hidden h-[100dvh] min-h-0 flex-col border-r border-[var(--cz-border)] md:flex">
-          <LeftNav user={user} compact={isMessages} />
+          <LeftNav user={user} />
         </aside>
 
         <main
           className={cn(
             "min-w-0",
-            !(isArticleReader || isMessages) &&
+            !(isReading || isMessages) &&
               "xl:border-r xl:border-[var(--cz-border)]",
           )}
         >
@@ -196,7 +194,7 @@ export function AppShell({ children, requireAuth = false }) {
           </div>
         </main>
 
-        {isArticleReader || isMessages ? null : (
+        {isReading || isMessages ? null : (
           /* Rail scrolls on its own — cz-scrollbar keeps the same thin bar
              as the page instead of the native-width default. */
           <aside className="cz-scrollbar sticky top-0 hidden h-[100dvh] min-h-0 overflow-y-auto xl:block">

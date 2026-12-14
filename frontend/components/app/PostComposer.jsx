@@ -9,7 +9,7 @@ import {
   Tags,
   X,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { CzImage } from "@/components/app/CzImage";
 import { InterestTagPickerModal } from "@/components/app/InterestTagPickerModal";
 import {
@@ -37,6 +37,11 @@ const MAX = 500;
 let itemSeq = 0;
 
 export function PostComposer({ user, onCreated }) {
+  // Desktop layout: one quiet line at rest, grown in place on click. The box
+  // stays open while it has a draft, and folds back when the user clicks
+  // outside an empty one.
+  const [expanded, setExpanded] = useState(false);
+  const wrapRef = useRef(null);
   const [text, setText] = useState("");
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -340,6 +345,7 @@ export function PostComposer({ user, onCreated }) {
       setText("");
       clearItems();
       resetPoll();
+      setExpanded(false);
       setIsSensitive(false);
       setTags([]);
       setTagHint("");
@@ -365,28 +371,92 @@ export function PostComposer({ user, onCreated }) {
     .slice(0, 1)
     .toUpperCase();
 
+  const avatarNode = (
+    <span
+      className={withAvatarRing(
+        user,
+        "grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full bg-[var(--cz-border-strong)] text-[13px] font-bold text-[var(--cz-text-primary)]",
+      )}
+    >
+      {user?.avatarUrl ? (
+        <CzImage
+          src={user.avatarUrl}
+          alt={user?.username}
+          className="h-full w-full rounded-full"
+          imgClassName="h-full w-full"
+        />
+      ) : (
+        initials
+      )}
+    </span>
+  );
+
+  const open = expanded || hasContent || pollOpen;
+
+  const openComposer = () => {
+    setExpanded(true);
+    requestAnimationFrame(() => textRef.current?.focus());
+  };
+
+  const closeComposer = useCallback(() => {
+    if (hasContent || pollOpen) return;
+    setExpanded(false);
+  }, [hasContent, pollOpen]);
+
+  // Click outside or press Escape to fold an empty composer back to one line.
+  useEffect(() => {
+    if (!expanded) return;
+    const onDown = (e) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target)) {
+        closeComposer();
+      }
+    };
+    const onKey = (e) => {
+      if (e.key === "Escape") closeComposer();
+    };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("touchstart", onDown);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("touchstart", onDown);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [expanded, closeComposer]);
+
   return (
-    <form onSubmit={onSubmit} className="cz-row px-4 py-3">
+    <form onSubmit={onSubmit} className="cz-row px-4 py-3" ref={wrapRef}>
       <div className="flex gap-3">
-        <span
-          className={withAvatarRing(
-            user,
-            "grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full bg-[var(--cz-border-strong)] text-[13px] font-bold text-[var(--cz-text-primary)]",
-          )}
-        >
-          {user?.avatarUrl ? (
-            <CzImage
-              src={user.avatarUrl}
-              alt={user?.username}
-              className="h-full w-full rounded-full"
-              imgClassName="h-full w-full"
-            />
-          ) : (
-            initials
-          )}
-        </span>
+        {avatarNode}
 
         <div className="min-w-0 flex-1">
+          {/* Collapsed line: folds away as the composer grows in place. */}
+          <div
+            className={cn("t-collapse", open ? "is-closed" : "is-open")}
+            aria-hidden={open}
+          >
+            <div>
+              <button
+                type="button"
+                onClick={openComposer}
+                tabIndex={open ? -1 : 0}
+                className={cn(
+                  "flex h-[46px] w-full items-center rounded-full bg-[var(--cz-surface-strong)] px-4 text-left text-[15px] text-[var(--cz-text-secondary)] transition-colors hover:bg-[var(--cz-border)]",
+                  open && "pointer-events-none opacity-0",
+                )}
+              >
+                What&apos;s happening on campus?
+              </button>
+            </div>
+          </div>
+
+          {/* Full composer: 0fr → 1fr in CSS, so the height is real. */}
+          <div
+            className={cn("t-collapse", open ? "is-open" : "is-closed")}
+            aria-hidden={!open}
+            inert={!open}
+          >
+            <div>
           <div className="relative">
             {/* DESIGN.md — the composer is bare text on the surface, not a box. */}
             <textarea
@@ -739,6 +809,8 @@ export function PostComposer({ user, onCreated }) {
             hint={tagHint}
             onClose={() => setTopicPickerOpen(false)}
           />
+            </div>
+          </div>
         </div>
       </div>
     </form>

@@ -770,6 +770,36 @@ body {
   }
 }
 
+/* ── Transitions: collapsing panel ─────────────────────────
+   Used by the home composer: 0fr → 1fr grows the box to its natural
+   height (no guessed max-height), with overflow hidden on the child so
+   the closed state takes no space. Open state lets overflow show again
+   so the @mention dropdown is not clipped. */
+.t-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 280ms
+    var(--modal-ease, cubic-bezier(0.2, 0, 0, 1));
+}
+.t-collapse > * {
+  min-height: 0;
+  overflow: hidden;
+}
+.t-collapse.is-open {
+  grid-template-rows: 1fr;
+}
+.t-collapse.is-open > * {
+  overflow: visible;
+}
+.t-collapse.is-closed {
+  grid-template-rows: 0fr;
+}
+@media (prefers-reduced-motion: reduce) {
+  .t-collapse {
+    transition: none;
+  }
+}
+
 /* ── Transitions: menu / popover ─────────────────────────
    Dropdown overlays (OverflowMenu, MentionSuggest): same 16px radius +
    shadow-sm surface as DESIGN.md, with a small scale + rise + deblur.
