@@ -1672,3 +1672,26 @@ input[type="number"] {
     ),
     linear-gradient(135deg, rgba(22, 35, 39, 0.88), rgba(41, 55, 70, 0.66));
 }
+
+/* ── Landing (v2) — scoped logo azure ────────────────────────
+   The landing accent is the logo's own blue (sampled from
+   campusZen.png: deep azure #086ef4 → sky #32b4ff), scoped here
+   so the app's --cz-accent system is untouched. #086ef4 carries
+   text/fills at 4.6:1 on white; the sky tone is the dark-mode ink. */
+.cz-landing {
+  --lz-accent: #0a71f4;
+  --lz-accent-fill: #086ef4;
+  --lz-accent-fill-hover: #065cd0;
+  --lz-accent-ink: #086ef4;
+  --lz-accent-soft: rgba(8, 110, 244, 0.1);
+  --lz-accent-softer: rgba(8, 110, 244, 0.06);
+}
+.dark .cz-landing {
+  --lz-accent-ink: #32b4ff;
+  --lz-accent-soft: rgba(50, 180, 255, 0.14);
+  --lz-accent-softer: rgba(50, 180, 255, 0.08);
+}
+.cz-landing *:focus-visible {
+  outline: 2px solid var(--lz-accent-ink);
+  outline-offset: 2px;
+}

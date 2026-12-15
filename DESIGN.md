@@ -361,3 +361,13 @@ X enforces a monochrome interface with exactly one chromatic accent. The system 
   --shadow-sm: rgba(101, 119, 134, 0.2) 0px 0px 8px 0px, rgba(101, 119, 134, 0.25) 0px 1px 3px 1px;
 }
 ```
+
+## Landing exception (v2 landing page only)
+
+The logged-out landing (`frontend/app/page.js`, wrapper class `.cz-landing`
+in `frontend/app/globals.css`) wears the logo's own azure, sampled from
+`campusZen.png` (deep `#086ef4` → sky `#32b4ff`): `#086ef4` for CTA fills
+and text links (4.6:1 on white), `#0a71f4` decorative, and `#32b4ff` as the
+dark-mode ink. This is deliberately scoped to the landing — the app, auth
+and all other surfaces keep `--cz-accent: #1d9bf0` above.
+Landing buttons use 12px radius; cards 16px; pills remain for chips/avatars.
