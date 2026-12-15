@@ -27,6 +27,11 @@ export const notificationController = {
     res.json({ success: true, data: { notification: notif } });
   }),
 
+  markReadMany: asyncHandler(async (req, res) => {
+    const result = await notificationService.markReadMany(req.user._id, req.body.ids);
+    respond(res, result);
+  }),
+
   markAllRead: asyncHandler(async (req, res) => {
     const result = await notificationService.markAllRead(req.user._id);
     respond(res, result);

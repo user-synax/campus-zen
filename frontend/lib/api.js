@@ -380,6 +380,12 @@ export const api = {
     request(`/api/notifications/${encodeURIComponent(id)}/read`, {
       method: "PATCH",
     }),
+  // Grouped rows: one PATCH marks every member read.
+  markNotificationsRead: (ids) =>
+    request("/api/notifications/read-batch", {
+      method: "PATCH",
+      body: { ids },
+    }),
   markAllNotificationsRead: () =>
     request("/api/notifications/read-all", { method: "PATCH" }),
   deleteNotification: (id) =>

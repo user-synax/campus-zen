@@ -157,6 +157,24 @@ export const notificationService = {
     return notif;
   },
 
+  // Mark a whole group read in one round trip. Used by the grouped feed rows
+  // ("3 people liked your post") so a tap does not fire one PATCH per actor.
+  async markReadMany(recipientId, ids) {
+    const clean = [
+      ...new Set(
+        (ids || []).map(String).filter((id) => /^[a-f\d]{24}$/i.test(id)),
+      ),
+    ];
+    if (!clean.length) return { message: "Nothing to mark", updated: 0 };
+    const res = await Notification.updateMany(
+      { _id: { $in: clean }, recipient: recipientId, read: false },
+      { $set: { read: true } },
+    );
+    const unreadCount = await Notification.countDocuments({ recipient: recipientId, read: false });
+    pushUnreadCount(recipientId, unreadCount);
+    return { message: "Marked as read", updated: res.modifiedCount ?? 0 };
+  },
+
   async markAllRead(recipientId) {
     await Notification.updateMany({ recipient: recipientId, read: false }, { $set: { read: true } });
     // Push updated unread count via SSE

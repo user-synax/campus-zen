@@ -810,6 +810,16 @@ export function useMarkNotificationRead() {
   });
 }
 
+export function useMarkNotificationsRead() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (ids) => api.markNotificationsRead(ids),
+    onSettled: () => {
+      qc.invalidateQueries({ queryKey: ["unreadCount"] });
+    },
+  });
+}
+
 export function useMarkAllNotificationsRead() {
   const qc = useQueryClient();
   return useMutation({
