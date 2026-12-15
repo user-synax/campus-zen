@@ -1695,3 +1695,26 @@ input[type="number"] {
   outline: 2px solid var(--lz-accent-ink);
   outline-offset: 2px;
 }
+
+/* ── Auth (signup/login shell) — scoped logo azure ───────────
+   Same sampled logo blue as the landing, applied by overriding
+   the app accent inside the auth wrapper only: every primary
+   button, link, focus ring and checkbox in auth picks it up
+   with no per-component changes. The app proper keeps X Blue. */
+.cz-auth {
+  --cz-accent: #086ef4;
+  --cz-accent-hover: #065cd0;
+  --cz-accent-press: #054db3;
+  --cz-accent-soft: rgba(8, 110, 244, 0.1);
+  --cz-accent-softer: rgba(8, 110, 244, 0.06);
+  --ring: #086ef4;
+  /* Dark mode sets --cz-text-inverse to black (for the light X-blue fill);
+     on azure the CTA label/checkmark must stay white in both themes. */
+  --cz-text-inverse: #ffffff;
+}
+.cz-auth .cz-float-box:focus-within:not(.is-error) {
+  border-color: var(--cz-accent);
+  box-shadow:
+    0 0 0 1px var(--cz-accent),
+    0 0 0 4px rgba(8, 110, 244, 0.12);
+}

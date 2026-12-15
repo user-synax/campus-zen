@@ -174,60 +174,54 @@ export default function LoginPage() {
               }}
             />
 
-            <div className="flex flex-col gap-1.5">
-              <div className="flex items-center justify-end">
-                <Link
-                  href="/forgot-password"
-                  className="text-[15px] font-bold text-[var(--cz-accent)] hover:underline"
+            <FloatingInput
+              ref={pwRef}
+              id="password"
+              label="Password"
+              type={showPw ? "text" : "password"}
+              autoComplete="current-password"
+              value={password}
+              error={errors.password}
+              shaking={!!shake.password}
+              onChange={(e) => {
+                setPassword(e.target.value);
+                if (errors.password)
+                  setErrors((p) => ({ ...p, password: undefined }));
+                setServerMsg(null);
+              }}
+              suffix={
+                <button
+                  type="button"
+                  aria-label={showPw ? "Hide password" : "Show password"}
+                  onClick={() => setShowPw((v) => !v)}
+                  className="-mr-1 grid h-[32px] w-[32px] place-items-center rounded-full text-[var(--cz-text-secondary)] transition-colors hover:bg-[var(--cz-border)] hover:text-[var(--cz-text-primary)]"
                 >
-                  Forgot password?
-                </Link>
-              </div>
-              <FloatingInput
-                ref={pwRef}
-                id="password"
-                prefix="&#8226;"
-                label="Password"
-                type={showPw ? "text" : "password"}
-                autoComplete="current-password"
-                value={password}
-                error={errors.password}
-                shaking={!!shake.password}
-                onChange={(e) => {
-                  setPassword(e.target.value);
-                  if (errors.password)
-                    setErrors((p) => ({ ...p, password: undefined }));
-                  setServerMsg(null);
-                }}
-                suffix={
-                  <button
-                    type="button"
-                    aria-label={showPw ? "Hide password" : "Show password"}
-                    onClick={() => setShowPw((v) => !v)}
-                    className="-mr-1 grid h-[32px] w-[32px] place-items-center rounded-full text-[var(--cz-text-secondary)] transition-colors hover:bg-[var(--cz-border)] hover:text-[var(--cz-text-primary)]"
-                  >
-                    <span
-                      className="t-icon-swap"
-                      data-state={showPw ? "b" : "a"}
-                    >
-                      <span className="t-icon" data-icon="a">
-                        <Eye className="h-[18px] w-[18px]" aria-hidden />
-                      </span>
-                      <span className="t-icon" data-icon="b">
-                        <EyeOff className="h-[18px] w-[18px]" aria-hidden />
-                      </span>
+                  <span className="t-icon-swap" data-state={showPw ? "b" : "a"}>
+                    <span className="t-icon" data-icon="a">
+                      <Eye className="h-[18px] w-[18px]" aria-hidden />
                     </span>
-                  </button>
-                }
-              />
-            </div>
-
-            <Checkbox
-              id="remember"
-              checked={remember}
-              onChange={setRemember}
-              label="Remember me"
+                    <span className="t-icon" data-icon="b">
+                      <EyeOff className="h-[18px] w-[18px]" aria-hidden />
+                    </span>
+                  </span>
+                </button>
+              }
             />
+
+            <div className="flex items-center justify-between gap-4">
+              <Checkbox
+                id="remember"
+                checked={remember}
+                onChange={setRemember}
+                label="Remember me"
+              />
+              <Link
+                href="/forgot-password"
+                className="shrink-0 text-[15px] font-bold text-[var(--cz-accent)] hover:underline"
+              >
+                Forgot password?
+              </Link>
+            </div>
 
             <Button
               type="submit"

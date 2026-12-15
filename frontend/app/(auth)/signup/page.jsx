@@ -270,7 +270,10 @@ export default function SignupPage() {
         <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
           {serverError ? (
             <div className="flex items-start gap-2 rounded-[4px] bg-[color-mix(in_srgb,var(--cz-error)_10%,transparent)] px-3 py-2.5 text-[15px] leading-[20px] text-[var(--cz-error)]">
-              <AlertCircle className="mt-0.5 h-[18px] w-[18px] shrink-0" aria-hidden />{" "}
+              <AlertCircle
+                className="mt-0.5 h-[18px] w-[18px] shrink-0"
+                aria-hidden
+              />{" "}
               <span>{serverError}</span>
             </div>
           ) : null}
@@ -292,11 +295,6 @@ export default function SignupPage() {
           />
 
           <div className="flex flex-col gap-1.5">
-            <div className="flex items-center justify-end">
-              <span className="text-[13px] text-[var(--cz-text-secondary)]">
-                @username
-              </span>
-            </div>
             <FloatingInput
               ref={userRef}
               id="username"
@@ -377,6 +375,43 @@ export default function SignupPage() {
             </p>
           </div>
 
+          <div className="flex flex-col gap-1.5">
+            <FloatingInput
+              ref={pwRef}
+              id="password"
+              label="Password"
+              type={showPw ? "text" : "password"}
+              autoComplete="new-password"
+              value={password}
+              error={errors.password}
+              shaking={!!shake.password}
+              onChange={(e) => {
+                setPassword(e.target.value);
+                if (errors.password)
+                  setErrors((p) => ({ ...p, password: undefined }));
+                setServerError("");
+              }}
+              suffix={
+                <button
+                  type="button"
+                  aria-label={showPw ? "Hide password" : "Show password"}
+                  onClick={() => setShowPw((v) => !v)}
+                  className="-mr-1 grid h-[32px] w-[32px] shrink-0 place-items-center rounded-full text-[var(--cz-text-secondary)] transition-colors hover:bg-[var(--cz-border)] hover:text-[var(--cz-text-primary)]"
+                >
+                  <span className="t-icon-swap" data-state={showPw ? "b" : "a"}>
+                    <span className="t-icon" data-icon="a">
+                      <Eye className="h-[18px] w-[18px]" aria-hidden />
+                    </span>
+                    <span className="t-icon" data-icon="b">
+                      <EyeOff className="h-[18px] w-[18px]" aria-hidden />
+                    </span>
+                  </span>
+                </button>
+              }
+            />
+            <PasswordStrength password={password} />
+          </div>
+
           <div className="flex flex-col gap-1">
             <span className="text-[13px] font-bold text-[var(--cz-text-secondary)]">
               College
@@ -412,8 +447,7 @@ export default function SignupPage() {
               shaking={!!shake.dob}
               onChange={(e) => {
                 setDob(e.target.value);
-                if (errors.dob)
-                  setErrors((p) => ({ ...p, dob: undefined }));
+                if (errors.dob) setErrors((p) => ({ ...p, dob: undefined }));
                 setServerError("");
               }}
             />
@@ -461,43 +495,6 @@ export default function SignupPage() {
             </div>
           ) : null}
 
-          <div className="flex flex-col gap-1.5">
-            <FloatingInput
-              ref={pwRef}
-              id="password"
-              label="Password"
-              type={showPw ? "text" : "password"}
-              autoComplete="new-password"
-              value={password}
-              error={errors.password}
-              shaking={!!shake.password}
-              onChange={(e) => {
-                setPassword(e.target.value);
-                if (errors.password)
-                  setErrors((p) => ({ ...p, password: undefined }));
-                setServerError("");
-              }}
-              suffix={
-                <button
-                  type="button"
-                  aria-label={showPw ? "Hide password" : "Show password"}
-                  onClick={() => setShowPw((v) => !v)}
-                  className="-mr-1 grid h-[32px] w-[32px] shrink-0 place-items-center rounded-full text-[var(--cz-text-secondary)] transition-colors hover:bg-[var(--cz-border)] hover:text-[var(--cz-text-primary)]"
-                >
-                  <span className="t-icon-swap" data-state={showPw ? "b" : "a"}>
-                    <span className="t-icon" data-icon="a">
-                      <Eye className="h-[18px] w-[18px]" aria-hidden />
-                    </span>
-                    <span className="t-icon" data-icon="b">
-                      <EyeOff className="h-[18px] w-[18px]" aria-hidden />
-                    </span>
-                  </span>
-                </button>
-              }
-            />
-            <PasswordStrength password={password} />
-          </div>
-
           <div className="flex flex-col gap-3 rounded-[12px] border border-[var(--cz-border)] p-3">
             <label className="flex items-start gap-2.5 text-[13px] leading-[18px] text-[var(--cz-text-secondary)]">
               <input
@@ -512,11 +509,17 @@ export default function SignupPage() {
               />
               <span>
                 I agree to the{" "}
-                <Link href="/terms" className="font-bold text-[var(--cz-accent)] hover:underline">
+                <Link
+                  href="/terms"
+                  className="font-bold text-[var(--cz-accent)] hover:underline"
+                >
                   Terms
                 </Link>{" "}
                 and{" "}
-                <Link href="/privacy" className="font-bold text-[var(--cz-accent)] hover:underline">
+                <Link
+                  href="/privacy"
+                  className="font-bold text-[var(--cz-accent)] hover:underline"
+                >
                   Privacy Notice
                 </Link>
                 , and I consent to CampusZen processing my data as described
