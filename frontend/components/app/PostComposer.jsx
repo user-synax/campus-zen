@@ -8,7 +8,7 @@ import {
   Tags,
   X,
 } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { CzImage } from "@/components/app/CzImage";
 import { InterestTagPickerModal } from "@/components/app/InterestTagPickerModal";
 import {
@@ -47,6 +47,12 @@ export function PostComposer({ user, onCreated }) {
   const [error, setError] = useState("");
   const fileInputRef = useRef(null);
   const textRef = useRef(null);
+  // One shared tooltip bubble for the action row (transitions-dev 17).
+  // Text/position are written imperatively so the travel tween and
+  // viewport clamping stay in sync without re-rendering per hover.
+  const tipRef = useRef(null);
+  const tipTextRef = useRef(null);
+  const tipId = useId();
   // Up to 3 interest tags route the post into the Interest Hub. Optional —
   // untagged posts never surface there. The picker lives in a modal opened
   // from the action bar (like Image / Poll).
@@ -405,6 +411,53 @@ export function PostComposer({ user, onCreated }) {
     setExpanded(false);
   }, [hasContent, pollOpen]);
 
+  const hideTip = useCallback(() => {
+    const tip = tipRef.current;
+    if (!tip) return;
+    tip.dataset.show = "false";
+    tip.setAttribute("aria-hidden", "true");
+  }, []);
+
+  // Place the shared bubble over the trigger: snap geometry while
+  // hidden (only the appear plays), travel while already showing.
+  const showTip = useCallback((anchor) => {
+    const tip = tipRef.current;
+    const textEl = tipTextRef.current;
+    if (!tip || !textEl || !anchor) return;
+    const label = anchor.getAttribute("data-tooltip") || "";
+    if (!label) return;
+    const showing = tip.dataset.show === "true";
+    textEl.textContent = label;
+    const r = anchor.getBoundingClientRect();
+    const w = tip.offsetWidth;
+    const cx = Math.min(
+      Math.max(r.left + r.width / 2, w / 2 + 8),
+      window.innerWidth - w / 2 - 8,
+    );
+    if (!showing) tip.style.transition = "none";
+    tip.style.left = `${cx}px`;
+    tip.style.top = `${r.top - 8}px`;
+    if (!showing) {
+      void tip.offsetWidth;
+      tip.style.transition = "";
+    }
+    tip.dataset.show = "true";
+    tip.setAttribute("aria-hidden", "false");
+  }, []);
+
+  const onTipEnter = (e) => showTip(e.currentTarget);
+
+  // A fixed bubble would float stale if the page scrolls/resizes
+  // under the hovered icon — hide it instead of tracking.
+  useEffect(() => {
+    window.addEventListener("scroll", hideTip, { capture: true, passive: true });
+    window.addEventListener("resize", hideTip);
+    return () => {
+      window.removeEventListener("scroll", hideTip, { capture: true });
+      window.removeEventListener("resize", hideTip);
+    };
+  }, [hideTip]);
+
   // Click outside or press Escape to fold an empty composer back to one line.
   useEffect(() => {
     if (!expanded) return;
@@ -625,14 +678,31 @@ export function PostComposer({ user, onCreated }) {
             </p>
           ) : null}
 
-          <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1.5">
+          <div
+            className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1.5"
+            onPointerLeave={hideTip}
+            onBlur={hideTip}
+            onClick={hideTip}
+          >
             <div className="flex min-w-0 items-center gap-1">
+              <span
+                className="inline-flex shrink-0"
+                data-tooltip={
+                  pollOpen
+                    ? "Remove the poll to add media"
+                    : items.length >= MEDIA_LIMITS.MAX_FILES
+                      ? `Maximum ${MEDIA_LIMITS.MAX_FILES} attachments`
+                      : "Add photos, GIFs or video"
+                }
+                onPointerEnter={onTipEnter}
+                onFocus={onTipEnter}
+              >
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 disabled={pollOpen || items.length >= MEDIA_LIMITS.MAX_FILES}
                 aria-label="Add photos, GIF or video"
-                title="Photos, GIFs, video (25MB / 60s). Tip: Cmd+Enter to post"
+                aria-describedby={tipId}
                 className={cn(
                   iconBtnClass,
                   items.length ? iconActive : iconIdle,
@@ -648,6 +718,19 @@ export function PostComposer({ user, onCreated }) {
                   />
                 )}
               </button>
+              </span>
+              <span
+                className="inline-flex shrink-0"
+                data-tooltip={
+                  items.length
+                    ? "Remove media to add a poll"
+                    : pollOpen
+                      ? "Remove poll"
+                      : "Add a poll"
+                }
+                onPointerEnter={onTipEnter}
+                onFocus={onTipEnter}
+              >
               <button
                 type="button"
                 onClick={() => {
@@ -656,6 +739,7 @@ export function PostComposer({ user, onCreated }) {
                 }}
                 disabled={items.length > 0}
                 aria-label={pollOpen ? "Remove poll" : "Add poll"}
+                aria-describedby={tipId}
                 aria-pressed={pollOpen}
                 className={cn(
                   iconBtnClass,
@@ -665,6 +749,17 @@ export function PostComposer({ user, onCreated }) {
               >
                 <BarChart2 className="h-5 w-5" strokeWidth={1.7} aria-hidden />
               </button>
+              </span>
+              <span
+                className="inline-flex shrink-0"
+                data-tooltip={
+                  tags.length
+                    ? `${tags.length} selected — tap to edit topics`
+                    : "Post topics — up to 3 for the Interest Hub"
+                }
+                onPointerEnter={onTipEnter}
+                onFocus={onTipEnter}
+              >
               <button
                 type="button"
                 onClick={() => {
@@ -673,12 +768,12 @@ export function PostComposer({ user, onCreated }) {
                 }}
                 aria-haspopup="dialog"
                 aria-expanded={topicPickerOpen}
+                aria-describedby={tipId}
                 aria-label={
                   tags.length
                     ? `Edit post topics — ${tags.length} selected`
                     : "Choose post topics"
                 }
-                title="Post topics (optional) — pick up to 3, they route this post into the Interest Hub"
                 className={cn(
                   "relative",
                   iconBtnClass,
@@ -695,6 +790,7 @@ export function PostComposer({ user, onCreated }) {
                   </span>
                 ) : null}
               </button>
+              </span>
               <input
                 ref={fileInputRef}
                 type="file"
@@ -707,12 +803,22 @@ export function PostComposer({ user, onCreated }) {
                 aria-hidden
                 className="mx-1.5 h-5 w-px shrink-0 bg-[var(--cz-border)]"
               />
+              <span
+                className="inline-flex shrink-0"
+                data-tooltip={
+                  isSensitive
+                    ? "Marked 18+ sensitive — tap to unmark"
+                    : "Mark media as 18+ sensitive"
+                }
+                onPointerEnter={onTipEnter}
+                onFocus={onTipEnter}
+              >
               <button
                 type="button"
                 onClick={() => setIsSensitive((v) => !v)}
                 aria-pressed={isSensitive}
+                aria-describedby={tipId}
                 aria-label={isSensitive ? "Unmark as 18+" : "Mark as 18+"}
-                title="Mark media as 18+ — blurred unless viewer enables Show 18+"
                 className={cn(
                   "grid h-[32px] min-w-[42px] shrink-0 cursor-pointer place-items-center rounded-full border px-2 text-[12px] font-extrabold tracking-wide transition-[color,background-color,border-color] duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)]",
                   isSensitive
@@ -722,6 +828,7 @@ export function PostComposer({ user, onCreated }) {
               >
                 18+
               </button>
+              </span>
             </div>
 
             <div className="ml-auto flex items-center gap-3">
@@ -782,6 +889,20 @@ export function PostComposer({ user, onCreated }) {
 
             </div>
           </div>
+
+          {/* Shared tooltip bubble for the action row — fixed and
+              outside the collapsing body so it is never clipped.
+              Text/position are written by showTip/hideTip. */}
+          <span
+            ref={tipRef}
+            id={tipId}
+            role="tooltip"
+            aria-hidden="true"
+            data-show="false"
+            className="t-tt"
+          >
+            <span ref={tipTextRef} className="t-tt-text" />
+          </span>
 
           {/* Topic picker modal — outside the collapsing body so its
               fixed overlay is never clipped by overflow/transform.

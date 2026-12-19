@@ -256,6 +256,16 @@
   --panel-blur: 2px;
   --panel-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
+  /* tooltip (transitions-dev 17) — colors map to cz tokens below
+     so the bubble follows light/dark like every other surface */
+  --tt-in-dur: 150ms;
+  --tt-out-dur: 50ms;
+  --tt-delay: 80ms;
+  --tt-move-dur: 160ms;
+  --tt-move-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --tt-bg: var(--cz-elevated);
+  --tt-fg: var(--cz-text-primary);
+
   /* like */
   --like-color: #f91880;
   --like-fill: 150ms;
@@ -830,6 +840,61 @@ body {
   }
   .t-composer-pop {
     animation: none !important;
+  }
+}
+
+/* ── Transitions: tooltip ────────────────────────────────
+   Tooltip open/close (17): one shared bubble for a row of icon
+   triggers. It appears with a short delay, hides immediately on
+   leave, and travels (left/top tween) between neighbouring
+   triggers instead of popping a new bubble. The bubble is
+   position:fixed and lives OUTSIDE the composer's overflow-hidden
+   body, so it is never clipped — JS writes its clamped left/top
+   from the hovered trigger's rect. Colors follow cz tokens. */
+.t-tt {
+  position: fixed;
+  z-index: 70;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: max-content;
+  max-width: min(260px, calc(100vw - 16px));
+  padding: 6px 12px;
+  border: 1px solid var(--cz-border);
+  border-radius: 9999px;
+  background: var(--tt-bg);
+  color: var(--tt-fg);
+  box-shadow: var(--shadow-sm);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  white-space: normal;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -100%) scale(var(--scale-small));
+  transform-origin: 50% 100%;
+  /* Leave state: no delay, so hiding snaps back immediately. */
+  transition:
+    opacity var(--tt-out-dur) ease-out,
+    transform var(--tt-out-dur) ease-out,
+    left var(--tt-move-dur) var(--tt-move-ease),
+    top var(--tt-move-dur) var(--tt-move-ease);
+}
+/* Appear delay belongs only to the show rule; a retarget while
+   showing carries no delay and the bubble just travels. */
+.t-tt[data-show="true"] {
+  opacity: 1;
+  transform: translate(-50%, -100%) scale(1);
+  transition:
+    opacity var(--tt-in-dur) ease-out var(--tt-delay),
+    transform var(--tt-in-dur) ease-out var(--tt-delay),
+    left var(--tt-move-dur) var(--tt-move-ease),
+    top var(--tt-move-dur) var(--tt-move-ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  .t-tt {
+    transition: none !important;
   }
 }
 
