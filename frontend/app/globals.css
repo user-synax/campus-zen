@@ -770,33 +770,66 @@ body {
   }
 }
 
-/* ── Transitions: collapsing panel ─────────────────────────
-   Used by the home composer: 0fr → 1fr grows the box to its natural
-   height (no guessed max-height), with overflow hidden on the child so
-   the closed state takes no space. Open state lets overflow show again
-   so the @mention dropdown is not clipped. */
-.t-collapse {
+/* ── Transitions: composer expand / collapse ─────────────
+   Panel reveal (07) + accordion (21): the row under the textarea
+   grows via grid-rows 0fr → 1fr (no JS measuring) while fading,
+   deblurring and rising on the panel tokens — 400ms open / 350ms
+   close, one ease. The textarea itself stays mounted in both
+   states and only tweens min-height, so focus/caret never jump
+   and the @mention dropdown (outside this body) is never clipped.
+   Padding lives on the inner element, never on the grid track. */
+.t-composer-body {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 280ms
-    var(--modal-ease, cubic-bezier(0.2, 0, 0, 1));
+  transition: grid-template-rows var(--panel-close-dur) var(--panel-ease);
 }
-.t-collapse > * {
+.t-composer[data-open="true"] .t-composer-body {
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--panel-open-dur) var(--panel-ease);
+}
+.t-composer-body-inner {
   min-height: 0;
   overflow: hidden;
+  opacity: 0;
+  filter: blur(var(--blur-small));
+  transform: translateY(var(--distance-small));
+  transition:
+    opacity var(--panel-close-dur) var(--panel-ease),
+    filter var(--panel-close-dur) var(--panel-ease),
+    transform var(--panel-close-dur) var(--panel-ease);
 }
-.t-collapse.is-open {
-  grid-template-rows: 1fr;
+.t-composer[data-open="true"] .t-composer-body-inner {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+  transition:
+    opacity var(--panel-open-dur) var(--panel-ease),
+    filter var(--panel-open-dur) var(--panel-ease),
+    transform var(--panel-open-dur) var(--panel-ease);
 }
-.t-collapse.is-open > * {
-  overflow: visible;
+/* Media / poll mounting inside the already-open composer. */
+@keyframes t-composer-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--distance-small)) scale(0.99);
+    filter: blur(var(--blur-small));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
 }
-.t-collapse.is-closed {
-  grid-template-rows: 0fr;
+.t-composer-pop {
+  animation: t-composer-in var(--duration-fast) var(--ease-smooth-out);
 }
 @media (prefers-reduced-motion: reduce) {
-  .t-collapse {
-    transition: none;
+  .t-composer-body,
+  .t-composer-body-inner {
+    transition: none !important;
+  }
+  .t-composer-pop {
+    animation: none !important;
   }
 }
 

@@ -5,6 +5,17 @@
       "type": "remote",
       "enabled": true,
       "url": "https://mcp.appwrite.io/"
+    },
+    "graphify": {
+      "type": "remote",
+      "url": "https://api.graphify.com/mcp",
+      "enabled": true
+    }
+  },
+  "servers": {
+    "graphify": {
+      "type": "remote",
+      "url": "https://api.graphify.com/mcp"
     }
   }
 }

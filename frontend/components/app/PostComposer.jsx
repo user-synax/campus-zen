@@ -5,7 +5,6 @@ import {
   Film,
   Image as ImageIcon,
   Loader2,
-  Smile,
   Tags,
   X,
 } from "lucide-react";
@@ -356,8 +355,8 @@ export function PostComposer({ user, onCreated }) {
       } catch {}
       window.dispatchEvent(new Event("cz:hashtag-trending"));
       onCreated?.(res.data?.post);
-      // Keep focus in the box so rapid post → post stays keyboard-first.
-      requestAnimationFrame(() => textRef.current?.focus());
+      // No refocus here: focusing the textarea would re-open the
+      // composer we just folded (onFocus expands it).
     } catch (err) {
       const data = err.data || {};
       setError(data.message || err.message || "Failed to post");
@@ -393,10 +392,13 @@ export function PostComposer({ user, onCreated }) {
 
   const open = expanded || hasContent || pollOpen;
 
-  const openComposer = () => {
-    setExpanded(true);
-    requestAnimationFrame(() => textRef.current?.focus());
-  };
+  // Photo-style action row: quiet grey icons at rest, accent on
+  // hover/active. One shared base so the three icon buttons match.
+  const iconBtnClass =
+    "grid h-10 w-10 shrink-0 cursor-pointer place-items-center rounded-full transition-[color,background-color] duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)] disabled:hover:bg-transparent disabled:hover:text-[var(--cz-text-secondary)]";
+  const iconIdle =
+    "text-[var(--cz-text-secondary)] hover:bg-[var(--cz-accent-soft)] hover:text-[var(--cz-accent)]";
+  const iconActive = "bg-[var(--cz-accent-soft)] text-[var(--cz-accent)]";
 
   const closeComposer = useCallback(() => {
     if (hasContent || pollOpen) return;
@@ -429,40 +431,18 @@ export function PostComposer({ user, onCreated }) {
       <div className="flex gap-3">
         {avatarNode}
 
-        <div className="min-w-0 flex-1">
-          {/* Collapsed line: folds away as the composer grows in place. */}
-          <div
-            className={cn("t-collapse", open ? "is-closed" : "is-open")}
-            aria-hidden={open}
-          >
-            <div>
-              <button
-                type="button"
-                onClick={openComposer}
-                tabIndex={open ? -1 : 0}
-                className={cn(
-                  "flex h-[46px] w-full items-center rounded-full bg-[var(--cz-surface-strong)] px-4 text-left text-[15px] text-[var(--cz-text-secondary)] transition-colors hover:bg-[var(--cz-border)]",
-                  open && "pointer-events-none opacity-0",
-                )}
-              >
-                What&apos;s happening on campus?
-              </button>
-            </div>
-          </div>
-
-          {/* Full composer: 0fr → 1fr in CSS, so the height is real. */}
-          <div
-            className={cn("t-collapse", open ? "is-open" : "is-closed")}
-            aria-hidden={!open}
-            inert={!open}
-          >
-            <div>
+        {/* One textarea in both states — it never remounts, so focus
+            and the caret stay put while the row below panel-reveals.
+            Clicking/focusing the bare line is what expands it. */}
+        <div className="t-composer min-w-0 flex-1" data-open={String(open)}>
           <div className="relative">
             {/* DESIGN.md — the composer is bare text on the surface, not a box. */}
             <textarea
               ref={textRef}
               value={text}
               onChange={(e) => setText(e.target.value)}
+              onFocus={() => setExpanded(true)}
+              onClick={() => setExpanded(true)}
               onSelect={mention.recheck}
               onKeyDown={(e) => {
                 if (mention.handleKeyDown(e)) return;
@@ -475,9 +455,14 @@ export function PostComposer({ user, onCreated }) {
               onBlur={() => setTimeout(() => mention.close(), 150)}
               placeholder="What's happening?"
               aria-label="Post text"
-              rows={2}
+              rows={open ? 2 : 1}
               maxLength={520}
-              className="max-h-[200px] min-h-[56px] w-full resize-none overflow-y-auto bg-transparent pb-2 text-[20px] leading-[24px] text-[var(--cz-text-primary)] outline-none placeholder:text-[var(--cz-text-secondary)]"
+              className={cn(
+                "max-h-[200px] w-full resize-none overflow-y-auto bg-transparent pb-2 text-[20px] leading-[28px] text-[var(--cz-text-primary)] outline-none transition-[min-height] ease-[var(--panel-ease)] placeholder:text-[var(--cz-text-secondary)]",
+                open
+                  ? "min-h-[56px] duration-[var(--panel-open-dur)]"
+                  : "min-h-[40px] duration-[var(--panel-close-dur)]",
+              )}
             />
             <MentionSuggest
               open={mention.open}
@@ -488,13 +473,17 @@ export function PostComposer({ user, onCreated }) {
             />
           </div>
 
+          {/* Everything under the textarea panel-reveals open/closed.
+              The textarea and @mention list stay outside, unclipped. */}
+          <div className="t-composer-body" aria-hidden={!open} inert={!open}>
+            <div className="t-composer-body-inner">
           {/* Topics are chosen in the action bar's picker modal — nothing
               inline, the composer stays visually bare like before. */}
 
           {items.length ? (
             <div
               className={cn(
-                "mt-2 grid gap-1 overflow-hidden rounded-[16px] border border-[var(--cz-border)]",
+                "t-composer-pop mt-2 grid gap-1 overflow-hidden rounded-[16px] border border-[var(--cz-border)]",
                 items.length > 1 && "grid-cols-2",
               )}
             >
@@ -552,7 +541,7 @@ export function PostComposer({ user, onCreated }) {
           ) : null}
 
           {pollOpen ? (
-            <div className="mt-2 overflow-hidden rounded-[16px] border border-[var(--cz-border)]">
+            <div className="t-composer-pop mt-2 overflow-hidden rounded-[16px] border border-[var(--cz-border)]">
               <div className="flex items-center justify-between border-b border-[var(--cz-border)] px-3 py-2">
                 <span className="text-[14px] font-bold text-[var(--cz-text-primary)]">
                   Poll
@@ -636,26 +625,25 @@ export function PostComposer({ user, onCreated }) {
             </p>
           ) : null}
 
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5">
-            <div className="flex min-w-0 items-center gap-1.5 sm:gap-1">
+          <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1.5">
+            <div className="flex min-w-0 items-center gap-1">
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 disabled={pollOpen || items.length >= MEDIA_LIMITS.MAX_FILES}
                 aria-label="Add photos, GIF or video"
                 title="Photos, GIFs, video (25MB / 60s). Tip: Cmd+Enter to post"
-                className="grid hover:cursor-pointer h-[40px] w-[40px] shrink-0 place-items-center rounded-full text-[var(--cz-accent)] transition-colors hover:bg-[var(--cz-accent-soft)] disabled:opacity-40 disabled:hover:bg-transparent sm:h-[44px] sm:w-[44px]"
+                className={cn(
+                  iconBtnClass,
+                  items.length ? iconActive : iconIdle,
+                )}
               >
                 {items.some((it) => it.kind === "video") ? (
-                  <Film
-                    className="h-[18px] w-[18px] sm:h-[20px] sm:w-[20px]"
-                    strokeWidth={1.9}
-                    aria-hidden
-                  />
+                  <Film className="h-5 w-5" strokeWidth={1.7} aria-hidden />
                 ) : (
                   <ImageIcon
-                    className="h-[18px] w-[18px] sm:h-[20px] sm:w-[20px]"
-                    strokeWidth={1.9}
+                    className="h-5 w-5"
+                    strokeWidth={1.7}
                     aria-hidden
                   />
                 )}
@@ -670,18 +658,12 @@ export function PostComposer({ user, onCreated }) {
                 aria-label={pollOpen ? "Remove poll" : "Add poll"}
                 aria-pressed={pollOpen}
                 className={cn(
-                  "grid h-[40px] w-[40px] hover:cursor-pointer shrink-0 place-items-center rounded-full transition-colors sm:h-[44px] sm:w-[44px]",
-                  pollOpen
-                    ? "bg-[var(--cz-accent-soft)] text-[var(--cz-accent)]"
-                    : "text-[var(--cz-accent)] hover:bg-[var(--cz-accent-soft)]",
+                  iconBtnClass,
+                  pollOpen ? iconActive : iconIdle,
                   items.length > 0 && "opacity-40 hover:bg-transparent",
                 )}
               >
-                <BarChart2
-                  className="h-[18px] w-[18px] sm:h-[20px] sm:w-[20px]"
-                  strokeWidth={1.9}
-                  aria-hidden
-                />
+                <BarChart2 className="h-5 w-5" strokeWidth={1.7} aria-hidden />
               </button>
               <button
                 type="button"
@@ -698,17 +680,12 @@ export function PostComposer({ user, onCreated }) {
                 }
                 title="Post topics (optional) — pick up to 3, they route this post into the Interest Hub"
                 className={cn(
-                  "relative grid hover:cursor-pointer h-[40px] w-[40px] shrink-0 place-items-center rounded-full transition-colors sm:h-[44px] sm:w-[44px]",
-                  tags.length
-                    ? "bg-[var(--cz-accent-soft)] text-[var(--cz-accent)]"
-                    : "text-[var(--cz-accent)] hover:bg-[var(--cz-accent-soft)]",
+                  "relative",
+                  iconBtnClass,
+                  tags.length ? iconActive : iconIdle,
                 )}
               >
-                <Tags
-                  className="h-[18px] w-[18px] sm:h-[20px] sm:w-[20px]"
-                  strokeWidth={1.9}
-                  aria-hidden
-                />
+                <Tags className="h-5 w-5" strokeWidth={1.7} aria-hidden />
                 {tags.length ? (
                   <span
                     aria-hidden
@@ -726,6 +703,10 @@ export function PostComposer({ user, onCreated }) {
                 onChange={handleFilesSelect}
                 className="hidden"
               />
+              <span
+                aria-hidden
+                className="mx-1.5 h-5 w-px shrink-0 bg-[var(--cz-border)]"
+              />
               <button
                 type="button"
                 onClick={() => setIsSensitive((v) => !v)}
@@ -733,7 +714,7 @@ export function PostComposer({ user, onCreated }) {
                 aria-label={isSensitive ? "Unmark as 18+" : "Mark as 18+"}
                 title="Mark media as 18+ — blurred unless viewer enables Show 18+"
                 className={cn(
-                  "grid h-[30px] hover:cursor-pointer min-w-[44px] shrink-0 place-items-center rounded-full border px-2 text-[13px] font-extrabold tracking-wide transition-colors sm:h-[32px] sm:min-w-[48px]",
+                  "grid h-[32px] min-w-[42px] shrink-0 cursor-pointer place-items-center rounded-full border px-2 text-[12px] font-extrabold tracking-wide transition-[color,background-color,border-color] duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)]",
                   isSensitive
                     ? "border-[var(--cz-error)] bg-[var(--cz-error)] text-white"
                     : "border-[var(--cz-border-strong)] text-[var(--cz-text-secondary)] hover:bg-[var(--cz-surface-strong)] hover:text-[var(--cz-text-primary)]",
@@ -741,6 +722,9 @@ export function PostComposer({ user, onCreated }) {
               >
                 18+
               </button>
+            </div>
+
+            <div className="ml-auto flex items-center gap-3">
               {len > 0 ? (
                 <span
                   className={cn(
@@ -762,26 +746,21 @@ export function PostComposer({ user, onCreated }) {
                   {items.length}/{MEDIA_LIMITS.MAX_FILES}
                 </span>
               ) : null}
+              <Button
+                type="submit"
+                disabled={!canPost}
+                className="min-w-[80px] px-5 disabled:bg-[var(--cz-surface-strong)] disabled:text-[var(--cz-text-secondary)] disabled:opacity-100"
+              >
+                {loading ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    Posting
+                  </>
+                ) : (
+                  "Post"
+                )}
+              </Button>
             </div>
-
-            <Button
-              type="submit"
-              disabled={!canPost}
-              size="sm"
-              className="ml-auto min-w-[92px]"
-            >
-              {loading ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                  Posting
-                </>
-              ) : (
-                <>
-                  <Smile className="h-4 w-4" aria-hidden />
-                  Post
-                </>
-              )}
-            </Button>
           </div>
 
           {/* Mobile counter — its own line under all the options, only
@@ -801,7 +780,12 @@ export function PostComposer({ user, onCreated }) {
             </p>
           ) : null}
 
-          {/* Topic picker modal — bottom sheet on phones, dialog on desktop. */}
+            </div>
+          </div>
+
+          {/* Topic picker modal — outside the collapsing body so its
+              fixed overlay is never clipped by overflow/transform.
+              Bottom sheet on phones, dialog on desktop. */}
           <InterestTagPickerModal
             open={topicPickerOpen}
             tags={tags}
@@ -809,8 +793,6 @@ export function PostComposer({ user, onCreated }) {
             hint={tagHint}
             onClose={() => setTopicPickerOpen(false)}
           />
-            </div>
-          </div>
         </div>
       </div>
     </form>
