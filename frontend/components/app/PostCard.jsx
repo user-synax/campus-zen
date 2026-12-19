@@ -94,12 +94,16 @@ function OverflowMenu({
   isPinned,
   pinLoading,
   post,
+  saved,
+  viewCount,
   onPin,
   onEdit,
   onDelete,
   moderatorDelete,
   onReport,
   onShare,
+  onBookmark,
+  onNavigate,
 }) {
   const { show, mountClass } = useAnimatedMount(open);
   if (!show) return null;
@@ -117,6 +121,43 @@ function OverflowMenu({
         <Share2 className="h-[18px] w-[18px] shrink-0" aria-hidden />
         Share to socials
       </button>
+      <button
+        type="button"
+        role="menuitem"
+        onClick={onBookmark}
+        aria-pressed={saved}
+        className={menuItemClass}
+      >
+        <Bookmark
+          className="h-[18px] w-[18px] shrink-0"
+          fill={saved ? "currentColor" : "none"}
+          aria-hidden
+        />
+        {saved ? "Remove bookmark" : "Bookmark"}
+      </button>
+      {viewCount != null ? (
+        isOwn && !post.isAnonymous ? (
+          <Link
+            href="/app/analytics"
+            role="menuitem"
+            onClick={onNavigate}
+            className={menuItemClass}
+          >
+            <BarChartIcon />
+            {Number(viewCount).toLocaleString("en-IN")} views · See insights
+          </Link>
+        ) : (
+          <div
+            className={cn(
+              menuItemClass,
+              "cursor-default hover:bg-transparent",
+            )}
+          >
+            <BarChartIcon />
+            {Number(viewCount).toLocaleString("en-IN")} views
+          </div>
+        )
+      ) : null}
       <div className="my-1 h-px bg-[var(--cz-border)]" aria-hidden />
       {isOwn ? (
         <>
@@ -546,7 +587,7 @@ export function PostCard({
                     aria-label="More post actions"
                     aria-expanded={menuOpen}
                     aria-haspopup="menu"
-                    className="grid h-[34px] w-[34px] place-items-center rounded-full text-[var(--cz-accent)] transition-colors hover:bg-[var(--cz-accent-soft)]"
+                    className="grid h-[34px] w-[34px] place-items-center rounded-full text-[var(--cz-text-secondary)] transition-colors hover:bg-[var(--cz-surface-strong)] hover:text-[var(--cz-text-primary)]"
                   >
                     <MoreHorizontal className="h-[18px] w-[18px]" aria-hidden />
                   </button>
@@ -556,6 +597,13 @@ export function PostCard({
                     isPinned={isPinned}
                     pinLoading={pinLoading}
                     post={post}
+                    saved={saved}
+                    viewCount={viewCount}
+                    onBookmark={() => {
+                      handleBookmark();
+                      setMenuOpen(false);
+                    }}
+                    onNavigate={() => setMenuOpen(false)}
                     onPin={handlePinToggle}
                     onEdit={() => {
                       setMenuOpen(false);
@@ -707,8 +755,10 @@ export function PostCard({
         </div>
 
         {/* ── Post Action Bar ──
-            Six icon+count groups in Graphite at 18.75px, counts at 13px.
-            Repost flips to green, like to pink when active.
+            Exactly four monochrome actions like the reference:
+            comment, repost, like, share. Everything else (bookmark,
+            views, insights) lives in the dot menu above. Anon posts
+            skip repost so a profile repost can't deanonymize them.
 
             Replies live on the post page only — the reply action navigates
             there rather than expanding anything in the feed. */}
@@ -720,7 +770,7 @@ export function PostCard({
                 ? `Reply — ${replyCount} ${replyCount === 1 ? "reply" : "replies"}`
                 : "Reply"
             }
-            className="group/act -ml-2 flex items-center gap-1 rounded-full px-2 py-1 text-[13px] font-medium text-[var(--cz-text-secondary)] transition-colors hover:cursor-pointer hover:bg-[var(--cz-accent-soft)] hover:text-[var(--cz-accent)]"
+            className="group/act -ml-2 flex items-center gap-1 rounded-full px-2 py-1 text-[13px] font-medium text-[var(--cz-text-secondary)] transition-colors hover:cursor-pointer hover:bg-[var(--cz-surface-strong)] hover:text-[var(--cz-text-primary)]"
           >
             <MessageCircle
               className="h-[18px] w-[18px] transition-transform group-hover/act:scale-110"
@@ -736,11 +786,11 @@ export function PostCard({
               data-reposted={reposted ? "true" : "false"}
               aria-label={reposted ? "Undo repost" : "Repost"}
               aria-pressed={reposted}
-              className="group/act -ml-2 flex items-center gap-1 rounded-full px-2 py-1 text-[13px] font-medium transition-colors data-[reposted=false]:text-[var(--cz-text-secondary)] hover:cursor-pointer hover:bg-[color-mix(in_srgb,var(--cz-repost)_12%,transparent)] hover:text-[var(--cz-repost)] data-[reposted=true]:text-[var(--cz-repost)]"
+              className="group/act -ml-2 flex items-center gap-1 rounded-full px-2 py-1 text-[13px] font-medium transition-colors data-[reposted=false]:text-[var(--cz-text-secondary)] hover:cursor-pointer hover:bg-[var(--cz-surface-strong)] hover:text-[var(--cz-text-primary)] data-[reposted=true]:text-[var(--cz-text-primary)]"
             >
               <Repeat2
                 className="h-[18px] w-[18px] transition-transform group-hover/act:scale-110"
-                strokeWidth={1.8}
+                strokeWidth={reposted ? 2.2 : 1.8}
                 aria-hidden
               />
               {repostCount > 0 ? <AnimatedNumber value={repostCount} /> : null}
@@ -752,48 +802,25 @@ export function PostCard({
             data-liked={liked ? "true" : "false"}
             aria-label={liked ? "Unlike" : "Like"}
             aria-pressed={liked}
-            className="t-like group/act -ml-2 flex items-center gap-1 rounded-full px-2 py-1 text-[13px] font-medium transition-colors data-[liked=false]:text-[var(--cz-text-secondary)] hover:cursor-pointer hover:bg-[color-mix(in_srgb,var(--cz-like)_12%,transparent)] hover:text-[var(--cz-like)] data-[liked=true]:text-[var(--cz-like)]"
+            // Monochrome: keep the pop animation, swap its pink for primary.
+            style={{ "--like-color": "var(--cz-text-primary)" }}
+            className="t-like group/act -ml-2 flex items-center gap-1 rounded-full px-2 py-1 text-[13px] font-medium transition-colors data-[liked=false]:text-[var(--cz-text-secondary)] hover:cursor-pointer hover:bg-[var(--cz-surface-strong)] hover:text-[var(--cz-text-primary)] data-[liked=true]:text-[var(--cz-text-primary)]"
           >
             <span className="t-like-icon grid place-items-center">
               <Heart
                 className="t-like-heart h-[18px] w-[18px]"
-                strokeWidth={1.8}
+                strokeWidth={liked ? 2.1 : 1.8}
+                aria-hidden
               />
             </span>
             {likeCount > 0 ? <AnimatedNumber value={likeCount} /> : null}
           </button>
 
-          {/* Views only appears when the API actually reports a count —
-              no dead affordances in the action bar. */}
-          {viewCount != null ? (
-            <span className="-ml-2 flex items-center gap-1 px-2 py-1 text-[13px] font-medium text-[var(--cz-text-secondary)]">
-              <BarChartIcon />
-              <AnimatedNumber value={viewCount} />
-            </span>
-          ) : null}
-
-          {isAnon ? null : (
-            <button
-              onClick={handleBookmark}
-              data-saved={saved ? "true" : "false"}
-              aria-label={saved ? "Remove bookmark" : "Bookmark"}
-              aria-pressed={saved}
-              className="group/act -ml-2 grid place-items-center rounded-full p-2 transition-colors data-[saved=false]:text-[var(--cz-text-secondary)] hover:cursor-pointer hover:bg-[var(--cz-accent-soft)] hover:text-[var(--cz-accent)] data-[saved=true]:text-[var(--cz-accent)]"
-            >
-              <Bookmark
-                className="h-[18px] w-[18px] transition-transform group-hover/act:scale-110"
-                strokeWidth={1.8}
-                fill={saved ? "currentColor" : "none"}
-                aria-hidden
-              />
-            </button>
-          )}
-
           <button
             type="button"
             onClick={() => setShareOpen(true)}
             aria-label="Share to socials"
-            className="group/act -ml-2 grid place-items-center rounded-full p-2 text-[var(--cz-text-secondary)] transition-colors hover:cursor-pointer hover:bg-[var(--cz-accent-soft)] hover:text-[var(--cz-accent)]"
+            className="group/act -ml-2 grid place-items-center rounded-full p-2 text-[var(--cz-text-secondary)] transition-colors hover:cursor-pointer hover:bg-[var(--cz-surface-strong)] hover:text-[var(--cz-text-primary)]"
           >
             <Share2
               className="h-[18px] w-[18px] transition-transform group-hover/act:scale-110"
@@ -803,17 +830,6 @@ export function PostCard({
           </button>
         </div>
 
-        {/* Author-only reach line — hidden for anon hub (analytics excludes anon). */}
-        {isOwn && !isAnon && viewCount != null ? (
-          <div className="ml-[52px] mt-0.5">
-            <Link
-              href="/app/analytics"
-              className="text-[13px] font-medium text-[var(--cz-text-secondary)] hover:text-[var(--cz-accent)] hover:underline"
-            >
-              Viewed by {Number(viewCount).toLocaleString("en-IN")} · See insights
-            </Link>
-          </div>
-        ) : null}
       </article>
 
       <ReportDialog

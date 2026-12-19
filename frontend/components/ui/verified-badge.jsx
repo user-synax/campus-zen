@@ -164,7 +164,9 @@ export function UserBadge({ user, size = "md", className }) {
   if (!kind) return null;
   const label = badgeLabelFor(kind);
   return (
-    <span className="group relative inline-flex shrink-0 items-center align-middle">
+    // Named group on purpose: a bare `group` here also fires off any
+    // ancestor .group (e.g. hovering anywhere on a post card).
+    <span className="group/badge relative inline-flex shrink-0 items-center align-middle">
       <VerifiedBadge
         size={size}
         tone={badgeToneFor(kind)}
@@ -174,7 +176,7 @@ export function UserBadge({ user, size = "md", className }) {
       <span
         role="tooltip"
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-full left-1/2 z-30 mb-1.5 -translate-x-1/2 scale-95 rounded-full border border-[var(--cz-border)] bg-[var(--cz-elevated)] px-2 py-0.5 text-[12px] leading-[16px] font-bold whitespace-nowrap text-[var(--cz-text-primary)] opacity-0 shadow-[var(--shadow-sm)] transition-all duration-150 group-hover:scale-100 group-hover:opacity-100"
+        className="pointer-events-none absolute bottom-full left-1/2 z-30 mb-1.5 -translate-x-1/2 scale-95 rounded-full border border-[var(--cz-border)] bg-[var(--cz-elevated)] px-2 py-0.5 text-[12px] leading-[16px] font-bold whitespace-nowrap text-[var(--cz-text-primary)] opacity-0 shadow-[var(--shadow-sm)] transition-all duration-150 group-hover/badge:scale-100 group-hover/badge:opacity-100"
       >
         {label}
       </span>
