@@ -143,7 +143,7 @@ export function LeftNav({ user, compact = false }) {
   );
 }
 
-function Avatar({ user, size = 40 }) {
+export function Avatar({ user, size = 40 }) {
   const initials = (user.fullName || user.username || "U")
     .trim()
     .slice(0, 1)

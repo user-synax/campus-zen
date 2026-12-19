@@ -51,7 +51,7 @@ export default function MenuPage() {
       <PageHeader title="Settings" />
 
       {/* Sticky search: filters the rows below without leaving the page. */}
-      <search className="sticky top-[106px] z-10 border-b border-[var(--cz-border)] bg-[var(--cz-bg)]/95 px-4 py-2.5 backdrop-blur md:top-[53px]">
+      <search className="sticky top-[113px] z-10 border-b border-[var(--cz-border)] bg-[var(--cz-bg)]/95 px-4 py-2.5 backdrop-blur md:top-[53px]">
         <div className="flex h-[38px] items-center gap-2 rounded-full bg-[var(--cz-surface-strong)] px-3">
           <Search
             className="h-4 w-4 shrink-0 text-[var(--cz-text-secondary)]"

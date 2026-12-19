@@ -35,7 +35,7 @@ const MAX = 500;
 
 let itemSeq = 0;
 
-export function PostComposer({ user, onCreated }) {
+export function PostComposer({ user, onCreated, inputRef }) {
   // Desktop layout: one quiet line at rest, grown in place on click. The box
   // stays open while it has a draft, and folds back when the user clicks
   // outside an empty one.
@@ -46,7 +46,10 @@ export function PostComposer({ user, onCreated }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const fileInputRef = useRef(null);
-  const textRef = useRef(null);
+  const ownTextRef = useRef(null);
+  // The mobile create sheet passes its own ref to focus the box
+  // when it opens; everyone else gets the internal one.
+  const textRef = inputRef || ownTextRef;
   // One shared tooltip bubble for the action row (transitions-dev 17).
   // Text/position are written imperatively so the travel tween and
   // viewport clamping stay in sync without re-rendering per hover.

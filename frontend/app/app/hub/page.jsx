@@ -108,7 +108,7 @@ export default function HubPage({ searchParams }) {
         title="Interest Hub"
         subtitle="Campus posts, sorted by topic"
       />
-      <div className="sticky top-[53px] z-10 border-b border-[var(--cz-border)] bg-[var(--cz-surface)] px-4 py-2 md:top-0">
+      <div className="sticky top-[60px] z-10 border-b border-[var(--cz-border)] bg-[var(--cz-surface)] px-4 py-2 md:top-0">
         <HubTagStrip activeTag={hubTag} />
       </div>
       {isPending ? (

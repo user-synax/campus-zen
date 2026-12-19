@@ -3,15 +3,16 @@
 import { Loader2, ShieldAlert } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { AccountSuspended } from "@/components/app/AccountSuspended";
 import { BottomNav } from "@/components/app/BottomNav";
-import { LeftNav } from "@/components/app/LeftNav";
+import { Avatar, LeftNav } from "@/components/app/LeftNav";
+import { MobileDrawer } from "@/components/app/MobileDrawer";
 import { OfflineBanner } from "@/components/app/OfflineBanner";
 import { PushEnableBanner } from "@/components/app/PushEnableBanner";
 import { RightMinimal } from "@/components/app/RightMinimal";
 import { ThemeToggle } from "@/components/app/ThemeToggle";
-import { BrandMark } from "@/components/BrandLogo";
+import { BrandMark, BrandWordmark } from "@/components/BrandLogo";
 import {
   formatAccountDateTime,
   isRestrictionActive,
@@ -67,6 +68,10 @@ export function AppShell({ children, requireAuth = false }) {
   const isReading = isArticleReader || isPostPage;
   const isMessages =
     pathname === "/app/messages" || pathname?.startsWith("/app/messages/");
+
+  // Mobile profile drawer, opened from the top-bar avatar.
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const closeDrawer = useCallback(() => setDrawerOpen(false), []);
 
   // One live-notification stream for the whole shell.
   useSSE(!suspended);
@@ -132,10 +137,39 @@ export function AppShell({ children, requireAuth = false }) {
     <div className="min-h-dvh bg-[var(--cz-bg)] text-[var(--cz-text-primary)]">
       <OfflineBanner />
       {user && !suspended ? <PushEnableBanner /> : null}
-      {/* mobile top bar */}
-      <header className="sticky top-0 z-30 flex h-[53px] items-center justify-between border-b border-[var(--cz-border)] bg-[var(--cz-bg)]/85 px-4 backdrop-blur md:hidden">
-        <BrandMark size={26} priority />
-        <ThemeToggle className="h-[40px] w-[40px]" />
+      {/* mobile top bar: avatar (drawer) · centered logo · theme.
+          No hairline under it on home — the feed tabs sit flush
+          below the logo bar, like X. */}
+      <header
+        className={cn(
+          "sticky top-0 z-30 grid h-[60px] grid-cols-[1fr_auto_1fr] items-center bg-[var(--cz-bg)]/85 px-4 backdrop-blur md:hidden",
+          pathname !== "/app" && "border-b border-[var(--cz-border)]",
+        )}
+      >
+        <div className="flex justify-start">
+          {user ? (
+            <button
+              type="button"
+              onClick={() => setDrawerOpen(true)}
+              aria-label={`Open menu, signed in as @${user.username}`}
+              aria-haspopup="dialog"
+              aria-expanded={drawerOpen}
+              className="grid h-[40px] w-[40px] cursor-pointer place-items-center rounded-full transition-transform active:scale-95"
+            >
+              <Avatar user={user} size={28} />
+            </button>
+          ) : null}
+        </div>
+        <Link
+          href="/app"
+          aria-label="CampusZen home"
+          className="grid h-[40px] place-items-center rounded-full px-2 transition-opacity hover:opacity-70"
+        >
+          <BrandWordmark />
+        </Link>
+        <div className="flex justify-end">
+          <ThemeToggle className="h-[40px] w-[40px]" />
+        </div>
       </header>
 
       {/* Temporary restriction: still signed in and browsing, but the API
@@ -184,8 +218,8 @@ export function AppShell({ children, requireAuth = false }) {
               "xl:border-r xl:border-[var(--cz-border)]",
           )}
         >
-          {/* room for the mobile tab bar */}
-          <div className="pb-[calc(53px+env(safe-area-inset-bottom))] md:pb-0">
+          {/* room for the floating mobile tab pill */}
+          <div className="pb-[calc(68px+env(safe-area-inset-bottom))] md:pb-0">
             {requireAuth && suspended && !onMenu ? (
               <AccountSuspended user={user} />
             ) : (
@@ -204,6 +238,7 @@ export function AppShell({ children, requireAuth = false }) {
       </div>
 
       <BottomNav />
+      <MobileDrawer user={user} open={drawerOpen} onClose={closeDrawer} />
     </div>
   );
 }

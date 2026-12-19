@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 /**
  * DESIGN.md — the timeline header. A bold 20px title with a hairline
  * bottom border, optionally carrying a tab strip. Sticks to the top of the
- * centre column; on mobile it offsets the app's own 53px top bar.
+ * centre column; on mobile it offsets the app's own 60px top bar.
  */
 export function PageHeader({
   title,
@@ -22,7 +22,7 @@ export function PageHeader({
   return (
     <div
       className={cn(
-        "sticky top-[53px] z-10 border-b border-[var(--cz-border)] bg-[var(--cz-bg)]/90 backdrop-blur md:top-0",
+        "sticky top-[60px] z-10 border-b border-[var(--cz-border)] bg-[var(--cz-bg)]/90 backdrop-blur md:top-0",
         className,
       )}
     >

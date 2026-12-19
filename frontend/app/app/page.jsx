@@ -10,6 +10,7 @@ import {
 } from "@/components/app/EmptyState";
 import { INTEREST_TAGS } from "@/lib/interestTags";
 import { HubTagStrip } from "@/components/app/InterestTagChips";
+import { MobileCreateSheet } from "@/components/app/MobileCreateSheet";
 import { PostComposer } from "@/components/app/PostComposer";
 import { ArticleComposer } from "@/components/app/ArticleComposer";
 import { AnonymousComposer } from "@/components/app/AnonymousComposer";
@@ -37,8 +38,8 @@ export default function AppHome() {
   // Two tabs only: Discovery merged into For you (ranked, then the public
   // pool keeps the scroll endless).
   const MAIN_TABS = [
-    { id: "following", label: "Following" },
     { id: "forYou", label: "For you" },
+    { id: "following", label: "Following" },
   ];
   const MORE_TABS = [
     { id: "articles", label: "Articles", hint: "Long-form" },
@@ -347,8 +348,8 @@ export default function AppHome() {
           </span>
         </div>
       )}
-      {/* Feed tabs: Following + For you visible, rest under More — no horizontal scroll. */}
-      <div className="sticky top-[53px] z-10 border-b border-[var(--cz-border)] bg-[var(--cz-bg)]/90 backdrop-blur md:top-0">
+      {/* Feed tabs: For you + Following visible, rest under More — no horizontal scroll. */}
+      <div className="sticky top-[60px] z-10 border-b border-[var(--cz-border)] bg-[var(--cz-bg)]/90 backdrop-blur md:top-0">
         <div role="tablist" aria-label="Feed" className="flex min-w-0 flex-1">
           {MAIN_TABS.map((t) => (
             <button
@@ -370,7 +371,7 @@ export default function AppHome() {
               {tab === t.id ? (
                 <span
                   aria-hidden
-                  className="absolute inset-x-0 bottom-0 h-[4px] rounded-t-full bg-[var(--cz-accent)]"
+                  className="cz-tab-aurora absolute bottom-[5px] left-1/2 h-[3px] w-[44px] max-w-[60%] -translate-x-1/2 rounded-full"
                 />
               ) : null}
             </button>
@@ -397,7 +398,7 @@ export default function AppHome() {
               {activeMore ? (
                 <span
                   aria-hidden
-                  className="absolute inset-x-0 bottom-0 h-[4px] rounded-t-full bg-[var(--cz-accent)]"
+                  className="cz-tab-aurora absolute bottom-[5px] left-1/2 h-[3px] w-[44px] max-w-[60%] -translate-x-1/2 rounded-full"
                 />
               ) : null}
             </button>
@@ -405,7 +406,7 @@ export default function AppHome() {
               <div
                 role="menu"
                 aria-label="More feeds"
-                className="absolute right-0 top-[53px] z-20 w-[232px] overflow-hidden rounded-[16px] border border-[var(--cz-border)] bg-[var(--cz-elevated)] py-1 shadow-[var(--shadow-sm)]"
+                className="t-composer-pop absolute right-0 top-[53px] z-20 w-[232px] origin-top-right overflow-hidden rounded-[16px] border border-[var(--cz-border)] bg-[var(--cz-bg)]/80 py-1 shadow-[var(--shadow-pop)] backdrop-blur-xl"
               >
                 {MORE_TABS.map((t) => (
                   <button
@@ -456,11 +457,20 @@ export default function AppHome() {
       ) : isAnonTab ? (
         <AnonymousComposer user={user} onCreated={handleCreated} />
       ) : isHubTab ? null : (
-        <PostComposer user={user} onCreated={handleCreated} />
+        // Mobile uses the floating button + sheet instead of the
+        // inline composer; desktop keeps the inline one.
+        <div className="hidden md:block">
+          <PostComposer user={user} onCreated={handleCreated} />
+        </div>
       )}
 
+      {/* Floating compose button + bottom sheet — mobile For you tab only. */}
+      {!isArticlesTab && !isAnonTab && !isHubTab ? (
+        <MobileCreateSheet user={user} onCreated={handleCreated} />
+      ) : null}
+
       {pending.length > 0 && !isPending && !isHubTab ? (
-        <div role="status" aria-live="polite" className="sticky top-[117px] z-10 flex justify-center pt-3 md:top-[105px]">
+        <div role="status" aria-live="polite" className="sticky top-[124px] z-10 flex justify-center pt-3 md:top-[105px]">
           <button
             ref={bannerRef}
             onClick={showNewPosts}

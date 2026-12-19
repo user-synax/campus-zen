@@ -129,7 +129,7 @@ export default function ArticleReaderPage() {
 
       {/* Reading progress — a hairline that fills as the body scrolls past
           the anchor, pinned right under the sticky header. */}
-      <div aria-hidden className="sticky top-[106px] z-[9] h-[2px] md:top-[53px]">
+      <div aria-hidden className="sticky top-[113px] z-[9] h-[2px] md:top-[53px]">
         <div
           className="h-full origin-left bg-[var(--cz-accent)]"
           style={{ transform: `scaleX(${progress})` }}

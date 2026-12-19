@@ -128,10 +128,10 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Bottom"
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--cz-border)] bg-[var(--cz-bg)]/90 backdrop-blur md:hidden"
-      style={{ paddingBottom: "max(0px, env(safe-area-inset-bottom))" }}
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-30 px-3 md:hidden"
+      style={{ paddingBottom: "max(10px, env(safe-area-inset-bottom))" }}
     >
-      <div className="mx-auto grid h-[53px] max-w-[560px] grid-cols-5 items-center px-1">
+      <div className="pointer-events-auto mx-auto grid h-[58px] max-w-[560px] grid-cols-5 items-center rounded-full border border-[var(--cz-border)] bg-[var(--cz-bg)]/85 px-2 shadow-[var(--shadow-pop)] backdrop-blur">
         {items.map((it) => {
           const active = it.exact
             ? pathname === it.href
@@ -147,14 +147,18 @@ export function BottomNav() {
               onTouchStart={() => prefetchTab(it.href)}
               onFocus={() => prefetchTab(it.href)}
               className={cn(
-                "relative grid h-[44px] w-full place-items-center rounded-full transition-colors duration-150 active:scale-95",
-                it.isCreate
-                  ? "text-[var(--cz-accent)]"
-                  : active
-                    ? "text-[var(--cz-accent)]"
-                    : "text-[var(--cz-text-secondary)]",
+                "relative grid h-[46px] w-full place-items-center rounded-full transition-[color,background-color] duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)] active:scale-95",
+                active
+                  ? "bg-[var(--cz-surface-strong)] text-[var(--cz-text-primary)]"
+                  : "text-[var(--cz-text-secondary)]",
               )}
             >
+              {active ? (
+                <span
+                  aria-hidden
+                  className="absolute bottom-[3px] left-1/2 h-[4px] w-[4px] -translate-x-1/2 rounded-full bg-[var(--cz-accent)]"
+                />
+              ) : null}
               <span className="relative grid place-items-center">
                 <it.icon
                   className={cn(

@@ -898,6 +898,47 @@ body {
   }
 }
 
+/* ── Feed tab active indicator ───────────────────────────
+   The short bar under the active feed tab: accent blue only —
+   a slow sheen panning across a soft halo. Deliberately
+   monochrome (no multi-hue gradient) so it reads as a glow on
+   the brand color, not a rainbow. Scales in from the center
+   on mount; the pan is seamless because the ends match. */
+@keyframes cz-tab-aurora-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) scaleX(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) scaleX(1);
+  }
+}
+@keyframes cz-tab-aurora-pan {
+  to {
+    background-position: 200% 0;
+  }
+}
+.cz-tab-aurora {
+  background: linear-gradient(
+    90deg,
+    var(--cz-accent) 0%,
+    color-mix(in srgb, var(--cz-accent) 55%, #ffffff) 50%,
+    var(--cz-accent) 100%
+  );
+  background-size: 200% 100%;
+  box-shadow: 0 0 10px 1px
+    color-mix(in srgb, var(--cz-accent) 45%, transparent);
+  animation:
+    cz-tab-aurora-in 300ms var(--ease-smooth-out),
+    cz-tab-aurora-pan 6s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cz-tab-aurora {
+    animation: none !important;
+  }
+}
+
 /* ── Transitions: menu / popover ─────────────────────────
    Dropdown overlays (OverflowMenu, MentionSuggest): same 16px radius +
    shadow-sm surface as DESIGN.md, with a small scale + rise + deblur.
