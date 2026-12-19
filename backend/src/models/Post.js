@@ -46,6 +46,9 @@ const postSchema = new mongoose.Schema(
     likeCount: { type: Number, default: 0, min: 0 },
     replyCount: { type: Number, default: 0, min: 0 },
     repostCount: { type: Number, default: 0, min: 0 },
+    // quote post — the original embedded in this post (X-style quote
+    // with comment). Populated on reads via the pre-find hook below.
+    quotedPost: { type: mongoose.Schema.Types.ObjectId, ref: "Post", default: null, index: true },
     // deduped impressions (per-user-per-day, auth-only). Denormalized total
     // of PostView rows; incremented only on first view per viewer per day.
     viewCount: { type: Number, default: 0, min: 0 },
@@ -108,5 +111,20 @@ postSchema.index({ isHidden: 1, hiddenAt: -1 });
 postSchema.index({ interestTags: 1, createdAt: -1, _id: -1 });
 // text search for PRD §13 — optimized, lightweight
 postSchema.index({ text: "text" });
+
+// Every read carries the quoted original (with its author) so cards
+// render the embed without per-query populate plumbing. The select is
+// a lean projection — the embed never needs the quoted post's own
+// quote, counts beyond display, or moderation fields.
+postSchema.pre(/^find/, function () {
+  this.populate({
+    path: "quotedPost",
+    select: "text media imageUrl kind slug title description isSensitive isAnonymous anonAlias createdAt author",
+    populate: {
+      path: "author",
+      select: "fullName username avatarUrl isEmailVerified isVerified isPro isOwner achievementTier streakCount",
+    },
+  });
+});
 
 export const Post = mongoose.model("Post", postSchema);

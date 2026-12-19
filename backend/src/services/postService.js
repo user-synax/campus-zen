@@ -579,7 +579,19 @@ export const postService = {
     const poll = buildPoll(pollInput);
     const { files, posters, meta } = normalizeMediaInput(mediaInput);
     if (poll && files.length) throw new AppError("Poll and media can't be combined", 400, "INVALID_POLL");
-    if (!t && !files.length && !poll) throw new AppError("Post must have text, media or a poll", 400, "EMPTY_POST");
+    // Quote: target must exist and be public. Anonymous hub posts stay
+    // inside the hub, so they can't be quoted into the normal feed.
+    let quotedPostId = null;
+    if (opts?.quotedPostId) {
+      if (!/^[a-f\d]{24}$/i.test(String(opts.quotedPostId))) {
+        throw new AppError("Invalid quoted post", 400, "INVALID_QUOTE");
+      }
+      const target = await Post.findById(opts.quotedPostId).select("_id isAnonymous isHidden");
+      if (!target || target.isHidden) throw new AppError("That post is unavailable to quote", 400, "QUOTED_UNAVAILABLE");
+      if (target.isAnonymous) throw new AppError("Anonymous posts can't be quoted", 400, "QUOTED_ANON");
+      quotedPostId = target._id;
+    }
+    if (!t && !files.length && !poll && !quotedPostId) throw new AppError("Post must have text, media or a poll", 400, "EMPTY_POST");
     validateMediaFiles(files, meta);
     await assertMentionsAllowed(authorId, extractMentions(t));
     const { media, imageUrl } = await uploadMediaFiles(files, posters, meta);
@@ -599,6 +611,7 @@ export const postService = {
       interestTags,
       isSensitive,
       isAnonymous: false,
+      quotedPost: quotedPostId || undefined,
     });
     // Invalidate caches that include this post
     await User.findByIdAndUpdate(authorId, { $inc: { postCount: 1 } });

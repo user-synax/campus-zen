@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { CzImage } from "@/components/app/CzImage";
+import { QuotedPostCard } from "@/components/app/QuotedPostCard";
 import { InterestTagPickerModal } from "@/components/app/InterestTagPickerModal";
 import {
   MentionSuggest,
@@ -35,7 +36,7 @@ const MAX = 500;
 
 let itemSeq = 0;
 
-export function PostComposer({ user, onCreated, inputRef }) {
+export function PostComposer({ user, onCreated, inputRef, quotedPost }) {
   // Desktop layout: one quiet line at rest, grown in place on click. The box
   // stays open while it has a draft, and folds back when the user clicks
   // outside an empty one.
@@ -150,7 +151,9 @@ export function PostComposer({ user, onCreated, inputRef }) {
     pollOpen &&
     cleanOptions.length >= 2 &&
     cleanOptions.every((o) => o.length <= 80);
-  const hasContent = (len > 0 && len <= MAX) || items.length > 0 || pollValid;
+  // A quote with an empty comment is a valid post (X-style quote repost).
+  const hasContent =
+    (len > 0 && len <= MAX) || items.length > 0 || pollValid || Boolean(quotedPost);
   const canPost = hasContent && !loading;
 
   const resetPoll = () => {
@@ -347,8 +350,9 @@ export function PostComposer({ user, onCreated, inputRef }) {
               meta: hasMeta ? meta : undefined,
               isSensitive,
               interestTags: tags,
+              quotedPostId: quotedPost?._id,
             }
-          : { isSensitive, interestTags: tags },
+          : { isSensitive, interestTags: tags, quotedPostId: quotedPost?._id },
       );
       setText("");
       clearItems();
@@ -669,6 +673,8 @@ export function PostComposer({ user, onCreated, inputRef }) {
               </div>
             </div>
           ) : null}
+
+          {quotedPost ? <QuotedPostCard post={quotedPost} /> : null}
 
           {error ? (
             <p role="alert" className="mt-2 text-[13px] text-[var(--cz-error)]">

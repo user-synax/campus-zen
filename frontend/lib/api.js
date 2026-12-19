@@ -487,9 +487,11 @@ export const api = {
     const meta = extra?.meta;
     const isSensitive = Boolean(extra?.isSensitive);
     const tags = Array.isArray(extra?.interestTags) ? extra.interestTags : [];
+    const quotedPostId = extra?.quotedPostId || undefined;
     if (files.length) {
       const form = new FormData();
       if (text) form.append("text", text);
+      if (quotedPostId) form.append("quotedPostId", quotedPostId);
       files.forEach((f) => {
         form.append("media", f);
       });
@@ -509,6 +511,7 @@ export const api = {
         poll,
         interestTags: tags.length ? tags : undefined,
         isSensitive: isSensitive || undefined,
+        quotedPostId,
       },
     });
   },

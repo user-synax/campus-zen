@@ -68,6 +68,7 @@ export const postController = {
     const post = await postService.create(req.user._id, req.body.text, mediaInput, poll, {
       isSensitive,
       interestTags: req.body.interestTags,
+      quotedPostId: req.body.quotedPostId || undefined,
     });
     res.status(201).json({ success: true, data: { post } });
   }),

@@ -531,6 +531,7 @@ export default function AppHome() {
               currentUser={user}
               onDelete={handleDelete}
               onUpdate={handleUpdate}
+              onCreated={handleCreated}
             />
           ))}
           <div ref={sentinelRef} className="h-1" aria-hidden />

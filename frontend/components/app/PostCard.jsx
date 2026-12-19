@@ -12,6 +12,7 @@ import {
   Pencil,
   Pin,
   PinOff,
+  Quote,
   Repeat2,
   Share2,
   ShieldAlert,
@@ -31,6 +32,8 @@ import {
   useMentionAutocomplete,
 } from "@/components/app/MentionAutocomplete";
 import { PollBlock } from "@/components/app/PollBlock";
+import { QuotedPostCard } from "@/components/app/QuotedPostCard";
+import { QuotePostModal } from "@/components/app/QuotePostModal";
 import { ReportDialog } from "@/components/app/ReportDialog";
 import { RichText } from "@/components/app/RichText";
 import { ShareDialog } from "@/components/app/ShareDialog";
@@ -238,6 +241,7 @@ export function PostCard({
   currentUser,
   onDelete,
   onUpdate,
+  onCreated,
   // College moderation: when the viewer holds the `moderatePosts` switch on
   // the college whose feed renders this card, an extra menu item shows here.
   moderatorDelete = null,
@@ -266,18 +270,36 @@ export function PostCard({
   const [editLoading, setEditLoading] = useState(false);
   const [pinLoading, setPinLoading] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
+  const [quoteOpen, setQuoteOpen] = useState(false);
+  const [repostMenuOpen, setRepostMenuOpen] = useState(false);
   const menuWrapRef = useRef(null);
+  const repostWrapRef = useRef(null);
   const cardRef = useRef(null);
+  const { show: showRepostMenu, mountClass: repostMountClass } =
+    useAnimatedMount(repostMenuOpen);
 
-  // Dismiss the overflow menu on outside tap or Escape.
+  // Dismiss the overflow + repost menus on outside tap or Escape.
   useEffect(() => {
-    if (!menuOpen) return;
+    if (!menuOpen && !repostMenuOpen) return;
     const onDown = (e) => {
-      if (menuWrapRef.current && !menuWrapRef.current.contains(e.target))
+      if (
+        menuOpen &&
+        menuWrapRef.current &&
+        !menuWrapRef.current.contains(e.target)
+      )
         setMenuOpen(false);
+      if (
+        repostMenuOpen &&
+        repostWrapRef.current &&
+        !repostWrapRef.current.contains(e.target)
+      )
+        setRepostMenuOpen(false);
     };
     const onKey = (e) => {
-      if (e.key === "Escape") setMenuOpen(false);
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        setRepostMenuOpen(false);
+      }
     };
     document.addEventListener("mousedown", onDown);
     document.addEventListener("touchstart", onDown);
@@ -287,7 +309,7 @@ export function PostCard({
       document.removeEventListener("touchstart", onDown);
       window.removeEventListener("keydown", onKey);
     };
-  }, [menuOpen]);
+  }, [menuOpen, repostMenuOpen]);
 
   // Counts are local so likes/reposts feel instant, but they must not drift
   // from the server — the detail page bumps replyCount when a reply lands,
@@ -751,6 +773,8 @@ export function PostCard({
                 canVote={Boolean(currentUser)}
               />
             ) : null}
+
+            {post.quotedPost ? <QuotedPostCard post={post.quotedPost} /> : null}
           </div>
         </div>
 
@@ -781,20 +805,57 @@ export function PostCard({
           </button>
 
           {isAnon ? null : (
-            <button
-              onClick={handleRepost}
-              data-reposted={reposted ? "true" : "false"}
-              aria-label={reposted ? "Undo repost" : "Repost"}
-              aria-pressed={reposted}
-              className="group/act -ml-2 flex items-center gap-1 rounded-full px-2 py-1 text-[13px] font-medium transition-colors data-[reposted=false]:text-[var(--cz-text-secondary)] hover:cursor-pointer hover:bg-[var(--cz-surface-strong)] hover:text-[var(--cz-text-primary)] data-[reposted=true]:text-[var(--cz-text-primary)]"
-            >
-              <Repeat2
-                className="h-[18px] w-[18px] transition-transform group-hover/act:scale-110"
-                strokeWidth={reposted ? 2.2 : 1.8}
-                aria-hidden
-              />
-              {repostCount > 0 ? <AnimatedNumber value={repostCount} /> : null}
-            </button>
+            <div ref={repostWrapRef} className="relative">
+              <button
+                onClick={() => setRepostMenuOpen((v) => !v)}
+                data-reposted={reposted ? "true" : "false"}
+                aria-label={reposted ? "Undo repost" : "Repost"}
+                aria-pressed={reposted}
+                aria-haspopup="menu"
+                aria-expanded={repostMenuOpen}
+                className="group/act -ml-2 flex items-center gap-1 rounded-full px-2 py-1 text-[13px] font-medium transition-colors data-[reposted=false]:text-[var(--cz-text-secondary)] hover:cursor-pointer hover:bg-[var(--cz-surface-strong)] hover:text-[var(--cz-text-primary)] data-[reposted=true]:text-[var(--cz-text-primary)]"
+              >
+                <Repeat2
+                  className="h-[18px] w-[18px] transition-transform group-hover/act:scale-110"
+                  strokeWidth={reposted ? 2.2 : 1.8}
+                  aria-hidden
+                />
+                {repostCount > 0 ? <AnimatedNumber value={repostCount} /> : null}
+              </button>
+              {showRepostMenu ? (
+                <div
+                  role="menu"
+                  aria-label="Repost options"
+                  style={{ "--menu-origin": "bottom left" }}
+                  className={`t-menu ${repostMountClass} absolute bottom-full left-0 z-20 mb-1 w-[210px] overflow-hidden rounded-[16px] border border-[var(--cz-border)] bg-[var(--cz-elevated)] py-1 shadow-[var(--shadow-sm)]`}
+                >
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setRepostMenuOpen(false);
+                      handleRepost();
+                    }}
+                    className={menuItemClass}
+                  >
+                    <Repeat2 className="h-[18px] w-[18px] shrink-0" aria-hidden />
+                    {reposted ? "Undo repost" : "Repost"}
+                  </button>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setRepostMenuOpen(false);
+                      setQuoteOpen(true);
+                    }}
+                    className={menuItemClass}
+                  >
+                    <Quote className="h-[18px] w-[18px] shrink-0" aria-hidden />
+                    Quote post
+                  </button>
+                </div>
+              ) : null}
+            </div>
           )}
 
           <button
@@ -850,6 +911,14 @@ export function PostCard({
         post={post}
         viewer={currentUser}
         onClose={() => setShareOpen(false)}
+      />
+
+      <QuotePostModal
+        post={post}
+        open={quoteOpen}
+        user={currentUser}
+        onClose={() => setQuoteOpen(false)}
+        onCreated={(newPost) => onCreated?.(newPost)}
       />
     </>
   );

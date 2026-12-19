@@ -3,6 +3,7 @@
 import { SquarePen, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { PostComposer } from "@/components/app/PostComposer";
+import { useKeyboardInset } from "@/lib/hooks/useKeyboardInset";
 import { cn } from "@/lib/utils";
 
 /**
@@ -16,6 +17,9 @@ import { cn } from "@/lib/utils";
  */
 export function MobileCreateSheet({ user, onCreated }) {
   const [open, setOpen] = useState(false);
+  // Ride above the keyboard: bottom-anchored sheets get covered
+  // by it when 100dvh doesn't shrink (iOS), hiding the composer.
+  const kbInset = useKeyboardInset(open);
   const inputRef = useRef(null);
   const focusTimer = useRef(null);
 
@@ -83,13 +87,19 @@ export function MobileCreateSheet({ user, onCreated }) {
         aria-hidden={!open}
         inert={!open}
         className={cn(
-          "fixed inset-x-0 bottom-0 z-50 transition-transform ease-[var(--panel-ease)] duration-[var(--panel-close-dur)] will-change-transform",
+          "fixed inset-x-0 bottom-0 z-50 transition-[transform,bottom] ease-[var(--panel-ease)] duration-[var(--panel-close-dur)] will-change-transform",
           open
             ? "translate-y-0 duration-[var(--panel-open-dur)]"
             : "translate-y-full",
         )}
+        style={{ bottom: kbInset }}
       >
-        <div className="mx-auto flex max-h-[92dvh] w-full max-w-[560px] flex-col overflow-hidden rounded-t-[20px] border-x border-t border-[var(--cz-border)] bg-[var(--cz-bg)] shadow-[var(--shadow-pop)]">
+        <div
+          className="mx-auto flex max-h-[92dvh] w-full max-w-[560px] flex-col overflow-hidden rounded-t-[20px] border-x border-t border-[var(--cz-border)] bg-[var(--cz-bg)] shadow-[var(--shadow-pop)]"
+          style={
+            kbInset ? { maxHeight: `calc(92dvh - ${kbInset}px)` } : undefined
+          }
+        >
           <div aria-hidden className="pt-2">
             <span className="mx-auto block h-1 w-10 rounded-full bg-[var(--cz-border-strong)]" />
           </div>
