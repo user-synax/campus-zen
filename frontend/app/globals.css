@@ -939,6 +939,22 @@ body {
   }
 }
 
+/* ── Right rail cards ──────────────────────────────────────
+   Shaded sections in the desktop rail: a soft vertical shade
+   (lighter at the top, settling to the surface below) plus a
+   whisper of drop shadow, so the cards read as raised panels
+   instead of flat color blocks on the page. */
+.cz-rail-card {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--cz-surface-strong) 90%, var(--cz-text-primary) 10%) 0%,
+    color-mix(in srgb, var(--cz-surface-strong) 96%, var(--cz-text-primary) 4%) 100%
+  );
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
 /* ── Transitions: menu / popover ─────────────────────────
    Dropdown overlays (OverflowMenu, MentionSuggest): same 16px radius +
    shadow-sm surface as DESIGN.md, with a small scale + rise + deblur.

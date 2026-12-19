@@ -176,7 +176,7 @@ export function AppShell({ children, requireAuth = false }) {
           rejects every engagement write until the deadline passes. */}
       {restricted && !suspended ? (
         <div className="border-b border-[color-mix(in_srgb,var(--cz-warn)_35%,var(--cz-border))] bg-[color-mix(in_srgb,var(--cz-warn)_10%,var(--cz-bg))]">
-          <div className="mx-auto flex max-w-[1220px] items-start gap-2 px-4 py-2.5 text-[14px] leading-[19px] text-[var(--cz-text-primary)]">
+          <div className="mx-auto flex max-w-[1300px] items-start gap-2 px-4 py-2.5 text-[14px] leading-[19px] text-[var(--cz-text-primary)]">
             <ShieldAlert
               className="mt-0.5 h-[18px] w-[18px] shrink-0 text-[var(--cz-warn)]"
               aria-hidden
@@ -200,11 +200,11 @@ export function AppShell({ children, requireAuth = false }) {
 
       <div
         className={cn(
-          "mx-auto grid w-full max-w-[1220px]",
+          "mx-auto grid w-full max-w-[1300px]",
           "md:grid-cols-[240px_minmax(0,1fr)]",
           isReading || isMessages
             ? "xl:grid-cols-[240px_minmax(0,1fr)]"
-            : "xl:grid-cols-[240px_minmax(0,640px)_340px]",
+            : "xl:grid-cols-[260px_minmax(0,660px)_380px]",
         )}
       >
         <aside className="sticky top-0 hidden h-[100dvh] min-h-0 flex-col border-r border-[var(--cz-border)] md:flex">
@@ -229,9 +229,8 @@ export function AppShell({ children, requireAuth = false }) {
         </main>
 
         {isReading || isMessages ? null : (
-          /* Rail scrolls on its own — cz-scrollbar keeps the same thin bar
-             as the page instead of the native-width default. */
-          <aside className="cz-scrollbar sticky top-0 hidden h-[100dvh] min-h-0 overflow-y-auto xl:block">
+          /* Rail scrolls on its own with no visible scrollbar. */
+          <aside className="scrollbar-none sticky top-0 hidden h-[100dvh] min-h-0 overflow-y-auto xl:block">
             <RightMinimal currentUser={user} />
           </aside>
         )}

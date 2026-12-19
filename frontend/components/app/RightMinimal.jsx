@@ -109,7 +109,7 @@ export function SuggestRow({ user, onFollowed, compact = false }) {
 
 function Skeleton() {
   return (
-    <div className="flex flex-col divide-y divide-[var(--cz-border)]">
+    <div className="flex flex-col">
       {Array.from({ length: 3 }).map((_, i) => (
         <div
           key={i}
@@ -277,7 +277,7 @@ export function RightMinimal({ currentUser }) {
       </form>
 
       {(currentUser?.streakCount || 0) > 0 ? (
-        <section className="overflow-hidden rounded-[16px] border border-[var(--cz-border)] p-4">
+        <section className="overflow-hidden rounded-[20px] border cz-rail-card border border-[var(--cz-border)] p-4">
           <div className="flex items-center gap-3">
             <StreakFlame count={currentUser.streakCount} size={28} showCount={false} />
             <span className="min-w-0 flex-1">
@@ -293,7 +293,7 @@ export function RightMinimal({ currentUser }) {
       ) : null}
 
       {showVerifiedCard ? (
-        <section className="overflow-hidden rounded-[16px] border border-[var(--cz-border)] p-4">
+        <section className="overflow-hidden rounded-[20px] border cz-rail-card border border-[var(--cz-border)] p-4">
           <div className="flex items-center gap-3">
             <span className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full bg-[var(--cz-border-strong)] font-bold">
               {currentUser.avatarUrl ? (
@@ -326,7 +326,7 @@ export function RightMinimal({ currentUser }) {
         </section>
       ) : null}
 
-      <section className="overflow-hidden rounded-[16px] border border-[var(--cz-border)]">
+      <section className="overflow-hidden rounded-[20px] border cz-rail-card border border-[var(--cz-border)]">
         <h2 className="px-4 pt-3 pb-1 text-[20px] leading-6 font-extrabold text-[var(--cz-text-primary)]">
           What&apos;s happening
         </h2>
@@ -350,7 +350,7 @@ export function RightMinimal({ currentUser }) {
               <li key={t.tag}>
                 <Link
                   href={`/app/tag/${encodeURIComponent(t.tag)}`}
-                  className="block px-4 py-2 transition-colors hover:bg-[var(--cz-surface-strong)]"
+                  className="block px-4 py-2 transition-colors hover:bg-[color-mix(in_srgb,var(--cz-text-primary)_6%,transparent)]"
                 >
                   <span className="block text-[13px] leading-[16px] text-[var(--cz-text-secondary)]">
                     {t.count} {t.count === 1 ? "post" : "posts"}
@@ -366,13 +366,13 @@ export function RightMinimal({ currentUser }) {
         )}
         <Link
           href="/app/search"
-          className="block px-4 py-3 text-[15px] text-[var(--cz-accent)] transition-colors hover:bg-[var(--cz-surface-strong)]"
+          className="block px-4 py-3 text-[15px] text-[var(--cz-accent)] transition-colors hover:bg-[color-mix(in_srgb,var(--cz-text-primary)_6%,transparent)]"
         >
           Show more
         </Link>
       </section>
 
-      <section className="overflow-hidden rounded-[16px] border border-[var(--cz-border)]">
+      <section className="overflow-hidden rounded-[20px] border cz-rail-card border border-[var(--cz-border)]">
         <h2 className="px-4 pt-3 pb-1 text-[20px] leading-6 font-extrabold text-[var(--cz-text-primary)]">
           Who to follow
         </h2>
@@ -387,7 +387,7 @@ export function RightMinimal({ currentUser }) {
             to find more.
           </p>
         ) : (
-          <div className="divide-y divide-[var(--cz-border)]">
+          <div>
             {suggested.map((u) => (
               <div key={u._id} className="px-4">
                 <SuggestRow user={u} onFollowed={handleFollowed} />
@@ -398,7 +398,7 @@ export function RightMinimal({ currentUser }) {
         {suggested.length > 0 ? (
           <Link
             href="/u"
-            className="block px-4 py-3 text-[15px] text-[var(--cz-accent)] transition-colors hover:bg-[var(--cz-surface-strong)]"
+            className="block px-4 py-3 text-[15px] text-[var(--cz-accent)] transition-colors hover:bg-[color-mix(in_srgb,var(--cz-text-primary)_6%,transparent)]"
           >
             Show more
           </Link>
