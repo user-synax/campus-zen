@@ -1878,3 +1878,61 @@ input[type="number"] {
     0 0 0 1px var(--cz-accent),
     0 0 0 4px rgba(8, 110, 244, 0.12);
 }
+
+/* ── CampusZen AI (/ai) — compact Markdown inside chat replies ── */
+.ai-reply .cz-markdown {
+  font-size: 15px;
+  line-height: 23px;
+}
+.ai-reply .cz-markdown > :first-child {
+  margin-top: 0;
+}
+.ai-reply .cz-markdown > :last-child {
+  margin-bottom: 0;
+}
+.ai-reply.is-streaming .cz-markdown {
+  animation: ai-reply-in 180ms var(--ease-smooth-out);
+}
+.ai-reply.is-streaming .cz-markdown > p:last-child::after,
+.ai-reply.is-streaming .cz-markdown > h1:last-child::after,
+.ai-reply.is-streaming .cz-markdown > h2:last-child::after,
+.ai-reply.is-streaming .cz-markdown > h3:last-child::after,
+.ai-reply.is-streaming .cz-markdown > h4:last-child::after,
+.ai-reply.is-streaming .cz-markdown > ul:last-child > li:last-child::after,
+.ai-reply.is-streaming .cz-markdown > ol:last-child > li:last-child::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 3px;
+  vertical-align: -0.16em;
+  border-radius: 9999px;
+  background: var(--cz-accent);
+  animation: ai-caret-blink 1s steps(2, start) infinite;
+}
+@keyframes ai-reply-in {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes ai-caret-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0.15;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-reply.is-streaming .cz-markdown,
+  .ai-reply.is-streaming .cz-markdown > :last-child::after,
+  .ai-reply.is-streaming .cz-markdown > ul:last-child > li:last-child::after,
+  .ai-reply.is-streaming .cz-markdown > ol:last-child > li:last-child::after {
+    animation: none;
+  }
+}

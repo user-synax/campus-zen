@@ -82,7 +82,7 @@ frontend/
 ## Getting Started
 
 1. Ensure backend is running on `http://localhost:4000`
-2. Set `NEXT_PUBLIC_API_URL=http://localhost:4000` in `.env`
+2. Set `NEXT_PUBLIC_API_URL=http://localhost:4000` and `FREEAI_API_KEY=<your FreeAI key>` in `.env`
 3. Run `bun run dev` to start on `http://localhost:3000`
 
 ## Available Scripts
@@ -110,3 +110,4 @@ frontend/
 |----------|-------------|
 | `NEXT_PUBLIC_API_URL` | Backend API URL (required) |
 | `NEXT_PUBLIC_VAPID_PUBLIC_KEY` | Web Push public key — must match backend `VAPID_PUBLIC_KEY` (required for push) |
+| `FREEAI_API_KEY` | FreeAI API key for the `/ai` assistant (server-side only; never prefix with `NEXT_PUBLIC_`) |

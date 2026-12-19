@@ -9,6 +9,7 @@ import {
   MonitorSmartphone,
   Palette,
   School,
+  Sparkles,
   User,
   Users,
 } from "lucide-react";
@@ -90,10 +91,17 @@ export const SECTIONS = [
   },
 ];
 
-// Mobile has no left rail, so these four product links live at the top of
+// Mobile has no left rail, so these product links live at the top of
 // Settings. Desktop keeps them in the rail; the rows are harmless there too
 // and save a jump back to the rail.
 export const EXPLORE = [
+  {
+    id: "ai",
+    title: "AI Assistant",
+    sub: "Ask about CampusZen posts, privacy and settings",
+    href: "/ai",
+    Icon: Sparkles,
+  },
   {
     id: "students",
     title: "Students",

@@ -14,6 +14,7 @@ export function LandingFooter() {
           aria-label="Footer"
         >
           {[
+            { href: "/ai", label: "AI Assistant" },
             { href: "/docs", label: "Docs" },
             { href: "/author", label: "Author" },
             { href: "/terms", label: "Terms of Service" },

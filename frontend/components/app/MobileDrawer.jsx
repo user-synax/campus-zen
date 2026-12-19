@@ -6,6 +6,7 @@ import {
   LogOut,
   School,
   Settings,
+  Sparkles,
   Users,
 } from "lucide-react";
 import Link from "next/link";
@@ -25,6 +26,7 @@ import { cn } from "@/lib/utils";
 // then Settings and sign-out. Always mounted so open/close both
 // animate; `inert` keeps the closed drawer out of the tab order.
 const links = [
+  { href: "/ai", label: "AI Assistant", icon: Sparkles },
   { href: "/app/bookmarks", label: "Bookmarks", icon: Bookmark },
   { href: "/app/analytics", label: "Analytics", icon: BarChart3 },
   { href: "/u", label: "Students", icon: Users, exact: true },

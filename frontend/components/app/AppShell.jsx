@@ -23,15 +23,15 @@ import { useSSE } from "@/lib/hooks/useSSE";
 import { cn } from "@/lib/utils";
 
 /**
- * The three-column desktop shell, shared by /app, /u and /c so those routes
- * sit in exactly the same frame as every other tab.
+ * The three-column desktop shell, shared by /app, /u, /c and /ai so those
+ * routes sit in exactly the same frame as every other tab.
  *
  *   md   240px left rail  ·  feed (fluid)
  *   xl   240px left rail  ·  640px feed  ·  340px right rail
  *
- * Reading (article reader /app/a/…, post page /app/p/…) and messages drop
- * the right rail on xl, so those pages get the freed width instead of a rail
- * of links next to a long text column.
+ * Reading (article reader /app/a/…, post page /app/p/…), messages, and the AI
+ * assistant (/ai) drop the default right rail on xl. /ai renders its own chat
+ * history rail inside the page.
  *
  * Columns are separated by hairlines, not gaps — the page is one
  * continuous surface.
@@ -68,6 +68,8 @@ export function AppShell({ children, requireAuth = false }) {
   const isReading = isArticleReader || isPostPage;
   const isMessages =
     pathname === "/app/messages" || pathname?.startsWith("/app/messages/");
+  const isAi = pathname === "/ai" || Boolean(pathname?.startsWith("/ai/"));
+  const hideRightRail = isReading || isMessages || isAi;
 
   // Mobile profile drawer, opened from the top-bar avatar.
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -202,7 +204,7 @@ export function AppShell({ children, requireAuth = false }) {
         className={cn(
           "mx-auto grid w-full max-w-[1300px]",
           "md:grid-cols-[240px_minmax(0,1fr)]",
-          isReading || isMessages
+          hideRightRail
             ? "xl:grid-cols-[240px_minmax(0,1fr)]"
             : "xl:grid-cols-[260px_minmax(0,660px)_380px]",
         )}
@@ -214,8 +216,7 @@ export function AppShell({ children, requireAuth = false }) {
         <main
           className={cn(
             "min-w-0",
-            !(isReading || isMessages) &&
-              "xl:border-r xl:border-[var(--cz-border)]",
+            !hideRightRail && "xl:border-r xl:border-[var(--cz-border)]",
           )}
         >
           {/* room for the floating mobile tab pill */}
@@ -228,7 +229,7 @@ export function AppShell({ children, requireAuth = false }) {
           </div>
         </main>
 
-        {isReading || isMessages ? null : (
+        {hideRightRail ? null : (
           /* Rail scrolls on its own with no visible scrollbar. */
           <aside className="scrollbar-none sticky top-0 hidden h-[100dvh] min-h-0 overflow-y-auto xl:block">
             <RightMinimal currentUser={user} />

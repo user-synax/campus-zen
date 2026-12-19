@@ -208,7 +208,7 @@ bun run dev            # node --watch src/server.js
 ```bash
 cd frontend
 bun install
-printf 'NEXT_PUBLIC_API_URL=http://localhost:4000\nNEXT_PUBLIC_VAPID_PUBLIC_KEY=<your VAPID public key>\n' > .env
+printf 'NEXT_PUBLIC_API_URL=http://localhost:4000\nNEXT_PUBLIC_VAPID_PUBLIC_KEY=<your VAPID public key>\nFREEAI_API_KEY=<your FreeAI API key>\n' > .env
 bun run dev
 ```
 

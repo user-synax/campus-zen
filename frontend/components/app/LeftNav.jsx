@@ -10,6 +10,7 @@ import {
   School,
   Search,
   Settings,
+  Sparkles,
   User,
   Users,
 } from "lucide-react";
@@ -33,6 +34,7 @@ import { cn } from "@/lib/utils";
 const items = [
   { href: "/app", label: "Home", icon: Home, exact: true },
   { href: "/app/search", label: "Search", icon: Search },
+  { href: "/ai", label: "AI Assistant", icon: Sparkles },
   { href: "/u", label: "Students", icon: Users, exact: true },
   { href: "/c", label: "Colleges", icon: School, exact: true },
   { href: "/app/bookmarks", label: "Bookmarks", icon: Bookmark },
