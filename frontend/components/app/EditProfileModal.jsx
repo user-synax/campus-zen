@@ -312,7 +312,7 @@ export function EditProfileModal({ open, onClose, user, onSaved }) {
         type="button"
         aria-label="Close"
         onClick={onClose}
-        className={`t-backdrop ${open ? "is-open" : "is-closing"} absolute inset-0 cursor-default border-0 bg-[var(--cz-overlay)] p-0 backdrop-blur-[2px] m-0`}
+        className={`t-backdrop ${open ? "is-open" : "is-closing"} absolute inset-0 cursor-default border-0 bg-[var(--cz-overlay)] p-0 backdrop-blur-md m-0`}
         tabIndex={-1}
       />
       {/* modal */}
@@ -321,10 +321,10 @@ export function EditProfileModal({ open, onClose, user, onSaved }) {
         role="dialog"
         aria-modal="true"
         aria-label="Edit profile"
-        className="t-modal relative flex w-full max-h-[92dvh] flex-col overflow-hidden rounded-t-[16px] border border-[var(--cz-border)] bg-[var(--cz-elevated)] shadow-[var(--shadow-sm)] sm:max-h-[88dvh] sm:max-w-[600px] sm:rounded-[16px]"
+        className="t-modal relative flex w-full max-h-[92dvh] flex-col overflow-hidden rounded-t-[24px] border border-[var(--cz-border)] bg-[var(--cz-bg)] shadow-[var(--shadow-pop)] sm:max-h-[88dvh] sm:max-w-[600px] sm:rounded-[24px]"
       >
         {/* header */}
-        <div className="sticky top-0 z-10 flex h-[53px] shrink-0 items-center justify-between border-b border-[var(--cz-border)] bg-[var(--cz-elevated)] px-4">
+        <div className="sticky top-0 z-10 flex h-[56px] shrink-0 items-center justify-between border-b border-[var(--cz-border)] bg-[var(--cz-bg)] px-4 sm:px-6">
           <h2 className="text-[20px] leading-6 font-extrabold text-[var(--cz-text-primary)]">
             Edit profile
           </h2>
@@ -339,10 +339,11 @@ export function EditProfileModal({ open, onClose, user, onSaved }) {
 
         <form
           onSubmit={onSubmit}
-          className="flex-1 space-y-7 overflow-y-auto px-4 py-5"
+          className="flex min-h-0 flex-1 flex-col"
         >
+          <div className="cz-scrollbar min-h-0 flex-1 space-y-7 overflow-y-auto px-4 py-5 sm:px-6">
           {error ? (
-            <div className="rounded-[4px] bg-[color-mix(in_srgb,var(--cz-error)_10%,transparent)] px-3 py-2.5 text-[15px] leading-[20px] text-[var(--cz-error)]">
+            <div className="rounded-[12px] bg-[color-mix(in_srgb,var(--cz-error)_10%,transparent)] px-3 py-2.5 text-[15px] leading-[20px] text-[var(--cz-error)]">
               {error}
             </div>
           ) : null}
@@ -405,7 +406,7 @@ export function EditProfileModal({ open, onClose, user, onSaved }) {
 
             <div className="flex flex-col gap-1.5">
               <Label>Cover banner</Label>
-              <div className="relative h-[100px] overflow-hidden rounded-[4px] bg-[var(--cz-surface-strong)]">
+              <div className="relative h-[100px] overflow-hidden rounded-[12px] bg-[var(--cz-surface-strong)]">
                 {coverPreview ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -464,7 +465,7 @@ export function EditProfileModal({ open, onClose, user, onSaved }) {
               <Label htmlFor="edit-fullName">
                 Full name <span className="text-[var(--cz-error)]">*</span>
               </Label>
-              <div className="cz-input flex h-[44px] items-center rounded-[4px] px-3">
+              <div className="cz-input cz-input-neutral flex h-[48px] items-center rounded-[12px] px-3">
                 <input
                   id="edit-fullName"
                   value={fullName}
@@ -481,7 +482,7 @@ export function EditProfileModal({ open, onClose, user, onSaved }) {
 
             <div className="flex flex-col gap-1.5">
               <Label htmlFor="edit-bio">Bio</Label>
-              <div className="cz-input rounded-[4px] p-3">
+              <div className="cz-input cz-input-neutral rounded-[12px] p-3">
                 <textarea
                   id="edit-bio"
                   value={bio}
@@ -518,7 +519,7 @@ export function EditProfileModal({ open, onClose, user, onSaved }) {
               </div>
               <div className="flex flex-col gap-1.5">
                 <Label htmlFor="edit-course">Course / Branch</Label>
-                <div className="cz-input flex h-[44px] items-center rounded-[4px] px-3">
+                <div className="cz-input cz-input-neutral flex h-[48px] items-center rounded-[12px] px-3">
                   <input
                     id="edit-course"
                     value={course}
@@ -536,7 +537,7 @@ export function EditProfileModal({ open, onClose, user, onSaved }) {
                 id="edit-year"
                 value={academicYear}
                 onChange={(e) => setAcademicYear(e.target.value)}
-                className="cz-input h-[44px] rounded-[4px] bg-transparent px-3 text-[15px] text-[var(--cz-text-primary)] outline-none"
+                className="cz-input cz-input-neutral h-[48px] rounded-[12px] bg-transparent px-3 text-[15px] text-[var(--cz-text-primary)] outline-none"
               >
                 {[
                   "",
@@ -568,7 +569,7 @@ export function EditProfileModal({ open, onClose, user, onSaved }) {
                 >
                   <Github className="h-4 w-4" aria-hidden /> GitHub username
                 </Label>
-                <div className="cz-input flex h-[44px] items-center gap-2 rounded-[4px] px-3">
+                <div className="cz-input cz-input-neutral flex h-[48px] items-center gap-2 rounded-[12px] px-3">
                   <span className="select-none text-[15px] text-[var(--cz-text-secondary)]">
                     github.com/
                   </span>
@@ -595,7 +596,7 @@ export function EditProfileModal({ open, onClose, user, onSaved }) {
                 >
                   <Twitter className="h-4 w-4" aria-hidden /> X / Twitter
                 </Label>
-                <div className="cz-input flex h-[44px] items-center gap-2 rounded-[4px] px-3">
+                <div className="cz-input cz-input-neutral flex h-[48px] items-center gap-2 rounded-[12px] px-3">
                   <span className="select-none text-[15px] text-[var(--cz-text-secondary)]">
                     @
                   </span>
@@ -618,7 +619,7 @@ export function EditProfileModal({ open, onClose, user, onSaved }) {
                 >
                   <Linkedin className="h-4 w-4" aria-hidden /> LinkedIn
                 </Label>
-                <div className="cz-input flex h-[44px] items-center rounded-[4px] px-3">
+                <div className="cz-input cz-input-neutral flex h-[48px] items-center rounded-[12px] px-3">
                   <input
                     id="edit-linkedin"
                     value={linkedin}
@@ -636,7 +637,7 @@ export function EditProfileModal({ open, onClose, user, onSaved }) {
                 >
                   <Instagram className="h-4 w-4" aria-hidden /> Instagram
                 </Label>
-                <div className="cz-input flex h-[44px] items-center gap-2 rounded-[4px] px-3">
+                <div className="cz-input cz-input-neutral flex h-[48px] items-center gap-2 rounded-[12px] px-3">
                   <span className="select-none text-[15px] text-[var(--cz-text-secondary)]">
                     @
                   </span>
@@ -671,7 +672,7 @@ export function EditProfileModal({ open, onClose, user, onSaved }) {
                   key={link.id}
                   className="grid gap-2 rounded-[6px] border border-[var(--cz-border)] p-3 sm:grid-cols-[1fr_1.4fr_auto] sm:items-center"
                 >
-                  <div className="cz-input flex h-[40px] items-center rounded-[4px] px-3">
+                  <div className="cz-input cz-input-neutral flex h-[40px] items-center rounded-[12px] px-3">
                     <input
                       aria-label={`Link ${index + 1} label`}
                       value={link.label}
@@ -683,7 +684,7 @@ export function EditProfileModal({ open, onClose, user, onSaved }) {
                       className="h-full w-full bg-transparent text-[14px] text-[var(--cz-text-primary)] outline-none placeholder:text-[var(--cz-text-secondary)]"
                     />
                   </div>
-                  <div className="cz-input flex h-[40px] items-center rounded-[4px] px-3">
+                  <div className="cz-input cz-input-neutral flex h-[40px] items-center rounded-[12px] px-3">
                     <input
                       aria-label={`Link ${index + 1} URL`}
                       value={link.url}
@@ -720,28 +721,32 @@ export function EditProfileModal({ open, onClose, user, onSaved }) {
             </div>
           </div>
 
-          <div className="flex items-center gap-3 border-t border-[var(--cz-border)] pt-5">
-            <Button
-              type="button"
-              variant="secondary"
-              onClick={onClose}
-              className="flex-1"
-              disabled={loading}
-            >
-              Cancel
-            </Button>
-            <Button type="submit" disabled={loading} className="flex-1">
-              {loading ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <Check className="h-4 w-4" aria-hidden />
-              )}
-              {loading ? "Saving…" : "Save"}
-            </Button>
           </div>
-          <p className="text-center text-[13px] text-[var(--cz-text-secondary)]">
-            @{user?.username} cannot be changed.
-          </p>
+
+          {/* Actions stay pinned below the scroll area while editing. */}
+          <div className="shrink-0 border-t border-[var(--cz-border)] px-4 py-3 sm:px-6">
+            <div className="flex items-center gap-3">
+              <p className="min-w-0 flex-1 truncate text-[12px] text-[var(--cz-text-secondary)]">
+                @{user?.username} cannot be changed.
+              </p>
+              <Button
+                type="button"
+                variant="secondary"
+                onClick={onClose}
+                disabled={loading}
+              >
+                Cancel
+              </Button>
+              <Button type="submit" disabled={loading} className="min-w-[100px]">
+                {loading ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Check className="h-4 w-4" aria-hidden />
+                )}
+                {loading ? "Saving…" : "Save"}
+              </Button>
+            </div>
+          </div>
         </form>
       </div>
     </div>

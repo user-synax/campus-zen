@@ -1384,6 +1384,11 @@ body {
   background: var(--cz-surface-strong);
   box-shadow: 0 0 0 1px var(--cz-accent);
 }
+/* Neutral variant: primary-toned focus ring instead of accent blue. */
+.cz-input-neutral:focus-within:not(.is-error) {
+  background: var(--cz-surface-strong);
+  box-shadow: 0 0 0 1px var(--cz-text-primary);
+}
 
 /* ── Floating-label auth fields ──────────────────────────
    Premium outlined style: label rests inside at rest, docks to the top
