@@ -1,10 +1,14 @@
+import { Colleges } from "@/components/landing/Colleges";
+import { Faq } from "@/components/landing/Faq";
 import { Features } from "@/components/landing/Features";
 import { FinalCTA } from "@/components/landing/FinalCTA";
+import { Grow } from "@/components/landing/Grow";
 import { Hero } from "@/components/landing/Hero";
 import { HowItWorks } from "@/components/landing/HowItWorks";
 import { LandingFooter } from "@/components/landing/LandingFooter";
 import { LandingNav } from "@/components/landing/LandingNav";
 import { LandingRedirect } from "@/components/landing/LandingRedirect";
+import { Safety } from "@/components/landing/Safety";
 
 export const metadata = {
   description:
@@ -20,6 +24,10 @@ export default function Home() {
       <main className="relative z-10 mx-auto w-full max-w-[1080px] flex-1 px-4">
         <HowItWorks />
         <Features />
+        <Colleges />
+        <Grow />
+        <Safety />
+        <Faq />
         <FinalCTA />
       </main>
       <LandingFooter />
