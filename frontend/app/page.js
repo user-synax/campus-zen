@@ -16,8 +16,8 @@ export default function Home() {
     <div className="cz-landing relative flex min-h-dvh flex-col bg-[var(--cz-bg)] text-[var(--cz-text-primary)]">
       <LandingRedirect />
       <LandingNav />
+      <Hero />
       <main className="relative z-10 mx-auto w-full max-w-[1080px] flex-1 px-4">
-        <Hero />
         <HowItWorks />
         <Features />
         <FinalCTA />
