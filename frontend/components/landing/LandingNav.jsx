@@ -27,8 +27,8 @@ export function LandingNav() {
           </span>
         </Link>
         <nav className="flex items-center gap-1 sm:gap-2" aria-label="Primary">
-          <Link href="/ai" className={quietLink}>
-            AI Assistant
+          <Link href="/author" className={quietLink}>
+            Author
           </Link>
           <Link href="/u" className={quietLink}>
             Students
