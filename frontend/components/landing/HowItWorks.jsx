@@ -18,7 +18,7 @@ const steps = [
 
 export function HowItWorks() {
   return (
-    <section className="border-t border-[var(--cz-border)] py-10 sm:py-12">
+    <section className="border-t border-[var(--cz-border-strong)] py-10 sm:py-12">
       <h2 className="text-[24px] leading-[1.15] font-extrabold tracking-[-0.02em] text-[var(--cz-text-primary)] sm:text-[28px]">
         From signup to your first chat
       </h2>

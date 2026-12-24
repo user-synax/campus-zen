@@ -32,7 +32,7 @@ const points = [
 
 export function Colleges() {
   return (
-    <section className="border-t border-[var(--cz-border)] py-12 sm:py-16">
+    <section className="border-t border-[var(--cz-border-strong)] py-12 sm:py-16">
       <div className="grid items-start gap-10 lg:grid-cols-2">
         <div>
           <h2 className="text-[28px] leading-[1.12] font-extrabold tracking-[-0.03em] text-balance text-[var(--cz-text-primary)] sm:text-[36px]">
@@ -67,7 +67,7 @@ export function Colleges() {
         <div
           role="img"
           aria-label="Illustration of a college page on CampusZen with members, live presence and a post about fest auditions"
-          className="overflow-hidden rounded-[16px] border border-[var(--cz-border)] bg-[var(--cz-surface)]"
+          className="overflow-hidden rounded-[16px] border border-[var(--cz-border-strong)] bg-[var(--cz-surface)] shadow-[0_1px_2px_rgba(16,24,40,0.06),0_8px_24px_rgba(16,24,40,0.05)]"
         >
           <div
             aria-hidden
@@ -101,7 +101,7 @@ export function Colleges() {
               />
               Active now
             </span>
-            <div className="mt-4 border-t border-[var(--cz-border)] pt-4">
+            <div className="mt-4 border-t border-[var(--cz-border-strong)] pt-4">
               <div aria-hidden className="flex items-center gap-2.5">
                 <span className="grid h-9 w-9 place-items-center rounded-full bg-[var(--lz-accent-soft)] text-[13px] font-extrabold text-[var(--lz-accent-ink)]">
                   S

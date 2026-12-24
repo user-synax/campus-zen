@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 
 const card =
-  "rounded-[16px] border border-[var(--cz-border)] bg-[var(--cz-surface)] p-5 sm:p-6";
+  "rounded-[16px] border border-[var(--cz-border-strong)] bg-[var(--cz-surface)] p-5 shadow-[0_1px_2px_rgba(16,24,40,0.06),0_8px_24px_rgba(16,24,40,0.05)] sm:p-6";
 const mock = "mt-4 rounded-[12px] bg-[var(--cz-surface-strong)] p-3.5";
 const iconCls = "h-5 w-5 text-[var(--lz-accent-ink)]";
 const bubble =
@@ -40,7 +40,7 @@ const hubs = [
 
 export function Features() {
   return (
-    <section className="border-t border-[var(--cz-border)] py-12 sm:py-16">
+    <section className="border-t border-[var(--cz-border-strong)] py-12 sm:py-16">
       <h2 className="max-w-[26ch] text-[28px] leading-[1.12] font-extrabold tracking-[-0.03em] text-balance text-[var(--cz-text-primary)] sm:text-[36px]">
         Everything campus life needs, in one place.
       </h2>
@@ -185,7 +185,7 @@ export function Features() {
                   className={`rounded-full px-3.5 py-1.5 text-[13px] font-bold ${
                     i === 0
                       ? "bg-[var(--lz-accent-soft)] text-[var(--lz-accent-ink)]"
-                      : "border border-[var(--cz-border)] bg-[var(--cz-surface)] text-[var(--cz-text-primary)]"
+                      : "border border-[var(--cz-border-strong)] bg-[var(--cz-surface)] text-[var(--cz-text-primary)]"
                   }`}
                 >
                   {hub}

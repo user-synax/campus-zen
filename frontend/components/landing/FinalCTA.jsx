@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export function FinalCTA() {
   return (
-    <section className="border-t border-[var(--cz-border)] py-14 sm:py-16">
+    <section className="border-t border-[var(--cz-border-strong)] py-14 sm:py-16">
       <div className="flex flex-wrap items-center justify-between gap-6 rounded-[16px] bg-[var(--lz-accent-softer)] p-6 sm:p-10">
         <div>
           <h2 className="text-[28px] leading-[1.12] font-extrabold tracking-[-0.03em] text-[var(--cz-text-primary)] sm:text-[32px]">

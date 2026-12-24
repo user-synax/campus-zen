@@ -25,7 +25,7 @@ const tiles = [
 
 export function Safety() {
   return (
-    <section className="border-t border-[var(--cz-border)] py-12 sm:py-16">
+    <section className="border-t border-[var(--cz-border-strong)] py-12 sm:py-16">
       <h2 className="max-w-[24ch] text-[28px] leading-[1.12] font-extrabold tracking-[-0.03em] text-balance text-[var(--cz-text-primary)] sm:text-[36px]">
         Safe by default.
       </h2>
@@ -38,7 +38,7 @@ export function Safety() {
         {tiles.map(({ icon: Icon, title, text }) => (
           <div
             key={title}
-            className="rounded-[16px] border border-[var(--cz-border)] bg-[var(--cz-surface)] p-5"
+            className="rounded-[16px] border border-[var(--cz-border-strong)] bg-[var(--cz-surface)] p-5 shadow-[0_1px_2px_rgba(16,24,40,0.06),0_8px_24px_rgba(16,24,40,0.05)]"
           >
             <span className="grid h-10 w-10 place-items-center rounded-full bg-[var(--lz-accent-soft)]">
               <Icon

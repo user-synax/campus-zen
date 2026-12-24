@@ -3,7 +3,7 @@ import { BrandMark } from "@/components/BrandLogo";
 
 export function LandingFooter() {
   return (
-    <footer className="border-t border-[var(--cz-border)]">
+    <footer className="border-t border-[var(--cz-border-strong)]">
       <div className="mx-auto flex max-w-[1080px] flex-col gap-3 px-4 py-6 text-[13px] sm:flex-row sm:items-center sm:justify-between">
         <span className="inline-flex items-center gap-2 text-[var(--cz-text-secondary)]">
           <BrandMark size={18} />

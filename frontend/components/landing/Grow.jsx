@@ -3,7 +3,7 @@ import { AchievementBadge } from "@/components/ui/achievement-badge";
 import { StreakFlame } from "@/components/ui/streak-flame";
 
 const card =
-  "rounded-[16px] border border-[var(--cz-border)] bg-[var(--cz-surface)] p-5 sm:p-6";
+  "rounded-[16px] border border-[var(--cz-border-strong)] bg-[var(--cz-surface)] p-5 shadow-[0_1px_2px_rgba(16,24,40,0.06),0_8px_24px_rgba(16,24,40,0.05)] sm:p-6";
 const iconCls = "h-5 w-5 text-[var(--lz-accent-ink)]";
 const bars = [
   { day: "Mon", h: 38 },
@@ -26,7 +26,7 @@ function CardTitle({ icon: Icon, children }) {
 
 export function Grow() {
   return (
-    <section className="border-t border-[var(--cz-border)] py-12 sm:py-16">
+    <section className="border-t border-[var(--cz-border-strong)] py-12 sm:py-16">
       <h2 className="max-w-[26ch] text-[28px] leading-[1.12] font-extrabold tracking-[-0.03em] text-balance text-[var(--cz-text-primary)] sm:text-[36px]">
         Show up daily. Watch it add up.
       </h2>
@@ -92,7 +92,7 @@ export function Grow() {
                 />
               ))}
             </div>
-            <p className="mt-2 border-t border-[var(--cz-border)] pt-2 text-[11px] font-semibold text-[var(--cz-text-secondary)]">
+            <p className="mt-2 border-t border-[var(--cz-border-strong)] pt-2 text-[11px] font-semibold text-[var(--cz-text-secondary)]">
               Views · last 7 days
             </p>
           </div>
