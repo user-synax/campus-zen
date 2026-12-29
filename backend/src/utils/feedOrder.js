@@ -41,11 +41,25 @@ export function fnv1a(str) {
   return h >>> 0;
 }
 
+/** Deterministic 0..1 jitter per (seed, id) — varies ranked order per session.
+ *  Murmur3 fmix finalizer after FNV-1a: raw FNV ranks sequential ObjectIds
+ *  monotonically (poor avalanche), which would leave "shuffled" sessions
+ *  looking chronological in counter-sized chunks. */
+export function seededJitter(seed, id) {
+  let h = fnv1a(seed + ":" + id);
+  h ^= h >>> 16;
+  h = Math.imul(h, 0x7feb352d);
+  h ^= h >>> 15;
+  h = Math.imul(h, 0x846ca68b);
+  h ^= h >>> 16;
+  return (h >>> 0) / 0xffffffff;
+}
+
 /** Deterministic per-seed order — same input ids ⇒ same output order. */
 export function orderIds(seed, ids) {
   const scored = new Array(ids.length);
   for (let i = 0; i < ids.length; i++) {
-    scored[i] = { id: ids[i], rank: fnv1a(seed + ":" + ids[i]) };
+    scored[i] = { id: ids[i], rank: seededJitter(seed, ids[i]) };
   }
   scored.sort((a, b) => a.rank - b.rank || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   return scored.map((s) => s.id);

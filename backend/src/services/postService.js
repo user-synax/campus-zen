@@ -27,6 +27,7 @@ import {
   encodeKeysetCursor,
   orderIds,
   resolveFeedState,
+  seededJitter,
 } from "../utils/feedOrder.js";
 import { pushPostUpdate } from "../routes/sseRoutes.js";
 import { generateAnonAlias, aliasForThreadMember, maskAnonAuthor } from "../utils/anon.js";
@@ -333,15 +334,20 @@ async function getShuffledOrderList(cacheKey, seed, buildCandidates) {
 }
 
 // Ranked "For you" order list: candidates from the last 7 days (30-day
-// fallback when sparse), sorted by engagement+recency score. Memoized per seed
-// like the shuffled list so pages 2+ are pure RAM slices.
-async function getRankedOrderList(cacheKey, buildCandidates) {
+// fallback when sparse), sorted by engagement+recency score with a per-seed
+// jitter multiplier (0.6x-1.4x). Without the jitter the score is monotonic in
+// age for zero-engagement posts, so every session showed the identical
+// latest-first list; the bounded jitter reorders neighbours within a score
+// band while engaged/fresh posts still surface first. Memoized per seed like
+// the shuffled list so pages 2+ are pure RAM slices.
+async function getRankedOrderList(cacheKey, seed, buildCandidates) {
   let order = cache.get(cacheKey);
   if (order) return order;
   const rows = await buildCandidates();
+  const effective = (p) => rankedScore(p) * (0.6 + 0.8 * seededJitter(seed, String(p._id)));
   const sorted = [...rows].sort((a, b) => {
-    const sa = rankedScore(a);
-    const sb = rankedScore(b);
+    const sa = effective(a);
+    const sb = effective(b);
     if (sb !== sa) return sb - sa;
     // tie-break: newer first, then _id desc
     const ta = new Date(a.createdAt).getTime();
@@ -1282,17 +1288,27 @@ export const postService = {
     const lim = Math.max(1, Math.min(50, Number(limit)));
     if (latest === "1") return this.publicLatestPeek(lim, viewerId);
     const state = resolveFeedState(cursor, seed);
-    const order = await getShuffledOrderList(CacheKeys.publicFeedOrder(state.seed), state.seed, () =>
+    const order = await getShuffledOrderList(CacheKeys.publicFeedOrder(state.seed), state.seed, async () => {
       // candidates = every non-anonymous post/article, newest-first cap. The
       // _id-only projection rides the {kind, createdAt} / isAnonymous index —
       // covered scan, no document fetches. Per-viewer stripping happens per
       // request, like the legacy feed.
-      Post.find(NOT_ANON)
+      const rows = await Post.find(NOT_ANON)
         .sort({ createdAt: -1 })
         .limit(FEED_CANDIDATE_CAP)
         .select("_id")
-        .lean(),
-    );
+        .lean();
+      // For-you handoff: the client passes the ranked session's seed, so a
+      // fresh discovery session sharing that seed excludes the ranked pool
+      // the user already scrolled — otherwise discovery reshuffles the same
+      // posts back in. shortcut: cache-hit only; if the ranked list expired
+      // (10min TTL) the client-side _id dedupe still prevents visual repeats.
+      if (!state.fresh) return rows;
+      const rankedSeen = cache.get(CacheKeys.rankedFeedOrder(state.seed));
+      if (!rankedSeen?.length) return rows;
+      const seenSet = new Set(rankedSeen);
+      return rows.filter((d) => !seenSet.has(String(d._id)));
+    });
     let { start } = state;
     if (state.lastId) {
       const idx = order.indexOf(state.lastId);
@@ -1379,7 +1395,7 @@ export const postService = {
       }
       return rows;
     };
-    const order = await getRankedOrderList(CacheKeys.rankedFeedOrder(state.seed), buildCandidates);
+    const order = await getRankedOrderList(CacheKeys.rankedFeedOrder(state.seed), state.seed, buildCandidates);
     let { start } = state;
     if (state.lastId) {
       const idx = order.indexOf(state.lastId);

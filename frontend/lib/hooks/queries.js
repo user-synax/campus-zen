@@ -118,7 +118,9 @@ export const forYouFeedPage = ({ pageParam } = {}) => {
       ? { cursor: pageParam.cursor }
       : pageParam?.page != null
         ? { page: pageParam.page }
-        : {};
+        : pageParam?.seed
+          ? { seed: pageParam.seed }
+          : {};
   const req =
     source === "discovery"
       ? api.getPublicFeed(params)
@@ -140,9 +142,11 @@ export function useForYouFeed() {
           ? { source, cursor: d.nextCursor }
           : { source, page: (d.page || 1) + 1 };
       }
-      // Ranked exhausted → switch to discovery for the rest of the scroll.
+      // Ranked exhausted → switch to discovery for the rest of the scroll,
+      // carrying the ranked session's seed so the server excludes the ranked
+      // pool already seen (no repeats within the session).
       // Discovery exhausted → the feed really ends.
-      return source === "ranked" ? { source: "discovery" } : undefined;
+      return source === "ranked" ? { source: "discovery", seed: d.seed || undefined } : undefined;
     },
     staleTime: 15_000,
     placeholderData: (prev) => prev,
