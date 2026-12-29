@@ -33,20 +33,23 @@ const signupSchema = z.object({
     .regex(/^[a-z0-9_]+$/, "Only a-z, 0-9 and _"),
   email: emailDomain,
   password: z.string().min(8, "Minimum 8 characters").max(128),
-  // Required: membership is canonical, so an account is created already
-  // attached to an existing College (resolveCollege checks it exists).
+  // College, DOB and consent are deferred to the post-verification gate
+  // (POST /me/dob + /me/consent) so signup itself is just credentials.
+  // When sent (older clients), the strict rules below still apply.
   collegeSlug: z
     .string()
     .trim()
     .toLowerCase()
     .min(1, "Choose your college")
     .max(80)
-    .regex(/^[a-z0-9-]+$/, "Invalid college"),
-  // DPDP: age gate + recorded consent. 13-17 additionally needs a guardian.
-  dob: z.string().trim().regex(/^\d{4}-\d{2}-\d{2}$/, "Date of birth must be YYYY-MM-DD"),
-  acceptTerms: z
-    .boolean()
-    .refine((v) => v === true, { message: "You must accept the Terms and Privacy Notice" }),
+    .regex(/^[a-z0-9-]+$/, "Invalid college")
+    .optional(),
+  dob: z
+    .string()
+    .trim()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "Date of birth must be YYYY-MM-DD")
+    .optional(),
+  acceptTerms: z.boolean().optional(),
   guardianName: z.string().trim().min(2).max(80).optional(),
   guardianEmail: emailAddress.optional(),
   analytics: z.boolean().optional(),

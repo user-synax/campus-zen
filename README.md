@@ -226,7 +226,7 @@ Base URL: `http://localhost:4000/api`. Success shape: `{ success: true, data }`.
 
 | Method | Endpoint | Auth | Description |
 | ------ | -------- | ---- | ----------- |
-| `POST` | `/auth/signup` | – | Create account (DOB + consent required; 13–17 needs guardian), send OTP |
+| `POST` | `/auth/signup` | – | Create account from credentials only (name/username/email/password), send OTP; college + DOB + consent are collected at the post-verification gate (`POST /users/me/dob`, `/me/consent`) before any write is allowed — sending `dob` keeps the old strict path (consent + 13–17 guardian required) |
 | `GET` | `/auth/policy` | – | Current policy/terms/privacy versions (DPDP re-consent) |
 | `POST` | `/auth/parental-consent/verify` | – | Guardian approves a minor's account |
 | `POST` | `/auth/parental-consent/withdraw/request` | – | Request guardian-consent withdrawal (rate-limited) |

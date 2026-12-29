@@ -10,6 +10,7 @@ import {
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { CollegePicker } from "@/components/app/CollegePicker";
 import { Button } from "@/components/ui/button";
 import { FloatingInput } from "@/components/ui/input";
 import { api } from "@/lib/api";
@@ -33,6 +34,8 @@ export default function ConsentPage() {
   const queryClient = useQueryClient();
 
   const [dob, setDob] = useState("");
+  const [collegeSlug, setCollegeSlug] = useState("");
+  const [collegeName, setCollegeName] = useState("");
   const [guardianName, setGuardianName] = useState("");
   const [guardianEmail, setGuardianEmail] = useState("");
   const [acceptTerms, setAcceptTerms] = useState(false);
@@ -60,6 +63,10 @@ export default function ConsentPage() {
     e.preventDefault();
     setError("");
     setInfo("");
+    if (!user.collegeSlug && !collegeSlug) {
+      setError("Choose your college from the list.");
+      return;
+    }
     if (!dob.trim() || age === null) {
       setError("Enter your date of birth.");
       return;
@@ -86,6 +93,7 @@ export default function ConsentPage() {
     try {
       await api.setDobOnce({
         dob: dob.trim(),
+        collegeSlug: user.collegeSlug ? undefined : collegeSlug,
         guardianName: isMinor ? guardianName.trim() : undefined,
         guardianEmail: isMinor ? guardianEmail.trim().toLowerCase() : undefined,
       });
@@ -237,12 +245,30 @@ export default function ConsentPage() {
         </section>
       ) : user.dobRequired ? (
         <form onSubmit={onSetDob} className="rounded-[16px] border border-[var(--cz-border)] p-4">
-          <h2 className="text-[17px] font-bold">Confirm your age</h2>
+          <h2 className="text-[17px] font-bold">Finish signing up</h2>
           <p className="mt-2 text-[14px] leading-[21px] text-[var(--cz-text-secondary)]">
-            CampusZen is for users 13 and over. Under-18 accounts need a parent
-            or guardian to approve. You can only set your date of birth once.
+            Your college and date of birth. CampusZen is for users 13 and
+            over; under-18 accounts need a parent or guardian to approve.
+            You can only set your date of birth once.
           </p>
           <div className="mt-4 flex flex-col gap-3">
+            {user.collegeSlug ? null : (
+              <div className="flex flex-col gap-1">
+                <span className="text-[13px] font-bold text-[var(--cz-text-secondary)]">
+                  College
+                </span>
+                <CollegePicker
+                  id="gate-college"
+                  value={collegeSlug}
+                  valueName={collegeName}
+                  allowClear={false}
+                  onChange={({ slug, name }) => {
+                    setCollegeSlug(slug || "");
+                    setCollegeName(name || "");
+                  }}
+                />
+              </div>
+            )}
             <FloatingInput
               id="gate-dob"
               label="Date of birth"

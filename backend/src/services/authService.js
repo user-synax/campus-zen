@@ -141,7 +141,11 @@ export const authService = {
     { fullName, username, email, password, dob, acceptTerms, guardianName, guardianEmail, analytics, collegeSlug },
     meta = {}
   ) {
-    if (acceptTerms !== true) {
+    // Deferred signup: no DOB means no age/guardian/consent yet — the
+    // post-verification gate (POST /me/dob + /me/consent) collects them
+    // before any write is allowed. Sending a DOB keeps the strict rules.
+    const deferred = !dob;
+    if (!deferred && acceptTerms !== true) {
       throw new AppError(
         "You must accept the Terms and Privacy Notice to create an account.",
         400,
@@ -149,12 +153,12 @@ export const authService = {
       );
     }
 
-    const dobDate = parseDobInput(dob);
-    const age = calcAgeYears(dobDate);
-    if (age < MIN_AGE) {
+    const dobDate = deferred ? null : parseDobInput(dob);
+    const age = deferred ? null : calcAgeYears(dobDate);
+    if (!deferred && age < MIN_AGE) {
       throw new AppError("CampusZen is for users aged 13 and over.", 403, "UNDERAGE");
     }
-    const isMinor = age < ADULT_AGE;
+    const isMinor = !deferred && age < ADULT_AGE;
 
     const cleanUsername = username.toLowerCase().trim();
     const cleanEmail = email.toLowerCase().trim();
@@ -210,16 +214,20 @@ export const authService = {
     }
     if (userByUsername) throw new AppError("Username is already taken", 409, "USERNAME_TAKEN");
 
-    // College is required and canonical: resolve the picked slug before the
-    // account exists, so a signup can never create a college from free text.
-    const { collegeService } = await import("./collegeService.js");
-    const college = await collegeService.resolveCollege(collegeSlug);
-    if (!college) {
-      throw new AppError(
-        "That college isn't on CampusZen. Pick one from the list.",
-        400,
-        "COLLEGE_NOT_FOUND"
-      );
+    // College is canonical: resolve the picked slug before the account
+    // exists, so a signup can never create a college from free text.
+    // Deferred signups pick one later at the post-verification gate.
+    let college = null;
+    if (collegeSlug) {
+      const { collegeService } = await import("./collegeService.js");
+      college = await collegeService.resolveCollege(collegeSlug);
+      if (!college) {
+        throw new AppError(
+          "That college isn't on CampusZen. Pick one from the list.",
+          400,
+          "COLLEGE_NOT_FOUND"
+        );
+      }
     }
 
     const passwordHash = await bcrypt.hash(password, 10);
@@ -229,19 +237,20 @@ export const authService = {
       email: cleanEmail,
       passwordHash,
       isEmailVerified: false,
-      college: college.name,
-      collegeSlug: college.slug,
+      college: college?.name || null,
+      collegeSlug: college?.slug || null,
       dob: dobDate,
-      dobSetAt: new Date(),
+      dobSetAt: deferred ? null : new Date(),
       isMinor,
       consent: {
         // A child's acceptance is not effective consent. These stay empty
-        // until the guardian approves in verifyGuardianConsent().
-        termsVersion: isMinor ? null : TERMS_VERSION,
-        privacyVersion: isMinor ? null : PRIVACY_VERSION,
-        acceptedAt: isMinor ? null : new Date(),
+        // until the guardian approves in verifyGuardianConsent(). Deferred
+        // signups stay empty until the gate records consent via /me/consent.
+        termsVersion: isMinor || deferred ? null : TERMS_VERSION,
+        privacyVersion: isMinor || deferred ? null : PRIVACY_VERSION,
+        acceptedAt: isMinor || deferred ? null : new Date(),
         // Children never get optional behavioural analytics.
-        analytics: isMinor ? false : Boolean(analytics),
+        analytics: isMinor || deferred ? false : Boolean(analytics),
         ...consentMeta(meta),
       },
       guardian: isMinor
@@ -253,12 +262,14 @@ export const authService = {
     try {
       // Membership counter is denormalized; the catch below undoes it when the
       // rest of signup fails and the account row is deleted.
-      const { College } = await import("../models/College.js");
-      await College.updateOne({ slug: college.slug }, { $inc: { memberCount: 1 } });
-      collegeCounted = true;
+      if (college) {
+        const { College } = await import("../models/College.js");
+        await College.updateOne({ slug: college.slug }, { $inc: { memberCount: 1 } });
+        collegeCounted = true;
+      }
       // A minor's consent is recorded only when the guardian approves; the
       // guardian record is written in verifyGuardianConsent().
-      if (!isMinor) {
+      if (!isMinor && !deferred) {
         await recordConsent(user, {
           action: "granted",
           method: "self",

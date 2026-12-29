@@ -664,7 +664,7 @@ export const userService = {
       throw new AppError("CampusZen is for users aged 13 and over.", 403, "UNDERAGE");
     }
 
-    const cur = await User.findById(userId).select("dob username email").lean();
+    const cur = await User.findById(userId).select("dob username email collegeSlug").lean();
     if (!cur) throw new AppError("User not found", 404, "USER_NOT_FOUND");
     if (cur.dob) throw new AppError("Date of birth is already set and can't be changed", 403, "DOB_ALREADY_SET");
 
@@ -685,12 +685,45 @@ export const userService = {
       guardian = { name, email, consentStatus: "pending" };
     }
 
+    // Deferred signups also pick their (canonical) college here.
+    let college = null;
+    if (guardianInput.collegeSlug) {
+      const { collegeService } = await import("./collegeService.js");
+      college = await collegeService.resolveCollege(guardianInput.collegeSlug);
+      if (!college) {
+        throw new AppError(
+          "That college isn't on CampusZen. Pick one from the list.",
+          400,
+          "COLLEGE_NOT_FOUND",
+        );
+      }
+    }
+
+    const set = { dob, dobSetAt: new Date(), isMinor, guardian };
+    if (college) {
+      set.collegeSlug = college.slug;
+      set.college = college.name;
+    }
     const user = await User.findByIdAndUpdate(
       userId,
-      { $set: { dob, dobSetAt: new Date(), isMinor, guardian } },
+      { $set: set },
       { new: true, runValidators: true },
     );
     if (!user) throw new AppError("User not found", 404, "USER_NOT_FOUND");
+
+    if (college && (cur.collegeSlug || null) !== college.slug) {
+      try {
+        const { College } = await import("../models/College.js");
+        await College.updateOne({ slug: college.slug }, { $inc: { memberCount: 1 } });
+        if (cur.collegeSlug) {
+          const { collegeService } = await import("./collegeService.js");
+          const prev = await collegeService.resolveCollege(cur.collegeSlug);
+          const prevSlug = prev?.slug || cur.collegeSlug;
+          await College.updateOne({ slug: prevSlug }, { $inc: { memberCount: -1 } });
+          await College.updateOne({ slug: prevSlug, memberCount: { $lt: 0 } }, { $set: { memberCount: 0 } });
+        }
+      } catch {}
+    }
     cache.del(CacheKeys.userProfile(user.username));
     cache.delPattern("user:*");
 

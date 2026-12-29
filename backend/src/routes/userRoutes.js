@@ -177,6 +177,15 @@ const dobSchema = z.object({
   dob: z.string().trim().regex(/^\d{4}-\d{2}-\d{2}$/, "Date of birth must be YYYY-MM-DD"),
   guardianName: z.string().trim().min(2).max(80).optional(),
   guardianEmail: z.string().email().max(254).optional(),
+  // Deferred signups pick their college here, at the post-verification gate.
+  collegeSlug: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .min(1)
+    .max(80)
+    .regex(/^[a-z0-9-]+$/, "Invalid college")
+    .optional(),
 });
 const consentSchema = z.object({
   acceptTerms: z
