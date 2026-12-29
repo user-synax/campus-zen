@@ -166,5 +166,7 @@ router.patch(
   validate(reviewCollegeRequestSchema),
   adminController.reviewCollegeRequest
 );
+// One-click curated-India directory seed (upsert-only, safe to re-run).
+router.post("/colleges/seed-india", requireAdmin, adminController.seedIndiaColleges);
 
 export default router;

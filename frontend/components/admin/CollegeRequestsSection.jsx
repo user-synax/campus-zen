@@ -32,6 +32,8 @@ export function CollegeRequestsSection({ refreshStats }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [busyId, setBusyId] = useState(null);
+  const [seeding, setSeeding] = useState(false);
+  const [seedResult, setSeedResult] = useState(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -53,6 +55,31 @@ export function CollegeRequestsSection({ refreshStats }) {
   useEffect(() => {
     load();
   }, [load]);
+
+  const seedIndia = async () => {
+    if (seeding) return;
+    if (
+      !window.confirm(
+        "Seed the curated India college dataset into the directory? Colleges that already exist are kept exactly as-is — this only adds the missing ones.",
+      )
+    )
+      return;
+    setSeeding(true);
+    setSeedResult(null);
+    setError(null);
+    try {
+      const res = await api.adminSeedIndiaColleges();
+      const d = res.data || {};
+      setSeedResult(
+        `Seeded ${d.inserted ?? 0} new colleges · ${d.alreadyPresent ?? 0} already present · ${d.attempted ?? 0} in dataset`,
+      );
+      await refreshStats?.();
+    } catch (e) {
+      setError(e?.data?.message || "Couldn't seed colleges.");
+    } finally {
+      setSeeding(false);
+    }
+  };
 
   const review = async (request, nextStatus) => {
     if (busyId) return;
@@ -105,6 +132,30 @@ export function CollegeRequestsSection({ refreshStats }) {
       />
 
       {error ? <ErrorBanner onRetry={load}>{error}</ErrorBanner> : null}
+
+      <Panel className="mt-4">
+        <PanelHeader
+          title="India college directory seed"
+          subtitle="Adds any missing colleges from the curated dataset (all states & UTs). Existing colleges, aliases and member counts are never changed — safe to run more than once."
+          icon={School}
+          action={
+            <Button size="sm" onClick={seedIndia} disabled={seeding}>
+              {seeding ? (
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+              ) : (
+                <School className="h-4 w-4" aria-hidden />
+              )}
+              {seeding ? "Seeding…" : "Seed India colleges"}
+            </Button>
+          }
+        />
+        {seedResult ? (
+          <output className="flex items-start gap-2 rounded-xl bg-[color-mix(in_srgb,var(--cz-success)_10%,transparent)] px-3 py-2.5 text-[13px] leading-[18px] text-[var(--cz-success)] m-4 mt-3">
+            <Check className="mt-0.5 h-[16px] w-[16px] shrink-0" aria-hidden />
+            <span className="min-w-0 flex-1">{seedResult}</span>
+          </output>
+        ) : null}
+      </Panel>
 
       <Panel className="mt-4">
         <PanelHeader

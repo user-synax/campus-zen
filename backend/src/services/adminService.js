@@ -1,7 +1,9 @@
+import fs from "node:fs";
 import { Report } from "../models/Report.js";
 import { Appeal } from "../models/Appeal.js";
 import { VerificationRequest } from "../models/VerificationRequest.js";
 import { collegeRequestService } from "./collegeRequestService.js";
+import { collegeService } from "./collegeService.js";
 import { Post } from "../models/Post.js";
 import { User, ACCOUNT_STATUSES } from "../models/User.js";
 import { Comment } from "../models/Comment.js";
@@ -863,6 +865,22 @@ export const adminService = {
 
   async reviewCollegeRequest(requestId, { status, note } = {}) {
     return collegeRequestService.review(requestId, { status, note }, "admin console");
+  },
+
+  // One-click directory seed: the curated India dataset shipped in
+  // scripts/data/colleges-india.json. Upsert-only (see collegeService.seedColleges).
+  async seedIndiaColleges() {
+    const file = new URL("../../scripts/data/colleges-india.json", import.meta.url);
+    let rows;
+    try {
+      rows = JSON.parse(fs.readFileSync(file, "utf8"));
+    } catch {
+      throw new AppError("College seed dataset is missing on the server.", 500, "SEED_DATASET_MISSING");
+    }
+    if (!Array.isArray(rows) || rows.length === 0) {
+      throw new AppError("College seed dataset is empty.", 500, "SEED_DATASET_EMPTY");
+    }
+    return collegeService.seedColleges(rows);
   },
 
   async listVerifications({ status = "open", page = 1, limit = 20 }) {

@@ -1,0 +1,7220 @@
+[
+  {
+    "name": "AIIMS Delhi",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": 1
+  },
+  {
+    "name": "IIM Ahmedabad",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "nirfRank": 1
+  },
+  {
+    "name": "IIT Madras",
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "nirfRank": 1
+  },
+  {
+    "name": "Indian Institute of Science, Bengaluru",
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "nirfRank": 1
+  },
+  {
+    "name": "IIM Bangalore",
+    "city": "Bangalore",
+    "state": "Karnataka",
+    "nirfRank": 2
+  },
+  {
+    "name": "IIT Delhi",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": 2
+  },
+  {
+    "name": "Jawaharlal Nehru University",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": 2
+  },
+  {
+    "name": "NLU Delhi",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": 2
+  },
+  {
+    "name": "IIM Kozhikode",
+    "city": "Kozhikode",
+    "state": "Kerala",
+    "nirfRank": 3
+  },
+  {
+    "name": "IIT Bombay",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "nirfRank": 3
+  },
+  {
+    "name": "Jamia Millia Islamia",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": 3
+  },
+  {
+    "name": "NALSAR Hyderabad",
+    "city": "Hyderabad",
+    "state": "Telangana",
+    "nirfRank": 3
+  },
+  {
+    "name": "IIT Kanpur",
+    "city": "Kanpur",
+    "state": "Uttar Pradesh",
+    "nirfRank": 4
+  },
+  {
+    "name": "Manipal Academy of Higher Education, Manipal",
+    "city": "Manipal",
+    "state": "Karnataka",
+    "nirfRank": 4
+  },
+  {
+    "name": "Banaras Hindu University",
+    "city": "Varanasi",
+    "state": "Uttar Pradesh",
+    "nirfRank": 5
+  },
+  {
+    "name": "BHU Varanasi",
+    "city": "Varanasi",
+    "state": "Uttar Pradesh",
+    "nirfRank": 5
+  },
+  {
+    "name": "GNLU Gandhinagar",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "nirfRank": 5
+  },
+  {
+    "name": "IIM Lucknow",
+    "city": "Lucknow",
+    "state": "Uttar Pradesh",
+    "nirfRank": 5
+  },
+  {
+    "name": "IIT Kharagpur",
+    "city": "Kharagpur",
+    "state": "West Bengal",
+    "nirfRank": 5
+  },
+  {
+    "name": "IIM Mumbai",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "nirfRank": 6
+  },
+  {
+    "name": "IIT Roorkee",
+    "city": "Roorkee",
+    "state": "Uttarakhand",
+    "nirfRank": 6
+  },
+  {
+    "name": "University of Delhi",
+    "city": "Delhi",
+    "state": "Delhi",
+    "nirfRank": 6
+  },
+  {
+    "name": "Amrita Vishwa Vidyapeetham",
+    "city": "Coimbatore",
+    "state": "Tamil Nadu",
+    "nirfRank": 7
+  },
+  {
+    "name": "IIM Calcutta",
+    "city": "Kolkata",
+    "state": "West Bengal",
+    "nirfRank": 7
+  },
+  {
+    "name": "IIT Hyderabad",
+    "city": "Hyderabad",
+    "state": "Telangana",
+    "nirfRank": 7
+  },
+  {
+    "name": "Aligarh Muslim University",
+    "city": "Aligarh",
+    "state": "Uttar Pradesh",
+    "nirfRank": 8
+  },
+  {
+    "name": "IIM Indore",
+    "city": "Indore",
+    "state": "Madhya Pradesh",
+    "nirfRank": 8
+  },
+  {
+    "name": "IIT Guwahati",
+    "city": "Guwahati",
+    "state": "Assam",
+    "nirfRank": 8
+  },
+  {
+    "name": "NLU Jodhpur",
+    "city": "Jodhpur",
+    "state": "Rajasthan",
+    "nirfRank": 8
+  },
+  {
+    "name": "AMU Aligarh",
+    "city": "Aligarh",
+    "state": "Uttar Pradesh",
+    "nirfRank": 9
+  },
+  {
+    "name": "Jadavpur University",
+    "city": "Kolkata",
+    "state": "West Bengal",
+    "nirfRank": 9
+  },
+  {
+    "name": "NIT Trichy",
+    "city": "Tiruchirappalli",
+    "state": "Tamil Nadu",
+    "nirfRank": 9
+  },
+  {
+    "name": "IIT BHU Varanasi",
+    "city": "Varanasi",
+    "state": "Uttar Pradesh",
+    "nirfRank": 10
+  },
+  {
+    "name": "Vellore Institute of Technology",
+    "city": "Vellore",
+    "state": "Tamil Nadu",
+    "nirfRank": 10
+  },
+  {
+    "name": "BITS Pilani",
+    "city": "Pilani",
+    "state": "Rajasthan",
+    "nirfRank": 11
+  },
+  {
+    "name": "Saveetha Institute of Medical and Technical Sciences",
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "nirfRank": 11
+  },
+  {
+    "name": "IIT Indore",
+    "city": "Indore",
+    "state": "Madhya Pradesh",
+    "nirfRank": 12
+  },
+  {
+    "name": "NLIU Bhopal",
+    "city": "Bhopal",
+    "state": "Madhya Pradesh",
+    "nirfRank": 12
+  },
+  {
+    "name": "S.R.M. Institute of Science and Technology",
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "nirfRank": 12
+  },
+  {
+    "name": "AIIMS Rishikesh",
+    "city": "Rishikesh",
+    "state": "Uttarakhand",
+    "nirfRank": 13
+  },
+  {
+    "name": "Anna University",
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "nirfRank": 13
+  },
+  {
+    "name": "NIT Rourkela",
+    "city": "Rourkela",
+    "state": "Odisha",
+    "nirfRank": 13
+  },
+  {
+    "name": "AIIMS Bhubaneswar",
+    "city": "Bhubaneswar",
+    "state": "Odisha",
+    "nirfRank": 14
+  },
+  {
+    "name": "Siksha `O` Anusandhan",
+    "city": "Bhubaneswar",
+    "state": "Odisha",
+    "nirfRank": 14
+  },
+  {
+    "name": "VIT Vellore",
+    "city": "Vellore",
+    "state": "Tamil Nadu",
+    "nirfRank": 14
+  },
+  {
+    "name": "IIM Raipur",
+    "city": "Raipur",
+    "state": "Chhattisgarh",
+    "nirfRank": 15
+  },
+  {
+    "name": "IIT (ISM) Dhanbad",
+    "city": "Dhanbad",
+    "state": "Jharkhand",
+    "nirfRank": 15
+  },
+  {
+    "name": "Kalinga Institute of Industrial Technology",
+    "city": "Bhubaneswar",
+    "state": "Odisha",
+    "nirfRank": 15
+  },
+  {
+    "name": "AIIMS Jodhpur",
+    "city": "Jodhpur",
+    "state": "Rajasthan",
+    "nirfRank": 16
+  },
+  {
+    "name": "Homi Bhabha National Institute",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "nirfRank": 16
+  },
+  {
+    "name": "IIM Tiruchirappalli",
+    "city": "Tiruchirappalli",
+    "state": "Tamil Nadu",
+    "nirfRank": 16
+  },
+  {
+    "name": "NIT Surathkal",
+    "city": "Mangaluru",
+    "state": "Karnataka",
+    "nirfRank": 17
+  },
+  {
+    "name": "University of Hyderabad",
+    "city": "Hyderabad",
+    "state": "Telangana",
+    "nirfRank": 17
+  },
+  {
+    "name": "Calcutta University",
+    "city": "Kolkata",
+    "state": "West Bengal",
+    "nirfRank": 18
+  },
+  {
+    "name": "IIM Ranchi",
+    "city": "Ranchi",
+    "state": "Jharkhand",
+    "nirfRank": 18
+  },
+  {
+    "name": "Birla Institute of Technology and Science, Pilani",
+    "city": "Pilani",
+    "state": "Rajasthan",
+    "nirfRank": 19
+  },
+  {
+    "name": "IIM Rohtak",
+    "city": "Rohtak",
+    "state": "Haryana",
+    "nirfRank": 19
+  },
+  {
+    "name": "IIT Patna",
+    "city": "Patna",
+    "state": "Bihar",
+    "nirfRank": 19
+  },
+  {
+    "name": "Chandigarh University",
+    "city": "Mohali",
+    "state": "Punjab",
+    "nirfRank": 20
+  },
+  {
+    "name": "IIM Udaipur",
+    "city": "Udaipur",
+    "state": "Rajasthan",
+    "nirfRank": 21
+  },
+  {
+    "name": "Kerala University",
+    "city": "Thiruvananthapuram",
+    "state": "Kerala",
+    "nirfRank": 21
+  },
+  {
+    "name": "NIT Calicut",
+    "city": "Kozhikode",
+    "state": "Kerala",
+    "nirfRank": 21
+  },
+  {
+    "name": "Amity University Noida",
+    "city": "Noida",
+    "state": "Uttar Pradesh",
+    "nirfRank": 22
+  },
+  {
+    "name": "Koneru Lakshmaiah Education Foundation University (K L College of Engineering)",
+    "city": "Vaddeswaram",
+    "state": "Andhra Pradesh",
+    "nirfRank": 22
+  },
+  {
+    "name": "IIM Kashipur",
+    "city": "Kashipur",
+    "state": "Uttarakhand",
+    "nirfRank": 23
+  },
+  {
+    "name": "Savitribai Phule Pune University",
+    "city": "Pune",
+    "state": "Maharashtra",
+    "nirfRank": 23
+  },
+  {
+    "name": "JSS Academy of Higher Education and Research",
+    "city": "Mysuru",
+    "state": "Karnataka",
+    "nirfRank": 24
+  },
+  {
+    "name": "AIIMS Bhopal",
+    "city": "Bhopal",
+    "state": "Madhya Pradesh",
+    "nirfRank": 25
+  },
+  {
+    "name": "Andhra University",
+    "city": "Visakhapatnam",
+    "state": "Andhra Pradesh",
+    "nirfRank": 25
+  },
+  {
+    "name": "IIM Nagpur",
+    "city": "Nagpur",
+    "state": "Maharashtra",
+    "nirfRank": 25
+  },
+  {
+    "name": "IIT Gandhinagar",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "nirfRank": 25
+  },
+  {
+    "name": "Bharathiar University",
+    "city": "Coimbatore",
+    "state": "Tamil Nadu",
+    "nirfRank": 26
+  },
+  {
+    "name": "IIT Mandi",
+    "city": "Mandi",
+    "state": "Himachal Pradesh",
+    "nirfRank": 26
+  },
+  {
+    "name": "AIIMS Patna",
+    "city": "Patna",
+    "state": "Bihar",
+    "nirfRank": 27
+  },
+  {
+    "name": "IIT Jodhpur",
+    "city": "Jodhpur",
+    "state": "Rajasthan",
+    "nirfRank": 27
+  },
+  {
+    "name": "Lovely Professional University",
+    "city": "Phagwara",
+    "state": "Punjab",
+    "nirfRank": 27
+  },
+  {
+    "name": "NIT Warangal",
+    "city": "Warangal",
+    "state": "Telangana",
+    "nirfRank": 28
+  },
+  {
+    "name": "Shanmugha Arts Science Technology and Research Academy",
+    "city": "Thanjavur",
+    "state": "Tamil Nadu",
+    "nirfRank": 28
+  },
+  {
+    "name": "IIM Visakhapatnam",
+    "city": "Visakhapatnam",
+    "state": "Andhra Pradesh",
+    "nirfRank": 29
+  },
+  {
+    "name": "Thapar Institute of Engineering and Technology (Deemed-to-be-university)",
+    "city": "Patiala",
+    "state": "Punjab",
+    "nirfRank": 29
+  },
+  {
+    "name": "Kalasalingam Academy of Research and Education",
+    "city": "Srivilliputhur",
+    "state": "Tamil Nadu",
+    "nirfRank": 30
+  },
+  {
+    "name": "AIIMS Raipur",
+    "city": "Raipur",
+    "state": "Chhattisgarh",
+    "nirfRank": 31
+  },
+  {
+    "name": "IIM Bodh Gaya",
+    "city": "Bodh Gaya",
+    "state": "Bihar",
+    "nirfRank": 31
+  },
+  {
+    "name": "Symbiosis International",
+    "city": "Pune",
+    "state": "Maharashtra",
+    "nirfRank": 31
+  },
+  {
+    "name": "Amity University",
+    "city": "Gautam Budh Nagar",
+    "state": "Uttar Pradesh",
+    "nirfRank": 32
+  },
+  {
+    "name": "IIT Ropar",
+    "city": "Rupnagar",
+    "state": "Punjab",
+    "nirfRank": 32
+  },
+  {
+    "name": "Babasaheb Bhimrao Ambedkar University",
+    "city": "Lucknow",
+    "state": "Uttar Pradesh",
+    "nirfRank": 33
+  },
+  {
+    "name": "Cochin University of Science and Technology",
+    "city": "Cochin",
+    "state": "Kerala",
+    "nirfRank": 34
+  },
+  {
+    "name": "IIM Sambalpur",
+    "city": "Sambalpur",
+    "state": "Odisha",
+    "nirfRank": 34
+  },
+  {
+    "name": "AIIMS Nagpur",
+    "city": "Nagpur",
+    "state": "Maharashtra",
+    "nirfRank": 35
+  },
+  {
+    "name": "Allahabad University",
+    "city": "Prayagraj",
+    "state": "Uttar Pradesh",
+    "nirfRank": 35
+  },
+  {
+    "name": "IIM Jammu",
+    "city": "Jammu",
+    "state": "Jammu & Kashmir",
+    "nirfRank": 35
+  },
+  {
+    "name": "Institute of Chemical Technology",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "nirfRank": 35
+  },
+  {
+    "name": "Bharathidasan University",
+    "city": "Tiruchirappalli",
+    "state": "Tamil Nadu",
+    "nirfRank": 36
+  },
+  {
+    "name": "Mahatma Gandhi University",
+    "city": "Kottayam",
+    "state": "Kerala",
+    "nirfRank": 37
+  },
+  {
+    "name": "AIIMS Gorakhpur",
+    "city": "Gorakhpur",
+    "state": "Uttar Pradesh",
+    "nirfRank": 38
+  },
+  {
+    "name": "IIIT Hyderabad",
+    "city": "Hyderabad",
+    "state": "Telangana",
+    "nirfRank": 38
+  },
+  {
+    "name": "IIM Shillong",
+    "city": "Shillong",
+    "state": "Meghalaya",
+    "nirfRank": 38
+  },
+  {
+    "name": "Panjab University",
+    "city": "Chandigarh",
+    "state": "Chandigarh",
+    "nirfRank": 38
+  },
+  {
+    "name": "IIT Bhubaneswar",
+    "city": "Bhubaneswar",
+    "state": "Odisha",
+    "nirfRank": 39
+  },
+  {
+    "name": "University of Madras",
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "nirfRank": 39
+  },
+  {
+    "name": "AIIMS Kalyani",
+    "city": "Kalyani",
+    "state": "West Bengal",
+    "nirfRank": 40
+  },
+  {
+    "name": "Gauhati University",
+    "city": "Guwahati",
+    "state": "Assam",
+    "nirfRank": 40
+  },
+  {
+    "name": "Jamia Hamdard",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": 40
+  },
+  {
+    "name": "Datta Meghe Institute of Higher Education and Research",
+    "city": "Wardha",
+    "state": "Maharashtra",
+    "nirfRank": 42
+  },
+  {
+    "name": "MNIT Jaipur",
+    "city": "Jaipur",
+    "state": "Rajasthan",
+    "nirfRank": 42
+  },
+  {
+    "name": "Osmania University",
+    "city": "Hyderabad",
+    "state": "Telangana",
+    "nirfRank": 43
+  },
+  {
+    "name": "Dr. D. Y. Patil Vidyapeeth",
+    "city": "Pune",
+    "state": "Maharashtra",
+    "nirfRank": 44
+  },
+  {
+    "name": "VNIT Nagpur",
+    "city": "Nagpur",
+    "state": "Maharashtra",
+    "nirfRank": 44
+  },
+  {
+    "name": "AIIMS Mangalagiri",
+    "city": "Mangalagiri",
+    "state": "Andhra Pradesh",
+    "nirfRank": 45
+  },
+  {
+    "name": "BITS Goa",
+    "city": "Zuarinagar",
+    "state": "Goa",
+    "nirfRank": 45
+  },
+  {
+    "name": "University of Kashmir",
+    "city": "Srinagar",
+    "state": "Jammu & Kashmir",
+    "nirfRank": 45
+  },
+  {
+    "name": "UPES",
+    "city": "Dehradun",
+    "state": "Uttarakhand",
+    "nirfRank": 46
+  },
+  {
+    "name": "Alagappa University",
+    "city": "Karaikudi",
+    "state": "Tamil Nadu",
+    "nirfRank": 47
+  },
+  {
+    "name": "Delhi Technological University",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": 48
+  },
+  {
+    "name": "NIT Durgapur",
+    "city": "Durgapur",
+    "state": "West Bengal",
+    "nirfRank": 49
+  },
+  {
+    "name": "SVKM`s Narsee Monjee Institute of Management Studies",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "nirfRank": 49
+  },
+  {
+    "name": "NIT Silchar",
+    "city": "Silchar",
+    "state": "Assam",
+    "nirfRank": 50
+  },
+  {
+    "name": "University of Jammu",
+    "city": "Jammu",
+    "state": "Jammu & Kashmir",
+    "nirfRank": 50
+  },
+  {
+    "name": "IIM Sirmaur",
+    "city": "Paonta Sahib",
+    "state": "Himachal Pradesh",
+    "nirfRank": 51
+  },
+  {
+    "name": "PSG College of Technology",
+    "city": "Coimbatore",
+    "state": "Tamil Nadu",
+    "nirfRank": 51
+  },
+  {
+    "name": "Sathyabama Institute of Science and Technology",
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "nirfRank": 51
+  },
+  {
+    "name": "Graphic Era University",
+    "city": "Dehradun",
+    "state": "Uttarakhand",
+    "nirfRank": 52
+  },
+  {
+    "name": "King George`s Medical University",
+    "city": "Lucknow",
+    "state": "Uttar Pradesh",
+    "nirfRank": 53
+  },
+  {
+    "name": "NIT Patna",
+    "city": "Patna",
+    "state": "Bihar",
+    "nirfRank": 53
+  },
+  {
+    "name": "Mysore University",
+    "city": "Mysuru",
+    "state": "Karnataka",
+    "nirfRank": 54
+  },
+  {
+    "name": "BITS Hyderabad",
+    "city": "Hyderabad",
+    "state": "Telangana",
+    "nirfRank": 55
+  },
+  {
+    "name": "Sri Ramachandra Institute of Higher Education and Research",
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "nirfRank": 55
+  },
+  {
+    "name": "Periyar University",
+    "city": "Salem",
+    "state": "Tamil Nadu",
+    "nirfRank": 56
+  },
+  {
+    "name": "COEP Pune",
+    "city": "Pune",
+    "state": "Maharashtra",
+    "nirfRank": 57
+  },
+  {
+    "name": "IIT Tirupati",
+    "city": "Tirupati",
+    "state": "Andhra Pradesh",
+    "nirfRank": 57
+  },
+  {
+    "name": "Punjab Agricultural University",
+    "city": "Ludhiana",
+    "state": "Punjab",
+    "nirfRank": 57
+  },
+  {
+    "name": "MANIT Bhopal",
+    "city": "Bhopal",
+    "state": "Madhya Pradesh",
+    "nirfRank": 58
+  },
+  {
+    "name": "Tata Institute of Social Sciences",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "nirfRank": 58
+  },
+  {
+    "name": "Acharya Nagarjuna University",
+    "city": "Guntur",
+    "state": "Andhra Pradesh",
+    "nirfRank": 59
+  },
+  {
+    "name": "NIT Jalandhar",
+    "city": "Jalandhar",
+    "state": "Punjab",
+    "nirfRank": 59
+  },
+  {
+    "name": "Christ University",
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "nirfRank": 60
+  },
+  {
+    "name": "NIT Meghalaya",
+    "city": "Shillong",
+    "state": "Meghalaya",
+    "nirfRank": 60
+  },
+  {
+    "name": "Mumbai University",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "nirfRank": 61
+  },
+  {
+    "name": "MNNIT Allahabad",
+    "city": "Prayagraj",
+    "state": "Uttar Pradesh",
+    "nirfRank": 62
+  },
+  {
+    "name": "NIT Kurukshetra",
+    "city": "Kurukshetra",
+    "state": "Haryana",
+    "nirfRank": 62
+  },
+  {
+    "name": "Shiv Nadar University",
+    "city": "Greater Noida",
+    "state": "Uttar Pradesh",
+    "nirfRank": 62
+  },
+  {
+    "name": "IIIT Delhi",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": 63
+  },
+  {
+    "name": "Madurai Kamaraj University",
+    "city": "Madurai",
+    "state": "Tamil Nadu",
+    "nirfRank": 63
+  },
+  {
+    "name": "RV College of Engineering",
+    "city": "Bangalore",
+    "state": "Karnataka",
+    "nirfRank": 63
+  },
+  {
+    "name": "IIM Amritsar",
+    "city": "Amritsar",
+    "state": "Punjab",
+    "nirfRank": 64
+  },
+  {
+    "name": "Manipal University, Jaipur",
+    "city": "Jaipur",
+    "state": "Rajasthan",
+    "nirfRank": 64
+  },
+  {
+    "name": "NIT Hamirpur",
+    "city": "Hamirpur",
+    "state": "Himachal Pradesh",
+    "nirfRank": 64
+  },
+  {
+    "name": "Bennett University",
+    "city": "Greater Noida",
+    "state": "Uttar Pradesh",
+    "nirfRank": 65
+  },
+  {
+    "name": "Jain University, Bangalore",
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "nirfRank": 65
+  },
+  {
+    "name": "NITTE",
+    "city": "Mangaluru",
+    "state": "Karnataka",
+    "nirfRank": 66
+  },
+  {
+    "name": "Banasthali Vidyapith",
+    "city": "Banasthali",
+    "state": "Rajasthan",
+    "nirfRank": 67
+  },
+  {
+    "name": "NIT Agartala",
+    "city": "Agartala",
+    "state": "Tripura",
+    "nirfRank": 67
+  },
+  {
+    "name": "Sri Balaji Vidyapeeth Mahatma Gandhi Medical College",
+    "city": "Puducherry",
+    "state": "Puducherry",
+    "nirfRank": 68
+  },
+  {
+    "name": "IIIT Bangalore",
+    "city": "Bangalore",
+    "state": "Karnataka",
+    "nirfRank": 69
+  },
+  {
+    "name": "NIT Jamshedpur",
+    "city": "Jamshedpur",
+    "state": "Jharkhand",
+    "nirfRank": 69
+  },
+  {
+    "name": "Tezpur University",
+    "city": "Tezpur",
+    "state": "Assam",
+    "nirfRank": 69
+  },
+  {
+    "name": "Shoolini University of Biotechnology and Management Sciences",
+    "city": "Solan",
+    "state": "Himachal Pradesh",
+    "nirfRank": 70
+  },
+  {
+    "name": "Maharishi Markandeshwar (Deemed to be University)",
+    "city": "Ambala",
+    "state": "Haryana",
+    "nirfRank": 71
+  },
+  {
+    "name": "NIT Raipur",
+    "city": "Raipur",
+    "state": "Chhattisgarh",
+    "nirfRank": 72
+  },
+  {
+    "name": "Vignan's Foundation for Science, Technology and Research",
+    "city": "Guntur",
+    "state": "Andhra Pradesh",
+    "nirfRank": 72
+  },
+  {
+    "name": "Bharath Institute of Higher Education and Research",
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "nirfRank": 73
+  },
+  {
+    "name": "International Institute of Information Technology Hyderabad",
+    "city": "Hyderabad",
+    "state": "Telangana",
+    "nirfRank": 74
+  },
+  {
+    "name": "NIT Goa",
+    "city": "Ponda",
+    "state": "Goa",
+    "nirfRank": 74
+  },
+  {
+    "name": "Visvesvaraya Technological University",
+    "city": "Belgaum",
+    "state": "Karnataka",
+    "nirfRank": 75
+  },
+  {
+    "name": "Gujarat University",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "nirfRank": 76
+  },
+  {
+    "name": "NIT Srinagar",
+    "city": "Srinagar",
+    "state": "Jammu & Kashmir",
+    "nirfRank": 76
+  },
+  {
+    "name": "IIT Dharwad",
+    "city": "Dharwad",
+    "state": "Karnataka",
+    "nirfRank": 77
+  },
+  {
+    "name": "Mizoram University",
+    "city": "Aizawl",
+    "state": "Mizoram",
+    "nirfRank": 77
+  },
+  {
+    "name": "Bharati Vidyapeeth",
+    "city": "Pune",
+    "state": "Maharashtra",
+    "nirfRank": 78
+  },
+  {
+    "name": "NIT Manipur",
+    "city": "Imphal",
+    "state": "Manipur",
+    "nirfRank": 78
+  },
+  {
+    "name": "Chettinad Academy of Research and Education",
+    "city": "Kelambakkam, Chengalpattu District",
+    "state": "Tamil Nadu",
+    "nirfRank": 79
+  },
+  {
+    "name": "Guru Gobind Singh Indraprastha University",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": 80
+  },
+  {
+    "name": "IIIT Jabalpur",
+    "city": "Jabalpur",
+    "state": "Madhya Pradesh",
+    "nirfRank": 80
+  },
+  {
+    "name": "NIT Puducherry",
+    "city": "Karaikal",
+    "state": "Puducherry",
+    "nirfRank": 80
+  },
+  {
+    "name": "Bangalore University",
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "nirfRank": 81
+  },
+  {
+    "name": "Birla Institute of Technology",
+    "city": "Ranchi",
+    "state": "Jharkhand",
+    "nirfRank": 82
+  },
+  {
+    "name": "NIT Arunachal Pradesh",
+    "city": "Yupia",
+    "state": "Arunachal Pradesh",
+    "nirfRank": 82
+  },
+  {
+    "name": "Central University of Punjab",
+    "city": "Bathinda",
+    "state": "Punjab",
+    "nirfRank": 83
+  },
+  {
+    "name": "NIT Sikkim",
+    "city": "Ravangla",
+    "state": "Sikkim",
+    "nirfRank": 84
+  },
+  {
+    "name": "Tamil Nadu Agricultural University",
+    "city": "Coimbatore",
+    "state": "Tamil Nadu",
+    "nirfRank": 84
+  },
+  {
+    "name": "NIT Mizoram",
+    "city": "Aizawl",
+    "state": "Mizoram",
+    "nirfRank": 85
+  },
+  {
+    "name": "Sant Longowal Institute of Engineering and Technology",
+    "city": "Longowal",
+    "state": "Punjab",
+    "nirfRank": 85
+  },
+  {
+    "name": "NIT Uttarakhand",
+    "city": "Srinagar",
+    "state": "Uttarakhand",
+    "nirfRank": 86
+  },
+  {
+    "name": "Sharda University",
+    "city": "Greater Noida",
+    "state": "Uttar Pradesh",
+    "nirfRank": 86
+  },
+  {
+    "name": "IIIT Allahabad",
+    "city": "Prayagraj",
+    "state": "Uttar Pradesh",
+    "nirfRank": 87
+  },
+  {
+    "name": "Sri Venkateswara University",
+    "city": "Tirupati",
+    "state": "Andhra Pradesh",
+    "nirfRank": 87
+  },
+  {
+    "name": "G.B. Pant Universtiy of Agriculture and Technology",
+    "city": "Pantnagar",
+    "state": "Uttarakhand",
+    "nirfRank": 88
+  },
+  {
+    "name": "NIT Delhi",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": 88
+  },
+  {
+    "name": "Calicut University",
+    "city": "Malappuram",
+    "state": "Kerala",
+    "nirfRank": 89
+  },
+  {
+    "name": "NIT Andhra Pradesh",
+    "city": "Tadepalligudem",
+    "state": "Andhra Pradesh",
+    "nirfRank": 89
+  },
+  {
+    "name": "Chitkara University",
+    "city": "Rajpura",
+    "state": "Punjab",
+    "nirfRank": 90
+  },
+  {
+    "name": "IIT Goa",
+    "city": "Ponda",
+    "state": "Goa",
+    "nirfRank": 90
+  },
+  {
+    "name": "University of Agricultural Sciences",
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "nirfRank": 90
+  },
+  {
+    "name": "IIT Jammu",
+    "city": "Jammu",
+    "state": "Jammu & Kashmir",
+    "nirfRank": 92
+  },
+  {
+    "name": "Manav Rachna International Institute of Research and Studies",
+    "city": "Faridabad",
+    "state": "Haryana",
+    "nirfRank": 92
+  },
+  {
+    "name": "Manonmaniam Sundaranar University, Tirunelveli",
+    "city": "Tirunelveli",
+    "state": "Tamil Nadu",
+    "nirfRank": 93
+  },
+  {
+    "name": "IIT Palakkad",
+    "city": "Palakkad",
+    "state": "Kerala",
+    "nirfRank": 94
+  },
+  {
+    "name": "Madan Mohan Malaviya University of Technology",
+    "city": "Gorakhpur",
+    "state": "Uttar Pradesh",
+    "nirfRank": 94
+  },
+  {
+    "name": "IIIT Gwalior",
+    "city": "Gwalior",
+    "state": "Madhya Pradesh",
+    "nirfRank": 95
+  },
+  {
+    "name": "IIT Bhilai",
+    "city": "Raipur",
+    "state": "Chhattisgarh",
+    "nirfRank": 95
+  },
+  {
+    "name": "Yenepoya University",
+    "city": "Mangaluru",
+    "state": "Karnataka",
+    "nirfRank": 95
+  },
+  {
+    "name": "Vel Tech Rangarajan Dr. Sagunthala R & D Institute of Science and Technology",
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "nirfRank": 96
+  },
+  {
+    "name": "University of Lucknow",
+    "city": "Lucknow",
+    "state": "Uttar Pradesh",
+    "nirfRank": 97
+  },
+  {
+    "name": "Avinashilingam Institute for Home Science and Higher Education for Women",
+    "city": "Coimbatore",
+    "state": "Tamil Nadu",
+    "nirfRank": 98
+  },
+  {
+    "name": "Central University of Tamil Nadu",
+    "city": "Tiruvarur",
+    "state": "Tamil Nadu",
+    "nirfRank": 99
+  },
+  {
+    "name": "Netaji Subhas University",
+    "city": "Delhi",
+    "state": "Jharkhand",
+    "nirfRank": 100
+  },
+  {
+    "name": "AAFT University of Media and Arts",
+    "city": null,
+    "state": "Chhattisgarh",
+    "nirfRank": null
+  },
+  {
+    "name": "ABES Engineering College, Ghaziabad",
+    "city": null,
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Abhilashi University",
+    "city": "Mandi",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Achariya College of Engineering Technology",
+    "city": null,
+    "state": "Puducherry",
+    "nirfRank": null
+  },
+  {
+    "name": "Acharya Shri Chander College of Medical Sciences",
+    "city": "Jammu",
+    "state": "Jammu & Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Acharya Shri Chander Institute of Nursing Education",
+    "city": "Jammu",
+    "state": "Jammu & Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Acropolis Faculty of Management and Research",
+    "city": "Indore",
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Acropolis Group of Institutions, Indore",
+    "city": null,
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Acropolis Institute of Technology & Research",
+    "city": null,
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Adamas University, Kolkata",
+    "city": null,
+    "state": "West Bengal",
+    "nirfRank": null
+  },
+  {
+    "name": "Aditya Engineering College",
+    "city": null,
+    "state": "Andhra Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Agnel Polytechnic, South Goa",
+    "city": null,
+    "state": "Goa",
+    "nirfRank": null
+  },
+  {
+    "name": "Aisect College of Professional Studies",
+    "city": "Indore",
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Ajay Kumar Garg Engineering College",
+    "city": "Ghaziabad",
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "AKGEC Ghaziabad",
+    "city": "Ghaziabad",
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "AKS University",
+    "city": null,
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "All India Institute of Medical Sciences",
+    "city": "Bathinda",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Alliance College of Engineering and Design, Bangalore",
+    "city": null,
+    "state": "Karnataka",
+    "nirfRank": null
+  },
+  {
+    "name": "Alliance University, Bangalore",
+    "city": null,
+    "state": "Karnataka",
+    "nirfRank": null
+  },
+  {
+    "name": "Alpha College of Engineering & Technology, Pondicherry",
+    "city": null,
+    "state": "Puducherry",
+    "nirfRank": null
+  },
+  {
+    "name": "Amal Jyothi College of Engineering",
+    "city": null,
+    "state": "Kerala",
+    "nirfRank": null
+  },
+  {
+    "name": "Amar Shaheed Baba Ajit Singh Jujhar Singh Memorial College of Pharmacy",
+    "city": "Bela",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Amar Singh Government Degree College",
+    "city": "Srinagar",
+    "state": "Jammu & Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Ambala Institute of Hotel Management",
+    "city": "Ambala",
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "Ambedkar Institute of Higher Education",
+    "city": "Patna",
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Amity Business School",
+    "city": "Noida",
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Amity School of Architecture and Planning",
+    "city": "Noida",
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Amity School of Engineering & Technology",
+    "city": "Noida",
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Amity School of Hospitality",
+    "city": "Noida",
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Amity University Gurgaon",
+    "city": "Gurugram",
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "Amity University Jaipur",
+    "city": "Jaipur",
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "Amity University Kolkata",
+    "city": "Kolkata",
+    "state": "West Bengal",
+    "nirfRank": null
+  },
+  {
+    "name": "Amity University Mumbai",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "nirfRank": null
+  },
+  {
+    "name": "Amity University, Gwalior",
+    "city": null,
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Amity University, Patna",
+    "city": null,
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Amity University, Raipur",
+    "city": null,
+    "state": "Chhattisgarh",
+    "nirfRank": null
+  },
+  {
+    "name": "Amity University, Ranchi",
+    "city": null,
+    "state": "Jharkhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Amritsar College of Engineering and Technology",
+    "city": "Amritsar",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Ananta Institute of Hotel Management & Allied studies",
+    "city": "Jaipur",
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "Anugrah Narayan Magadh Medical College and Hospital",
+    "city": "Gaya",
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Anurag University, Hyderabad",
+    "city": null,
+    "state": "Telangana",
+    "nirfRank": null
+  },
+  {
+    "name": "Apex Institute of Technology",
+    "city": null,
+    "state": "Chandigarh",
+    "nirfRank": null
+  },
+  {
+    "name": "Apex Professional University",
+    "city": null,
+    "state": "Arunachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "APG Shimla University",
+    "city": "Shimla",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "APJ Abdul Kalam Technological University",
+    "city": null,
+    "state": "Kerala",
+    "nirfRank": null
+  },
+  {
+    "name": "Arka Jain University, Jamshedpur",
+    "city": null,
+    "state": "Jharkhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Army College of Medical Science",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "Army Institute of Law",
+    "city": "Mohali",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Army Institute of Technology",
+    "city": null,
+    "state": "Maharashtra",
+    "nirfRank": null
+  },
+  {
+    "name": "Arni University",
+    "city": "Kangra",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Arni University, Kangra",
+    "city": null,
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Artex Informatic Solutions, Chandigarh",
+    "city": null,
+    "state": "Chandigarh",
+    "nirfRank": null
+  },
+  {
+    "name": "Arunachal University of Studies",
+    "city": null,
+    "state": "Arunachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Arunodaya University, Itanagar",
+    "city": null,
+    "state": "Arunachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Aryabhatta College",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "Aryabhatta Knowledge University",
+    "city": "Patna",
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Asansol Engineering College",
+    "city": null,
+    "state": "West Bengal",
+    "nirfRank": null
+  },
+  {
+    "name": "Ashoka Law College",
+    "city": "Kathua",
+    "state": "Jammu & Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Ashoka University",
+    "city": "Sonepat",
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "Assam Don Bosco University",
+    "city": null,
+    "state": "Assam",
+    "nirfRank": null
+  },
+  {
+    "name": "Assam Down Town University",
+    "city": null,
+    "state": "Assam",
+    "nirfRank": null
+  },
+  {
+    "name": "Assam Engineering College",
+    "city": null,
+    "state": "Assam",
+    "nirfRank": null
+  },
+  {
+    "name": "Assam University, Silchar",
+    "city": null,
+    "state": "Assam",
+    "nirfRank": null
+  },
+  {
+    "name": "Atal Bihari Vajpayee Indian Institute of Information",
+    "city": null,
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Atal Bihari Vajpayee Indian Institute of Information Technology and Management",
+    "city": "Gwalior",
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Atal Bihari Vajpayee Institute of Medical Sciences & Dr. Ram Manohar Lohia Hospital",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "Atal Medical and Research University",
+    "city": "Mandi",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Auro University, Surat",
+    "city": null,
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Avantika University, Ujjain",
+    "city": null,
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Awadhesh Pratap Singh University",
+    "city": "Rewa",
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "B K School of Business Management",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "B. Borooah College, Guwahati",
+    "city": null,
+    "state": "Assam",
+    "nirfRank": null
+  },
+  {
+    "name": "B. J. Medical College",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "B.S. Abdur Rahman Crescent Institute of Science",
+    "city": null,
+    "state": "Tamil Nadu",
+    "nirfRank": null
+  },
+  {
+    "name": "B.S.M. P.G. College",
+    "city": "Roorkee",
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Baba Banda Singh Bahadur Engineering College",
+    "city": "Fatehgarh Sahib",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Baba Farid College of Engineering and Technology",
+    "city": "Bathinda",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Baba Farid Group of Institutions",
+    "city": "Bathinda",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Baba Farid University of Health Sciences",
+    "city": "Faridkot",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Baba Ghulam Shah Badshah University",
+    "city": null,
+    "state": "Jammu and Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Baba Raghav Das Medical College",
+    "city": "Gorakhpur",
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Baddi University of Emerging Sciences and Technologies",
+    "city": "Baddi",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Bahra University",
+    "city": "Solan",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Bakhtiyarpur College of Engineering",
+    "city": "Patna",
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Baldev Institute of Management Technology and Sciences",
+    "city": "Jammu",
+    "state": "Jammu & Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Banasthali Vidyapith, Jaipur",
+    "city": null,
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "Bangalore Medical College and Research Institute",
+    "city": "Bangalore",
+    "state": "Karnataka",
+    "nirfRank": null
+  },
+  {
+    "name": "Bannari Amman Institute of Technology",
+    "city": null,
+    "state": "Tamil Nadu",
+    "nirfRank": null
+  },
+  {
+    "name": "Bapatla Engineering College",
+    "city": null,
+    "state": "Andhra Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Barak Valley Engineering College",
+    "city": null,
+    "state": "Assam",
+    "nirfRank": null
+  },
+  {
+    "name": "Basaveshwar Engineering College",
+    "city": null,
+    "state": "Karnataka",
+    "nirfRank": null
+  },
+  {
+    "name": "Baselios Thomas I Catholicose College of Engineering",
+    "city": null,
+    "state": "Kerala",
+    "nirfRank": null
+  },
+  {
+    "name": "BBK DAV College for Women",
+    "city": "Amritsar",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Bells Institute of Management & Technology, Shimla",
+    "city": null,
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Bengal College of Engineering",
+    "city": null,
+    "state": "West Bengal",
+    "nirfRank": null
+  },
+  {
+    "name": "Bennett University, Greater Noida",
+    "city": null,
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "BFIT Group of Institutions",
+    "city": null,
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Bhagalpur College of Engineering",
+    "city": "Bhagalpur",
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Bhagwant Global University",
+    "city": "Garhwal",
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Bharathiyar College of Engineering and Technology",
+    "city": null,
+    "state": "Puducherry",
+    "nirfRank": null
+  },
+  {
+    "name": "Bharati Vidyapeeth Deemed University",
+    "city": null,
+    "state": "Maharashtra",
+    "nirfRank": null
+  },
+  {
+    "name": "Bhargava College of Engineering & Technology",
+    "city": null,
+    "state": "Jammu and Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Bhargava Law College",
+    "city": "Jammu",
+    "state": "Jammu & Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Bhargava Paramedical College",
+    "city": "Jammu",
+    "state": "Jammu & Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Bhartiya College of Education",
+    "city": "Udhampur",
+    "state": "Jammu & Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Bhilai Institute of Technology",
+    "city": null,
+    "state": "Chhattisgarh",
+    "nirfRank": null
+  },
+  {
+    "name": "Bhojia Dental College and Hospital",
+    "city": "Baddi",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Bhubaneswar Engineering College",
+    "city": null,
+    "state": "Odisha",
+    "nirfRank": null
+  },
+  {
+    "name": "Biju Patnaik University of Technology",
+    "city": null,
+    "state": "Odisha",
+    "nirfRank": null
+  },
+  {
+    "name": "Bineswar Brahma Engineering College, Kokrajhar",
+    "city": null,
+    "state": "Assam",
+    "nirfRank": null
+  },
+  {
+    "name": "Bipin Tripathi Kumaon Institute of Technology, Almora",
+    "city": null,
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Bir Tikendrajit University, Imphal",
+    "city": null,
+    "state": "Manipur",
+    "nirfRank": null
+  },
+  {
+    "name": "Birla Institute of Technology Extension Centre",
+    "city": null,
+    "state": "Jharkhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Birla Institute of Technology Mesra",
+    "city": "Ranchi",
+    "state": "Jharkhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Birsa Institute of Technology",
+    "city": null,
+    "state": "Jharkhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Birsa Munda Government Medical College",
+    "city": "Shahdol",
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Biyani Group of Colleges",
+    "city": "Jaipur",
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "BMS College of Engineering",
+    "city": "Bangalore",
+    "state": "Karnataka",
+    "nirfRank": null
+  },
+  {
+    "name": "BMS School of Architecture",
+    "city": "Bangalore",
+    "state": "Karnataka",
+    "nirfRank": null
+  },
+  {
+    "name": "BPS Govt. Medical College for Women",
+    "city": "Sonepat",
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "Bundelkhand Institute of Engineering & Technology",
+    "city": null,
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Bundelkhand Medical College",
+    "city": "Sagar",
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "BV Raju Institute of Technology",
+    "city": null,
+    "state": "Telangana",
+    "nirfRank": null
+  },
+  {
+    "name": "C. U. Shah University, Wadhwan",
+    "city": null,
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "C. V. Raman Global University, Bhubaneswar",
+    "city": null,
+    "state": "Odisha",
+    "nirfRank": null
+  },
+  {
+    "name": "Cambridge Institute of Technology",
+    "city": null,
+    "state": "Jharkhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Capital University",
+    "city": null,
+    "state": "Jharkhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Career College",
+    "city": "Bhopal",
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Career Point University",
+    "city": "Hamirpur",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Central Agricultural University",
+    "city": null,
+    "state": "Manipur",
+    "nirfRank": null
+  },
+  {
+    "name": "Central Institute of plastics engineering & Technology-",
+    "city": null,
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Central Institute of Technology",
+    "city": null,
+    "state": "Assam",
+    "nirfRank": null
+  },
+  {
+    "name": "Central Institute of Temperate Horticultural",
+    "city": "Srinagar",
+    "state": "Jammu & Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Central University of Haryana",
+    "city": "Mahendragarh",
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "Central University of Himachal Pradesh",
+    "city": "Kangra",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Central University Of Jammu",
+    "city": "Jammu",
+    "state": "Jammu & Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Central University of Jammu, Jammu",
+    "city": null,
+    "state": "Jammu and Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Central University of Kashmir",
+    "city": "Srinagar",
+    "state": "Jammu & Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Centre for Distance and Online Education, Panjab University",
+    "city": "Chandigarh",
+    "state": "Chandigarh",
+    "nirfRank": null
+  },
+  {
+    "name": "Centurion University of Technology and Management",
+    "city": null,
+    "state": "Andhra Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "CEPT University, Ahmedabad",
+    "city": null,
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "CGC University",
+    "city": "Chandigarh",
+    "state": "Chandigarh",
+    "nirfRank": null
+  },
+  {
+    "name": "Chaibasa Engineering College, Techno India Group, Chaibasa",
+    "city": null,
+    "state": "Jharkhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Chaitanya Bharathi Institute of Technology",
+    "city": null,
+    "state": "Telangana",
+    "nirfRank": null
+  },
+  {
+    "name": "Chandigarh Business School of Administration Landran",
+    "city": "Mohali",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Chandigarh College of Hotel Management and Catering Technology Landran",
+    "city": "Mohali",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Chandigarh Group of Colleges",
+    "city": null,
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Chandigarh Group of Colleges Landran",
+    "city": "Mohali",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Chandigarh Institute of Hotel Management and Catering Technology",
+    "city": "Chandigarh",
+    "state": "Chandigarh",
+    "nirfRank": null
+  },
+  {
+    "name": "Chandigarh University Online",
+    "city": "Mohali",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Chandragupt Institute of Management",
+    "city": "Patna",
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Charutar Vidya Mandal University Anand",
+    "city": "Vallabh Vidyanagar",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Chaudhary Charan Singh Haryana Agricultural University",
+    "city": "Hisar",
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "Chaudhary Sarwan Kumar Himachal Pradesh Krishi Vishvavidyalaya",
+    "city": "Palampur",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Chhatrapati Shivaji Institute of Technology",
+    "city": null,
+    "state": "Chhattisgarh",
+    "nirfRank": null
+  },
+  {
+    "name": "Chhattisgarh Engineering College",
+    "city": null,
+    "state": "Chhattisgarh",
+    "nirfRank": null
+  },
+  {
+    "name": "Chhotu Ram Rural Institute Of Technology",
+    "city": null,
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "Chitkara College of Pharmacy",
+    "city": "Patiala",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Chitkara School of Hospitality",
+    "city": "Chandigarh",
+    "state": "Chandigarh",
+    "nirfRank": null
+  },
+  {
+    "name": "Chitkara University Online",
+    "city": "Patiala",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Chitkara University Punjab",
+    "city": "Rajpura",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Chitkara University, Chitkara School of Mass Communication",
+    "city": "Patiala",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Chitkara University, Chitkara School of Planning and Architecture",
+    "city": "Patiala",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Chitkara University, Solan",
+    "city": null,
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Chouksey Engineering College",
+    "city": null,
+    "state": "Chhattisgarh",
+    "nirfRank": null
+  },
+  {
+    "name": "Christ College of Engineering and Technology, Pondicherry",
+    "city": null,
+    "state": "Puducherry",
+    "nirfRank": null
+  },
+  {
+    "name": "Christ University Bangalore",
+    "city": "Bangalore",
+    "state": "Karnataka",
+    "nirfRank": null
+  },
+  {
+    "name": "Christian College of Engineering and Technology",
+    "city": null,
+    "state": "Chhattisgarh",
+    "nirfRank": null
+  },
+  {
+    "name": "Christian Dental College",
+    "city": "Ludhiana",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Christian Medical College",
+    "city": "Ludhiana",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "CIPET: Centre for Skilling and Technical Support",
+    "city": null,
+    "state": "Odisha",
+    "nirfRank": null
+  },
+  {
+    "name": "Cluster University of Jammu",
+    "city": "Jammu",
+    "state": "Jammu & Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Cluster University of Srinagar",
+    "city": null,
+    "state": "Jammu and Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "CMC Vellore",
+    "city": "Vellore",
+    "state": "Tamil Nadu",
+    "nirfRank": null
+  },
+  {
+    "name": "CMJ University, Ri-Bhoi",
+    "city": null,
+    "state": "Meghalaya",
+    "nirfRank": null
+  },
+  {
+    "name": "CMR Engineering College",
+    "city": null,
+    "state": "Telangana",
+    "nirfRank": null
+  },
+  {
+    "name": "Cochin University of Science and Technology, School",
+    "city": null,
+    "state": "Kerala",
+    "nirfRank": null
+  },
+  {
+    "name": "Coimbatore Institute of Technology",
+    "city": null,
+    "state": "Tamil Nadu",
+    "nirfRank": null
+  },
+  {
+    "name": "College of Agricultural Engineering and Post Harvest Technology",
+    "city": null,
+    "state": "Sikkim",
+    "nirfRank": null
+  },
+  {
+    "name": "College of Engineering Thalassery, Kannur",
+    "city": null,
+    "state": "Kerala",
+    "nirfRank": null
+  },
+  {
+    "name": "College of Engineering, Trivandrum",
+    "city": null,
+    "state": "Kerala",
+    "nirfRank": null
+  },
+  {
+    "name": "College of Technology, GB Pant University of",
+    "city": null,
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "College of Technology, GB Pant University of Agriculture & Technology",
+    "city": "Pantnagar",
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "College of Vocational Studies",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "Columbia Institute of Engineering and Technology",
+    "city": null,
+    "state": "Chhattisgarh",
+    "nirfRank": null
+  },
+  {
+    "name": "CSIR-Institute of Minerals and Materials Technology,",
+    "city": null,
+    "state": "Odisha",
+    "nirfRank": null
+  },
+  {
+    "name": "CT Institute of Hospitality Management",
+    "city": "Jalandhar",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Culinary College of Hotel Management and Catering Technology",
+    "city": "Dehradun",
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "CVR College of Engineering, Ibrahimpatnam, Rangareddi",
+    "city": null,
+    "state": "Telangana",
+    "nirfRank": null
+  },
+  {
+    "name": "DAIICT Gandhinagar",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Darbhanga College of Engineering",
+    "city": "Darbhanga",
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Darbhanga Medical College",
+    "city": "Darbhanga",
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Daulat Ram College",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "DAV Centenary College",
+    "city": "Faridabad",
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "DAV College For Women",
+    "city": "Firozpur",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "DAV PG College Dehradun",
+    "city": "Dehradun",
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "DAV University",
+    "city": "Jalandhar",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "DAV University, Jalandhar",
+    "city": null,
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Dayalbagh Educational Institute",
+    "city": "Agra",
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Dayalbagh Educational Institute Faculty of Engineering, Agra",
+    "city": null,
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Dayanand Medical College and Hospital",
+    "city": "Ludhiana",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Dayanand Women's Training College",
+    "city": "Dehradun",
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Dayananda Sagar College of Engineering",
+    "city": null,
+    "state": "Karnataka",
+    "nirfRank": null
+  },
+  {
+    "name": "DBS Global University",
+    "city": "Dehradun",
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Deenbandhu Chhotu Ram University of Science and Technology",
+    "city": "Sonepat",
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "Defence Institute of Advanced Technology",
+    "city": null,
+    "state": "Maharashtra",
+    "nirfRank": null
+  },
+  {
+    "name": "Delhi School of Economics, University of Delhi",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "Delhi Technical Campus",
+    "city": null,
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "Department of Business Economics, University of Delhi",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "Department of Laws Panjab University",
+    "city": "Chandigarh",
+    "state": "Chandigarh",
+    "nirfRank": null
+  },
+  {
+    "name": "Department of Management Sciences, IIT Kanpur",
+    "city": "Kanpur",
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Department of Management Studies, Indian Institute of Technology",
+    "city": "Roorkee",
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Department of Management Studies, MNIT",
+    "city": "Jaipur",
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "Department of Management, BITS",
+    "city": "Pilani",
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "Dev Bhoomi Institute of Technology",
+    "city": null,
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Dev Bhoomi Uttarakhand University",
+    "city": "Dehradun",
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Dharmashastra National Law University",
+    "city": "Jabalpur",
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Dharmsinh Desai University",
+    "city": "Nadiad",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Dhirubhai Ambani Institute of Information and Communication",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Dibrugarh Polytechnic",
+    "city": null,
+    "state": "Assam",
+    "nirfRank": null
+  },
+  {
+    "name": "Dibrugarh University, Dibrugarh",
+    "city": null,
+    "state": "Assam",
+    "nirfRank": null
+  },
+  {
+    "name": "Directorate of Coldwater Fisheries Research",
+    "city": "Nainital",
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Directorate of Distance Education, University of Jammu",
+    "city": "Jammu",
+    "state": "Jammu & Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Disha Institute of Management and Technology",
+    "city": null,
+    "state": "Chhattisgarh",
+    "nirfRank": null
+  },
+  {
+    "name": "DIT University",
+    "city": "Dehradun",
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "DJ Sanghvi College of Engineering",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "nirfRank": null
+  },
+  {
+    "name": "DMS - Department of Management Studies IIT",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "Doaba Group of Colleges",
+    "city": "Mohali",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Dogra Law College",
+    "city": "Jammu",
+    "state": "Jammu & Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Dolphin PG Institute of BioMedical & Natural Sciences",
+    "city": "Dehradun",
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Don Bosco College of Engineering and Technology",
+    "city": null,
+    "state": "Assam",
+    "nirfRank": null
+  },
+  {
+    "name": "Doon Institute of Education",
+    "city": "Dehradun",
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Doon University, Dehradun",
+    "city": null,
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Doon Valley College of Education",
+    "city": "Dehradun",
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Doraha Institute of Management and Technology",
+    "city": "Ludhiana",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Dr BR Ambedkar National Institute of Technology",
+    "city": "Jalandhar",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Dr IT School of Business",
+    "city": "Patiala",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Dr Rajendra Prasad Government Medical College",
+    "city": "Kangra",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Dr SN Medical College & Hospital",
+    "city": "Jodhpur",
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "Dr YS Parmar University of Horticulture and Forestry",
+    "city": "Solan",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Dr. A. P. J. Abdul Kalam University",
+    "city": "Indore",
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Dr. Ambedkar Institute of Technology",
+    "city": null,
+    "state": "Karnataka",
+    "nirfRank": null
+  },
+  {
+    "name": "Dr. B R Ambedkar Institute of Technology, Port Blair",
+    "city": null,
+    "state": "Andaman and Nicobar Islands",
+    "nirfRank": null
+  },
+  {
+    "name": "Dr. B. R. Ambedkar Polytechnic College",
+    "city": null,
+    "state": "Puducherry",
+    "nirfRank": null
+  },
+  {
+    "name": "Dr. B.C. Roy Engineering College",
+    "city": null,
+    "state": "West Bengal",
+    "nirfRank": null
+  },
+  {
+    "name": "Dr. B.R. Ambedkar National Law University",
+    "city": "Sonepat",
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "Dr. Baba Saheb Ambedkar Medical College & Hospital",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "Dr. Hari singh Gour University",
+    "city": "Sagar",
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Dr. LAXMINARAYAN PANDEY GOVT. MEDICAL COLLEGE, RATLAM",
+    "city": "Ratlam",
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Dr. Radhakrishnan Govt. Medical College",
+    "city": "Hamirpur",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Dr. Ram Manohar Lohia Institute of Medical Sciences",
+    "city": "Lucknow",
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Dr. S. S. Bhatnagar University Institute of",
+    "city": null,
+    "state": "Chandigarh",
+    "nirfRank": null
+  },
+  {
+    "name": "Dr. Y. S. Parmar Medical College Nahan",
+    "city": "Sirmaur",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Dr.Ambedkar Institute of Hotel Management Catering and Nutrition",
+    "city": "Chandigarh",
+    "state": "Chandigarh",
+    "nirfRank": null
+  },
+  {
+    "name": "Dronacharya College of Engineering",
+    "city": "Gurgaon",
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "DTU Delhi Technological University",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "Duliajan College, Dibrugarh",
+    "city": null,
+    "state": "Assam",
+    "nirfRank": null
+  },
+  {
+    "name": "Dwarkadas J Sanghvi College of Engineering",
+    "city": null,
+    "state": "Maharashtra",
+    "nirfRank": null
+  },
+  {
+    "name": "Dyal Singh College",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "Dyal Singh Evening College",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "ESIC Medical College",
+    "city": "Faridabad",
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "Eternal University",
+    "city": "Sirmaur",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Faculty of Engineering and Technology, Jain University",
+    "city": null,
+    "state": "Karnataka",
+    "nirfRank": null
+  },
+  {
+    "name": "Faculty of Engineering and Technology, Shoolini University",
+    "city": "Solan",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Faculty of Hospitality Management and Catering Technology, M. S. Ramaiah University of Applied Sciences",
+    "city": "Bangalore",
+    "state": "Karnataka",
+    "nirfRank": null
+  },
+  {
+    "name": "Faculty of Management Studies, The Maharaja Sayajirao University of Baroda",
+    "city": "Vadodara",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Faculty of Pharmaceutical Sciences, Shoolini University",
+    "city": "Solan",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Faculty of Technology and Engineering, Maharaja Sayajirao",
+    "city": null,
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Faculty of Technology and Engineering, Maharaja Sayajirao University of Baroda",
+    "city": "Vadodara",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Federal Institute of Science and Technology",
+    "city": null,
+    "state": "Kerala",
+    "nirfRank": null
+  },
+  {
+    "name": "Film and Television Institute of India",
+    "city": "Pune",
+    "state": "Maharashtra",
+    "nirfRank": null
+  },
+  {
+    "name": "FMS Delhi",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "FMS Delhi Faculty of Management Studies",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "FORE School of Management",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "Forest Research Institute",
+    "city": "Dehradun",
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "G. Pulla Reddy Engineering College",
+    "city": null,
+    "state": "Andhra Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Gajra Raja Medical College",
+    "city": "Gwalior",
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Galgotias University",
+    "city": "Greater Noida",
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Gandhi Institute for Technology",
+    "city": null,
+    "state": "Odisha",
+    "nirfRank": null
+  },
+  {
+    "name": "Gandhi Medical College",
+    "city": "Bhopal",
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Ganpat University",
+    "city": "Mehsana",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Gautam Buddha University",
+    "city": "Greater Noida",
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Gaya College of Engineering",
+    "city": "Gaya",
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Gaya College of Engineering, Gaya",
+    "city": null,
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Gayatri Vidya Parishad College of Engineering",
+    "city": null,
+    "state": "Andhra Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "GGS College of Modern Technology",
+    "city": "Mohali",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "GH Raisoni College of Engineering",
+    "city": null,
+    "state": "Maharashtra",
+    "nirfRank": null
+  },
+  {
+    "name": "Gian Jyoti Institute of Management and Technology",
+    "city": "Mohali",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Giani Zail Singh Campus College of Engineering and Technology",
+    "city": "Bathinda",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "GIDC Rajju Shroff Rofel Institute of Management Studies",
+    "city": "Vapi",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Girijananda Chowdhury Institute of Management & Technology,",
+    "city": null,
+    "state": "Assam",
+    "nirfRank": null
+  },
+  {
+    "name": "GITA Autonomous College",
+    "city": null,
+    "state": "Odisha",
+    "nirfRank": null
+  },
+  {
+    "name": "GL Bajaj Institute of Management and Research",
+    "city": "Greater Noida",
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "GL Bajaj Institute of Technology",
+    "city": "Greater Noida",
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "GLA University, Mathura",
+    "city": null,
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Global Group of Institutes",
+    "city": "Amritsar",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Global Institute, Amritsar",
+    "city": null,
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Glocal University, Saharanpur",
+    "city": null,
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "GNA University",
+    "city": "Phagwara",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Goa College of Engineering",
+    "city": null,
+    "state": "Goa",
+    "nirfRank": null
+  },
+  {
+    "name": "Goa University, North Goa",
+    "city": null,
+    "state": "Goa",
+    "nirfRank": null
+  },
+  {
+    "name": "Gokaraju Rangaraju Institute of Engineering and Technology",
+    "city": null,
+    "state": "Telangana",
+    "nirfRank": null
+  },
+  {
+    "name": "Gopal Narayan Singh University",
+    "city": "Sasaram",
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Goswami Ganesh Dutta Sanatan Dharma College",
+    "city": "Chandigarh",
+    "state": "Chandigarh",
+    "nirfRank": null
+  },
+  {
+    "name": "Government College for Women",
+    "city": "Srinagar",
+    "state": "Jammu & Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Government College of Education",
+    "city": "Chandigarh",
+    "state": "Chandigarh",
+    "nirfRank": null
+  },
+  {
+    "name": "Government College of Engineering and Technology",
+    "city": "Jammu",
+    "state": "Jammu & Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Government College of Engineering, Kendujhar",
+    "city": null,
+    "state": "Odisha",
+    "nirfRank": null
+  },
+  {
+    "name": "Government Degree College",
+    "city": "Jammu",
+    "state": "Jammu & Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Government Degree College for Boys",
+    "city": "Udhampur",
+    "state": "Jammu & Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Government Degree College for Boys, Udhampur",
+    "city": null,
+    "state": "Jammu and Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Government Degree College for Women",
+    "city": "Anantnag",
+    "state": "Jammu & Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Government Dental College",
+    "city": "Srinagar",
+    "state": "Jammu & Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Government Doon Medical College",
+    "city": "Dehradun",
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Government Home Science College",
+    "city": "Chandigarh",
+    "state": "Chandigarh",
+    "nirfRank": null
+  },
+  {
+    "name": "Government Industrial Training Institute",
+    "city": "Chandigarh",
+    "state": "Chandigarh",
+    "nirfRank": null
+  },
+  {
+    "name": "Government Institute of Medical Sciences",
+    "city": "Greater Noida",
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Government MAM College",
+    "city": "Jammu",
+    "state": "Jammu & Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Government Medical College",
+    "city": "Amritsar",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Government Medical College / Rajindra Hospital",
+    "city": "Patiala",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Government Medical College and Hospital",
+    "city": "Chandigarh",
+    "state": "Chandigarh",
+    "nirfRank": null
+  },
+  {
+    "name": "Government Medical College and Hospital , Purnea",
+    "city": "Purnea",
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Government Polytechnic College",
+    "city": null,
+    "state": "Jammu and Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Government Polytechnic College, Anantnag",
+    "city": null,
+    "state": "Jammu and Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Government Polytechnic College, Bandipora",
+    "city": null,
+    "state": "Jammu and Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Government Polytechnic College, Baramulla",
+    "city": null,
+    "state": "Jammu and Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Government Polytechnic College, Budgam",
+    "city": null,
+    "state": "Jammu and Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Government Polytechnic College, Sopore",
+    "city": null,
+    "state": "Jammu and Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Government Polytechnic for Women",
+    "city": null,
+    "state": "Chandigarh",
+    "nirfRank": null
+  },
+  {
+    "name": "Government Polytechnic For Women, Jammu",
+    "city": null,
+    "state": "Jammu and Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Government Polytechnic Kargil, Kargil",
+    "city": null,
+    "state": "Jammu and Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Government Polytechnic Laying, Itanagar",
+    "city": null,
+    "state": "Arunachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Government Polytechnic Roing, Roing",
+    "city": null,
+    "state": "Arunachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Government Polytechnic Sedem, Tuensang",
+    "city": null,
+    "state": "Nagaland",
+    "nirfRank": null
+  },
+  {
+    "name": "Government Polytechnic Seithekema C, Dimapur",
+    "city": null,
+    "state": "Nagaland",
+    "nirfRank": null
+  },
+  {
+    "name": "Government Polytechnic Tsunazho",
+    "city": null,
+    "state": "Nagaland",
+    "nirfRank": null
+  },
+  {
+    "name": "Government Polytechnic, Bicholim",
+    "city": null,
+    "state": "Goa",
+    "nirfRank": null
+  },
+  {
+    "name": "Government Polytechnic, Curchorem",
+    "city": null,
+    "state": "Goa",
+    "nirfRank": null
+  },
+  {
+    "name": "Government Polytechnic, Daman",
+    "city": null,
+    "state": "Dadra and Nagar Haveli and Daman and Diu",
+    "nirfRank": null
+  },
+  {
+    "name": "Government Polytechnic, Imphal",
+    "city": null,
+    "state": "Manipur",
+    "nirfRank": null
+  },
+  {
+    "name": "Government Polytechnic, Kohima",
+    "city": null,
+    "state": "Nagaland",
+    "nirfRank": null
+  },
+  {
+    "name": "Government Polytechnic, Kulgam",
+    "city": null,
+    "state": "Jammu and Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Govind Ballabh Pant Engineering College",
+    "city": null,
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Govind Ballabh Pant University of Agriculture and Technology",
+    "city": "Pantnagar",
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Govt College of Teacher Education",
+    "city": "Kangra",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Govt Engineering College, Bilaspur",
+    "city": null,
+    "state": "Chhattisgarh",
+    "nirfRank": null
+  },
+  {
+    "name": "Govt. Gandhi Memorial Science College, Jammu",
+    "city": null,
+    "state": "Jammu and Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Graphic Era Hill University",
+    "city": "Dehradun",
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Graphic Era Hill University Bhimtal Campus",
+    "city": "Bhimtal",
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Graphic Era University, School of Engineering and",
+    "city": "Dehradun",
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Great Lakes Institute of Management",
+    "city": "Gurgaon",
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "Green Hills Engineering College, Solan",
+    "city": null,
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "GSFC University, Vadodara",
+    "city": null,
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "GSVM Medical College",
+    "city": "Kanpur",
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Gudlavalleru Engineering College",
+    "city": null,
+    "state": "Andhra Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Gujarat National Law University",
+    "city": "Silvassa",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Gulzar Group of Institutes",
+    "city": "Ludhiana",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Guru Kashi University",
+    "city": "Bathinda",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Guru Kashi University, Bathinda",
+    "city": null,
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Guru Nanak Dev Engineering College",
+    "city": "Ludhiana",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Gurugram University",
+    "city": "Gurgaon",
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "Gurugram University, Gurgaon",
+    "city": null,
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "Gurukul Vidyapeeth, Chandigarh",
+    "city": null,
+    "state": "Chandigarh",
+    "nirfRank": null
+  },
+  {
+    "name": "H.D. Jain College",
+    "city": "Arrah",
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Haldia Institute of Technology",
+    "city": null,
+    "state": "West Bengal",
+    "nirfRank": null
+  },
+  {
+    "name": "Harcourt Butler Technological University",
+    "city": null,
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Hargovandas Lakhmichand College of Commerce (H L College of Commerce)",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Hemchandracharya North Gujarat University",
+    "city": "Patan",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Heritage Institute of Hotel and Tourism",
+    "city": "Shimla",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Heritage Institute of Technology",
+    "city": null,
+    "state": "West Bengal",
+    "nirfRank": null
+  },
+  {
+    "name": "Himachal Institute of Engineering and Technology",
+    "city": "Kangra",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Himachal Pradesh University",
+    "city": "Shimla",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Himachal Pradesh University Business School",
+    "city": "Shimla",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Himalayan Group of Professional Institutions",
+    "city": "Sirmaur",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Himalayan Group of Professional Institutions, Sirmaur",
+    "city": null,
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Himalayan Institute of Medical Sciences",
+    "city": "Dehradun",
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Himalayan University",
+    "city": "Sirmaur",
+    "state": "Arunachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Himgiri Zee University",
+    "city": null,
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Hindustan College of Engineering",
+    "city": null,
+    "state": "Kerala",
+    "nirfRank": null
+  },
+  {
+    "name": "Hotel & Catering Management Institute",
+    "city": "Chandigarh",
+    "state": "Chandigarh",
+    "nirfRank": null
+  },
+  {
+    "name": "Hyderabad Central University",
+    "city": "Hyderabad",
+    "state": "Telangana",
+    "nirfRank": null
+  },
+  {
+    "name": "I.K. Gujral Punjab Technical University",
+    "city": "Jalandhar",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "IBMR Business School",
+    "city": "Gurgaon",
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "ICFAI Business School",
+    "city": "Dehradun",
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "ICFAI University",
+    "city": "Baddi",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "ICFAI University, Baddi",
+    "city": null,
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "ICFAI University, Dehradun",
+    "city": null,
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "ICFAI University, Raipur",
+    "city": null,
+    "state": "Chhattisgarh",
+    "nirfRank": null
+  },
+  {
+    "name": "ICFAI University, West Tripura",
+    "city": null,
+    "state": "Tripura",
+    "nirfRank": null
+  },
+  {
+    "name": "ICL Institute of Engineering and Technology",
+    "city": "Ambala",
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "IEC University Baddi",
+    "city": null,
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "IFTM University, Moradabad",
+    "city": null,
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "IGNOU",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "IIEST Shibpur",
+    "city": "Howrah",
+    "state": "West Bengal",
+    "nirfRank": null
+  },
+  {
+    "name": "IIFT Delhi Indian Institute of Foreign Trade",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "IIHMR University",
+    "city": "Jaipur",
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "IIIT Bhopal",
+    "city": "Bhopal",
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "IIIT Bhubaneswar",
+    "city": "Bhubaneswar",
+    "state": "Odisha",
+    "nirfRank": null
+  },
+  {
+    "name": "IIIT Kalyani",
+    "city": "Kalyani",
+    "state": "West Bengal",
+    "nirfRank": null
+  },
+  {
+    "name": "IIIT Kancheepuram",
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "nirfRank": null
+  },
+  {
+    "name": "IIIT Kota",
+    "city": "Kota",
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "IIIT Lucknow",
+    "city": "Lucknow",
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "IIIT Nagpur",
+    "city": "Nagpur",
+    "state": "Maharashtra",
+    "nirfRank": null
+  },
+  {
+    "name": "IIIT Pune",
+    "city": "Pune",
+    "state": "Maharashtra",
+    "nirfRank": null
+  },
+  {
+    "name": "IIIT Ranchi",
+    "city": "Ranchi",
+    "state": "Jharkhand",
+    "nirfRank": null
+  },
+  {
+    "name": "IIIT Sonepat",
+    "city": "Sonepat",
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "IIIT Sri City",
+    "city": "Chittoor",
+    "state": "Andhra Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "IIIT Surat",
+    "city": "Surat",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "IIIT Una",
+    "city": "Una",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "IIIT Vadodara",
+    "city": "Vadodara",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "IILM Institute for Business & Management",
+    "city": "Gurgaon",
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "IILM University, Gurgaon",
+    "city": null,
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "IIS (Deemed to be University)",
+    "city": null,
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "IISc Bangalore",
+    "city": "Bangalore",
+    "state": "Karnataka",
+    "nirfRank": null
+  },
+  {
+    "name": "IMI - International Management Institute",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "IMS Unison University",
+    "city": "Dehradun",
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "IMT - Institute of Management Technology",
+    "city": "Ghaziabad",
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Indian Institute of Aeronautical Engineering",
+    "city": null,
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Indian Institute of Chemical Technology",
+    "city": null,
+    "state": "Telangana",
+    "nirfRank": null
+  },
+  {
+    "name": "Indian Institute of Forest Management",
+    "city": "Bhopal",
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Indian Institute of Information Technology , Kottayam",
+    "city": null,
+    "state": "Kerala",
+    "nirfRank": null
+  },
+  {
+    "name": "Indian Institute of Information Technology Design and",
+    "city": null,
+    "state": "Andhra Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Indian Institute of Information Technology Design and Manufacturing",
+    "city": "Jabalpur",
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Indian Institute of Information Technology Sri City",
+    "city": null,
+    "state": "Andhra Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Indian Institute of Information Technology Vadodara",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Indian Institute of Information Technology, Bhopal",
+    "city": null,
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Indian Institute of Science",
+    "city": "Bangalore",
+    "state": "Karnataka",
+    "nirfRank": null
+  },
+  {
+    "name": "Indian Institute of Science, Department of Management Studies",
+    "city": "Bangalore",
+    "state": "Karnataka",
+    "nirfRank": null
+  },
+  {
+    "name": "Indian Institute of Space Science and Technology",
+    "city": null,
+    "state": "Kerala",
+    "nirfRank": null
+  },
+  {
+    "name": "Indian School of Business",
+    "city": "Mohali",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Indira Gandhi Delhi Technical University For Women",
+    "city": null,
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "Indira Gandhi Institute of Medical Sciences",
+    "city": "Patna",
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Indira Gandhi Institute of Technology, Dhenkanal",
+    "city": null,
+    "state": "Odisha",
+    "nirfRank": null
+  },
+  {
+    "name": "Indira Gandhi Medical College",
+    "city": "Shimla",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Indira Gandhi National Forest Academy",
+    "city": null,
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Indira Gandhi Polytechnic College",
+    "city": null,
+    "state": "Puducherry",
+    "nirfRank": null
+  },
+  {
+    "name": "Indo Global College of Engineering",
+    "city": "Mohali",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Indo Swiss Training Centre",
+    "city": "Chandigarh",
+    "state": "Chandigarh",
+    "nirfRank": null
+  },
+  {
+    "name": "Indraprastha Institute of Information Technology",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "Indraprastha Institute of Technology and Management",
+    "city": null,
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "Indubhai Parekh School of Architecture",
+    "city": "Rajkot",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Indus International University",
+    "city": "Una",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Indus University",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Indus University, Ahmedabad",
+    "city": null,
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Institute of Advanced Studies in Education",
+    "city": null,
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "Institute of Aeronautical Engineering",
+    "city": null,
+    "state": "Telangana",
+    "nirfRank": null
+  },
+  {
+    "name": "Institute of Architecture & Planning, Nirma University",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Institute of Communication and Information Technology, Kohima",
+    "city": null,
+    "state": "Nagaland",
+    "nirfRank": null
+  },
+  {
+    "name": "Institute of Dental Sciences",
+    "city": "Jammu",
+    "state": "Jammu & Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Institute of Engineering and Technology, Devi Ahilya University",
+    "city": "Indore",
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Institute of Hotel Management",
+    "city": "Gurdaspur",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Institute of Hotel Management Catering and Nutrition",
+    "city": "Shimla",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Institute of Hotel Management Catering Technology and Applied Nutrition",
+    "city": "Srinagar",
+    "state": "Jammu & Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Institute of Information Technology & Management",
+    "city": null,
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Institute of Infrastructure Technology Research and Management",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Institute of Law, Nirma University",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Institute of Management Studies, Banaras Hindu University",
+    "city": "Varanasi",
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Institute of Medical Sciences",
+    "city": "Varanasi",
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Institute of Rural Management",
+    "city": "Anand",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Institute of Technical Education and Research",
+    "city": null,
+    "state": "Odisha",
+    "nirfRank": null
+  },
+  {
+    "name": "Institute of Technology, Nirma University, Ahmedabad",
+    "city": null,
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Integral University, Lucknow",
+    "city": null,
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "International Institute of Hotel Management",
+    "city": null,
+    "state": "Goa",
+    "nirfRank": null
+  },
+  {
+    "name": "International Institute of Information Technology",
+    "city": "Bangalore",
+    "state": "Karnataka",
+    "nirfRank": null
+  },
+  {
+    "name": "IPS Academy",
+    "city": "Indore",
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "ISF College of pharmacy",
+    "city": "Moga",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "ISI Kolkata",
+    "city": "Kolkata",
+    "state": "West Bengal",
+    "nirfRank": null
+  },
+  {
+    "name": "Islamic University of Science and Technology",
+    "city": "Pulwama",
+    "state": "Jammu & Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "ITM University, Raipur",
+    "city": null,
+    "state": "Chhattisgarh",
+    "nirfRank": null
+  },
+  {
+    "name": "ITM University, School of Management",
+    "city": "Gwalior",
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "J.C. Bose University Of Science And Technology,",
+    "city": null,
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "J.C. Bose University Of Science And Technology, YMCA",
+    "city": "Faridabad",
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "J.S. University",
+    "city": null,
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Jabalpur Engineering College",
+    "city": "Jabalpur",
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Jagannath University, Jaipur",
+    "city": null,
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "Jagran Lakecity University",
+    "city": "Bhopal",
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Jai Narain Vyas University",
+    "city": "Jodhpur",
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "Jai Prakash University",
+    "city": "Chapra",
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Jaipur Engineering College and Research Centre, Jaipur",
+    "city": null,
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "Jaipur National University",
+    "city": null,
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "Jaipuria Institute of Management",
+    "city": "Lucknow",
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Jalpaiguri Government Engineering College",
+    "city": null,
+    "state": "West Bengal",
+    "nirfRank": null
+  },
+  {
+    "name": "Jamia Millia Islamia University, New Delhi",
+    "city": null,
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "Jamia Tul Banat Saifni",
+    "city": "Srinagar",
+    "state": "Jammu & Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Jammu Institute of Ayurveda and Research College",
+    "city": "Jammu",
+    "state": "Jammu & Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Jawahar Lal Nehru Medical College",
+    "city": "Aligarh",
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Jawaharlal Nehru Government Engineering College",
+    "city": "Sundarnagar",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Jawaharlal Nehru Medical College",
+    "city": "Ajmer",
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "Jawaharlal Nehru Technological University",
+    "city": null,
+    "state": "Andhra Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Jaypee Institute of Information Technology University",
+    "city": "Noida",
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Jaypee University of Engineering and Technology",
+    "city": null,
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "JECRC University",
+    "city": null,
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "Jhalawar Hospital & Medical College",
+    "city": "Jhalawar",
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "Jharkhand Rai University",
+    "city": null,
+    "state": "Jharkhand",
+    "nirfRank": null
+  },
+  {
+    "name": "JIIT Noida",
+    "city": "Noida",
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "JIS College of Engineering",
+    "city": null,
+    "state": "West Bengal",
+    "nirfRank": null
+  },
+  {
+    "name": "Jiwaji University",
+    "city": "Gwalior",
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "JNTUA College of Engineering, Ananthapur",
+    "city": null,
+    "state": "Andhra Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "JNTUH Hyderabad",
+    "city": "Hyderabad",
+    "state": "Telangana",
+    "nirfRank": null
+  },
+  {
+    "name": "JNTUK University College of Engineering, Kakinada, East",
+    "city": null,
+    "state": "Andhra Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Jorhat Engineering College",
+    "city": null,
+    "state": "Assam",
+    "nirfRank": null
+  },
+  {
+    "name": "Jowai Polytechnic, Jowai",
+    "city": null,
+    "state": "Meghalaya",
+    "nirfRank": null
+  },
+  {
+    "name": "JUIT Waknaghat",
+    "city": "Solan",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "K L University",
+    "city": null,
+    "state": "Andhra Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "K. J. Somaiya College of Engineering",
+    "city": null,
+    "state": "Maharashtra",
+    "nirfRank": null
+  },
+  {
+    "name": "K.R. Mangalam University",
+    "city": "Gurgaon",
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "Kakatiya Institute of Technology & Science",
+    "city": null,
+    "state": "Telangana",
+    "nirfRank": null
+  },
+  {
+    "name": "Kalpana Chawla Government Medical College",
+    "city": "Karnal",
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "Kalyani Government Engineering College",
+    "city": null,
+    "state": "West Bengal",
+    "nirfRank": null
+  },
+  {
+    "name": "Kamla Nehru College for Women",
+    "city": "Kapurthala",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Kanya Mahavidyalaya",
+    "city": "Jalandhar",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Karaikal Polytechnic College",
+    "city": null,
+    "state": "Puducherry",
+    "nirfRank": null
+  },
+  {
+    "name": "Karunya Institute of Technology and Sciences",
+    "city": null,
+    "state": "Tamil Nadu",
+    "nirfRank": null
+  },
+  {
+    "name": "Kashmir Government Polytechnic",
+    "city": null,
+    "state": "Jammu and Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Kashmir Law College",
+    "city": "Srinagar",
+    "state": "Jammu & Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Katihar Engineering College",
+    "city": "Katihar",
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Katihar Medical College",
+    "city": "Katihar",
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Kaziranga University",
+    "city": null,
+    "state": "Assam",
+    "nirfRank": null
+  },
+  {
+    "name": "KC Group of Institutions",
+    "city": "Una",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "KC Law College",
+    "city": "Jammu",
+    "state": "Jammu & Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Keshav Memorial Institute of Technology",
+    "city": null,
+    "state": "Telangana",
+    "nirfRank": null
+  },
+  {
+    "name": "Khalsa College",
+    "city": "Amritsar",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Khelhoshe Polytechnic Atoizu, Kohima",
+    "city": null,
+    "state": "Nagaland",
+    "nirfRank": null
+  },
+  {
+    "name": "KIET Group of Institutions",
+    "city": "Ghaziabad",
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "KIIT University Bhubaneswar",
+    "city": "Bhubaneswar",
+    "state": "Odisha",
+    "nirfRank": null
+  },
+  {
+    "name": "Kirodimal Institute of Technology, Raigarh",
+    "city": null,
+    "state": "Chhattisgarh",
+    "nirfRank": null
+  },
+  {
+    "name": "Kite Polytechnic College, Budgam",
+    "city": null,
+    "state": "Jammu and Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "KK College of Engineering and Management, Dhanbad",
+    "city": null,
+    "state": "Jharkhand",
+    "nirfRank": null
+  },
+  {
+    "name": "KL University Vijayawada",
+    "city": "Vijayawada",
+    "state": "Andhra Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "KLE Society's Institute of Hotel Management and Catering Technology",
+    "city": "Bangalore",
+    "state": "Karnataka",
+    "nirfRank": null
+  },
+  {
+    "name": "KLE Society's Law College",
+    "city": "Bangalore",
+    "state": "Karnataka",
+    "nirfRank": null
+  },
+  {
+    "name": "KLE Technological University, Hubli",
+    "city": null,
+    "state": "Karnataka",
+    "nirfRank": null
+  },
+  {
+    "name": "KMCT College of Engineering, Kozhikode",
+    "city": null,
+    "state": "Kerala",
+    "nirfRank": null
+  },
+  {
+    "name": "Kongu Engineering College",
+    "city": null,
+    "state": "Tamil Nadu",
+    "nirfRank": null
+  },
+  {
+    "name": "Krea University",
+    "city": "Sricity",
+    "state": "Andhra Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Krishna Engineering College",
+    "city": null,
+    "state": "Chhattisgarh",
+    "nirfRank": null
+  },
+  {
+    "name": "Krupajal Engineering College",
+    "city": null,
+    "state": "Odisha",
+    "nirfRank": null
+  },
+  {
+    "name": "Kumaraguru College of Technology",
+    "city": null,
+    "state": "Tamil Nadu",
+    "nirfRank": null
+  },
+  {
+    "name": "Kurukshetra University",
+    "city": "Kurukshetra",
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "L.D. College of Engineering",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Lady Hardinge Medical College",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "Lakhmi Chand Institute of Technology",
+    "city": null,
+    "state": "Chhattisgarh",
+    "nirfRank": null
+  },
+  {
+    "name": "Lakshmi Narain College of Technology",
+    "city": "Bhopal",
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Langat Singh College",
+    "city": "Muzaffarpur",
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Law College Dehradun",
+    "city": "Dehradun",
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Lingaya's Vidyapeeth, Faridabad",
+    "city": null,
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "LJ University",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Lloyd Law College",
+    "city": "Greater Noida",
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "LLRM Medical College",
+    "city": "Meerut",
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "LM Thapar School of Management, Derabassi",
+    "city": "Chandigarh",
+    "state": "Chandigarh",
+    "nirfRank": null
+  },
+  {
+    "name": "LNCT University",
+    "city": "Bhopal",
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Loknayak Jai Prakash Institute Of Technology",
+    "city": null,
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Longowal Polytechnic College, Chandigarh",
+    "city": null,
+    "state": "Chandigarh",
+    "nirfRank": null
+  },
+  {
+    "name": "LPU Online",
+    "city": "Jalandhar",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "LR Group of Institutes",
+    "city": "Solan",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "LR Institute of Engineering and Technology",
+    "city": "Solan",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "LR Institute of Engineering and Technology, Solan",
+    "city": null,
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Madhav University",
+    "city": "Gwalior",
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "Madhubani Medical College",
+    "city": "Madhubani",
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Maharaja Agrasen Himalayan Garhwal University",
+    "city": "Garhwal",
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Maharaja Agrasen University",
+    "city": "Solan",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Maharaja Ranjit Singh Punjab Technical University, Bathinda",
+    "city": null,
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Maharaja Sayajirao University of Baroda",
+    "city": "Vadodara",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Maharaja Surajmal Institute of Technology",
+    "city": null,
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "Maharana Pratap Government College",
+    "city": "Una",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Maharana Pratap University of Agriculture and Technology",
+    "city": null,
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "Maharani Laxmi Bai Medical College",
+    "city": "Jhansi",
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Maharshi Dayanand University",
+    "city": "Rohtak",
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "Mahatma Gandhi Government Engineering College",
+    "city": null,
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Mahatma Gandhi Medical College and Hospital",
+    "city": "Jaipur",
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "Mahatma Gandhi Memorial Medical College",
+    "city": "Indore",
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Mahatma Jyotiba Phule Rohilkhand University",
+    "city": "Bareilly",
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Mahindra University, Hyderabad",
+    "city": null,
+    "state": "Telangana",
+    "nirfRank": null
+  },
+  {
+    "name": "Malaviya National Institute of Technology",
+    "city": "Jaipur",
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "Malla Reddy Engineering College",
+    "city": null,
+    "state": "Telangana",
+    "nirfRank": null
+  },
+  {
+    "name": "Manakula Vinayagar Institute of Technology",
+    "city": null,
+    "state": "Puducherry",
+    "nirfRank": null
+  },
+  {
+    "name": "Manav Bharti University",
+    "city": "Solan",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Manav Rachna International Institute Of Research And",
+    "city": null,
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "Manav Rachna University",
+    "city": null,
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "Manav Rachna University, Faculty of Engineering",
+    "city": "Faridabad",
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "Mangalam College of Engineering Ettumanoor",
+    "city": null,
+    "state": "Kerala",
+    "nirfRank": null
+  },
+  {
+    "name": "Manipal Academy of Higher Education",
+    "city": null,
+    "state": "Karnataka",
+    "nirfRank": null
+  },
+  {
+    "name": "Manipal University",
+    "city": "Jaipur",
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "Manipur Technical University",
+    "city": null,
+    "state": "Manipur",
+    "nirfRank": null
+  },
+  {
+    "name": "Manipur University",
+    "city": null,
+    "state": "Manipur",
+    "nirfRank": null
+  },
+  {
+    "name": "Mar Athanasius College of Engineering",
+    "city": null,
+    "state": "Kerala",
+    "nirfRank": null
+  },
+  {
+    "name": "Marian Engineering College",
+    "city": null,
+    "state": "Kerala",
+    "nirfRank": null
+  },
+  {
+    "name": "Marwari College",
+    "city": "Bhagalpur",
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Maryland Institute of Technology And Management, Jamshedpur",
+    "city": null,
+    "state": "Jharkhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Masterpro Institute of Technology, Srinagar",
+    "city": null,
+    "state": "Jammu and Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Masters' Union",
+    "city": "Gurgaon",
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "Mata Gujri Memorial Medical College & Lions Seva Kendra Hospital",
+    "city": "Kishanganj",
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Mata Gujri University",
+    "city": "Kishanganj",
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Matrusri Engineering College, Hyderabad",
+    "city": null,
+    "state": "Telangana",
+    "nirfRank": null
+  },
+  {
+    "name": "Maulana Abul Kalam Azad University of Technology",
+    "city": null,
+    "state": "West Bengal",
+    "nirfRank": null
+  },
+  {
+    "name": "Maulana Azad College of Engineering and Technology",
+    "city": "Bhopal",
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Maulana Azad Medical College",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "Maya Devi University",
+    "city": "Dehradun",
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "MBS College of Engineering and Technology",
+    "city": "Jammu",
+    "state": "Jammu & Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "MBS College of Engineering and Technology, Jammu",
+    "city": null,
+    "state": "Jammu and Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "MDI Gurgaon",
+    "city": "Gurugram",
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "MEA Engineering College, Malappuram",
+    "city": null,
+    "state": "Kerala",
+    "nirfRank": null
+  },
+  {
+    "name": "Medical College Baroda",
+    "city": "Vadodara",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Mehr Chand Mahajan Dayanand Anglo Vedic College for Women",
+    "city": "Chandigarh",
+    "state": "Chandigarh",
+    "nirfRank": null
+  },
+  {
+    "name": "Mepco Schlenk Engineering College, Sivakasi",
+    "city": null,
+    "state": "Tamil Nadu",
+    "nirfRank": null
+  },
+  {
+    "name": "MICA Ahmedabad",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Millia Institute of Technology",
+    "city": null,
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "MIT University, Shillong",
+    "city": null,
+    "state": "Meghalaya",
+    "nirfRank": null
+  },
+  {
+    "name": "MIT World Peace University",
+    "city": null,
+    "state": "Maharashtra",
+    "nirfRank": null
+  },
+  {
+    "name": "Mizoram Polytechnic, Lunglei",
+    "city": null,
+    "state": "Mizoram",
+    "nirfRank": null
+  },
+  {
+    "name": "Mizoram University, School of Engineering and Technology",
+    "city": null,
+    "state": "Mizoram",
+    "nirfRank": null
+  },
+  {
+    "name": "MKSSS's Cummins College of Engineering for Women,",
+    "city": null,
+    "state": "Maharashtra",
+    "nirfRank": null
+  },
+  {
+    "name": "MLR Institute of Technology",
+    "city": null,
+    "state": "Telangana",
+    "nirfRank": null
+  },
+  {
+    "name": "MNNIT Allahabad - Motilal Nehru National Institute of Technology",
+    "city": "Allahabad",
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Model Institute of Engineering and Technology",
+    "city": "Jammu",
+    "state": "Jammu & Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Modern Vidya Niketan",
+    "city": null,
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "Mody University",
+    "city": "Sikar",
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "Monad University, Hapur",
+    "city": null,
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Morph Academy, Chandigarh",
+    "city": null,
+    "state": "Chandigarh",
+    "nirfRank": null
+  },
+  {
+    "name": "MotherHood University",
+    "city": "Roorkee",
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "MotherHood University, Roorkee",
+    "city": null,
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Moti Lal Nehru Medical College",
+    "city": "Allahabad",
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Motihari College of Engineering",
+    "city": "Motihari",
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Motilal Nehru College (Evening)",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "Motilal Nehru Government Polytechnic College, Pondicherry",
+    "city": null,
+    "state": "Puducherry",
+    "nirfRank": null
+  },
+  {
+    "name": "Mount Carmel College",
+    "city": "Bangalore",
+    "state": "Karnataka",
+    "nirfRank": null
+  },
+  {
+    "name": "MS Ramaiah Institute of Technology",
+    "city": "Bangalore",
+    "state": "Karnataka",
+    "nirfRank": null
+  },
+  {
+    "name": "Mukesh Patel School of Technology Management and",
+    "city": null,
+    "state": "Maharashtra",
+    "nirfRank": null
+  },
+  {
+    "name": "Muzaffarpur Institute of Technology",
+    "city": "Muzaffarpur",
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Nagaland University, Zunhebotto",
+    "city": null,
+    "state": "Nagaland",
+    "nirfRank": null
+  },
+  {
+    "name": "Nalanda College of Engineering",
+    "city": "Chandi",
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Nalanda Medical College",
+    "city": "Patna",
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Namo Medical Education & Research Institute",
+    "city": "Silvassa",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "NANDKUMAR SINGH CHOUHAN GOVERNMENT MEDICAL COLLEGE",
+    "city": "Khandwa",
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Narayan Medical College & Hospital",
+    "city": "Rohtas",
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Narayana Business School",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Narsee Monjee Institute of Management Studies",
+    "city": "Chandigarh",
+    "state": "Chandigarh",
+    "nirfRank": null
+  },
+  {
+    "name": "Narula Institute of Technology",
+    "city": null,
+    "state": "West Bengal",
+    "nirfRank": null
+  },
+  {
+    "name": "National Centre for Antarctic and Ocean Research",
+    "city": null,
+    "state": "Goa",
+    "nirfRank": null
+  },
+  {
+    "name": "National Council For Hotel Management and Catering Technology",
+    "city": "Noida",
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "National Institute of Electronics & Information Technology",
+    "city": null,
+    "state": "Kerala",
+    "nirfRank": null
+  },
+  {
+    "name": "National Institute of Fashion Technology Mumbai",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "nirfRank": null
+  },
+  {
+    "name": "National Institute of Fashion Technology Patna",
+    "city": "Patna",
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "National Institute of Food Technology Entrepreneurship and",
+    "city": null,
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "National Institute of Foundry & Forge Technology",
+    "city": null,
+    "state": "Jharkhand",
+    "nirfRank": null
+  },
+  {
+    "name": "National Institute of Industrial Engineering",
+    "city": null,
+    "state": "Maharashtra",
+    "nirfRank": null
+  },
+  {
+    "name": "National Institute of Mental Health and Neuro Sciences",
+    "city": "Bangalore",
+    "state": "Karnataka",
+    "nirfRank": null
+  },
+  {
+    "name": "National Institute of Oceanography",
+    "city": null,
+    "state": "Goa",
+    "nirfRank": null
+  },
+  {
+    "name": "National Institute of Pharmaceutical Education and Research",
+    "city": "Mohali",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "National Institute of Science and Technology",
+    "city": null,
+    "state": "Odisha",
+    "nirfRank": null
+  },
+  {
+    "name": "National Institute of Technical Teachers Training and",
+    "city": null,
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "National Institute of Technical Teachers Training and Research",
+    "city": "Chandigarh",
+    "state": "Chandigarh",
+    "nirfRank": null
+  },
+  {
+    "name": "National Institute of Technology Uttarakhand",
+    "city": "Srinagar Garhwal",
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "National Law School of India University",
+    "city": "Bangalore",
+    "state": "Karnataka",
+    "nirfRank": null
+  },
+  {
+    "name": "National Law University",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "Navrachana University",
+    "city": null,
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "NDMC Medical College",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "NEHU Shillong",
+    "city": "Shillong",
+    "state": "Meghalaya",
+    "nirfRank": null
+  },
+  {
+    "name": "Netaji Subhas Medical College & Hospital",
+    "city": "Patna",
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Netaji Subhash Chandra Bose Medical College",
+    "city": "Jabalpur",
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "NETES Institute of Technology and Science",
+    "city": null,
+    "state": "Assam",
+    "nirfRank": null
+  },
+  {
+    "name": "New Horizon College of Engineering",
+    "city": null,
+    "state": "Karnataka",
+    "nirfRank": null
+  },
+  {
+    "name": "NID Ahmedabad",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "NIFT Delhi",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "Nilai Institute of Technology",
+    "city": null,
+    "state": "Jharkhand",
+    "nirfRank": null
+  },
+  {
+    "name": "NIMS University",
+    "city": "Jaipur",
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "Nirma University",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "NIT Trichy, Tiruchirappalli",
+    "city": null,
+    "state": "Tamil Nadu",
+    "nirfRank": null
+  },
+  {
+    "name": "Nitte Meenakshi Institute of Technology",
+    "city": null,
+    "state": "Karnataka",
+    "nirfRank": null
+  },
+  {
+    "name": "NLSIU Bangalore",
+    "city": "Bangalore",
+    "state": "Karnataka",
+    "nirfRank": null
+  },
+  {
+    "name": "NMAM Institute of Technology",
+    "city": null,
+    "state": "Karnataka",
+    "nirfRank": null
+  },
+  {
+    "name": "NMIMS University Mumbai",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "nirfRank": null
+  },
+  {
+    "name": "Noida Institute of Engineering and Technology",
+    "city": null,
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "North East Frontier Technical University",
+    "city": null,
+    "state": "Arunachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "North Eastern Regional Institute of Science and Technology",
+    "city": null,
+    "state": "Arunachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "North-Eastern Hill University",
+    "city": null,
+    "state": "Meghalaya",
+    "nirfRank": null
+  },
+  {
+    "name": "Northern India Institute of Fashion Technology",
+    "city": "Mohali",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "NSS College of Engineering",
+    "city": null,
+    "state": "Kerala",
+    "nirfRank": null
+  },
+  {
+    "name": "NSUT Delhi",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "NUJS Kolkata",
+    "city": "Kolkata",
+    "state": "West Bengal",
+    "nirfRank": null
+  },
+  {
+    "name": "O.P. Jindal Global University, Jindal Global Law School",
+    "city": "Sonepat",
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "OP Jindal Global University",
+    "city": "Sonepat",
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "OP Jindal University",
+    "city": null,
+    "state": "Chhattisgarh",
+    "nirfRank": null
+  },
+  {
+    "name": "OPJS University, Churu",
+    "city": null,
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "Oriental University",
+    "city": null,
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Orissa Engineering College",
+    "city": null,
+    "state": "Odisha",
+    "nirfRank": null
+  },
+  {
+    "name": "P.P. Savani University",
+    "city": "Surat",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "P.P. Savani University, Surat",
+    "city": null,
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "P.U. Swami Sarvanand Giri Regional Centre",
+    "city": "Hoshiarpur",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Pacific University, Udaipur",
+    "city": null,
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "Padre Conceicao College of Engineering, Salcete",
+    "city": null,
+    "state": "Goa",
+    "nirfRank": null
+  },
+  {
+    "name": "Pandit Bhagwat Dayal Sharma University of Health Sciences",
+    "city": "Rohtak",
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "Pandit Deendayal Energy University, School of Technology",
+    "city": "Gandhinagar",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Pandit Deendayal Petroleum University / (Energy",
+    "city": null,
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Pandit Deendayal Petroleum University, School of Technology",
+    "city": null,
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Pandit Deendayal Upadhyay Medical College",
+    "city": "Rajkot",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Parala Maharaja Engineering College",
+    "city": null,
+    "state": "Odisha",
+    "nirfRank": null
+  },
+  {
+    "name": "Parul University",
+    "city": "Vadodara",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Patna Law College",
+    "city": "Patna",
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Patna Medical College & Hospital",
+    "city": "Patna",
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Patna University",
+    "city": "Patna",
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "PDM University, Bahadurgarh, Bahadurgarh",
+    "city": null,
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "Perunthalaivar Kamarajar Institute of Engineering and Technology",
+    "city": null,
+    "state": "Puducherry",
+    "nirfRank": null
+  },
+  {
+    "name": "PES College of Engineering",
+    "city": "Bangalore",
+    "state": "Karnataka",
+    "nirfRank": null
+  },
+  {
+    "name": "PG Government College for Girls, Chandigarh",
+    "city": null,
+    "state": "Chandigarh",
+    "nirfRank": null
+  },
+  {
+    "name": "Pimpri Chinchwad College of Engineering",
+    "city": null,
+    "state": "Maharashtra",
+    "nirfRank": null
+  },
+  {
+    "name": "Plaksha University",
+    "city": "Mohali",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Plaksha, Mohali",
+    "city": null,
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Plastindia International University, Dadra & Nagar Haveli",
+    "city": null,
+    "state": "Dadra and Nagar Haveli and Daman and Diu",
+    "nirfRank": null
+  },
+  {
+    "name": "Pondicherry University",
+    "city": "Puducherry",
+    "state": "Puducherry",
+    "nirfRank": null
+  },
+  {
+    "name": "Poornima College of Engineering, Jaipur",
+    "city": null,
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "Post Graduate Government College for Girls",
+    "city": "Chandigarh",
+    "state": "Chandigarh",
+    "nirfRank": null
+  },
+  {
+    "name": "Post Graduate Institute of Medical Education & Research",
+    "city": "Chandigarh",
+    "state": "Chandigarh",
+    "nirfRank": null
+  },
+  {
+    "name": "Pragjyotish College, Guwahati",
+    "city": null,
+    "state": "Assam",
+    "nirfRank": null
+  },
+  {
+    "name": "Prasad V. Potluri Siddhartha Institute of Technology",
+    "city": null,
+    "state": "Andhra Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Presidency University Kolkata",
+    "city": "Kolkata",
+    "state": "West Bengal",
+    "nirfRank": null
+  },
+  {
+    "name": "Presidency University, Bangalore",
+    "city": null,
+    "state": "Karnataka",
+    "nirfRank": null
+  },
+  {
+    "name": "Prestige Institute of Management and Research",
+    "city": "Indore",
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "PSV College of Engineering and Technology, Pondicherry",
+    "city": null,
+    "state": "Puducherry",
+    "nirfRank": null
+  },
+  {
+    "name": "Pt Bhagwat Dayal Sharma Post Graduate Institute of Medical Sciences",
+    "city": "Rohtak",
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "Pt. Jawahar Lal Nehru Government Medical College and Hospital",
+    "city": "Chamba",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Pune University SPPU",
+    "city": "Pune",
+    "state": "Maharashtra",
+    "nirfRank": null
+  },
+  {
+    "name": "Punjab Engineering College University of Technology",
+    "city": "Chandigarh",
+    "state": "Chandigarh",
+    "nirfRank": null
+  },
+  {
+    "name": "Punjab Institute of Medical Sciences",
+    "city": "Jalandhar",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Purnea College of Engineering",
+    "city": "Purnea",
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Quantum University",
+    "city": "Roorkee",
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Quest Group of Institutions",
+    "city": "Mohali",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "R V College of Engineering",
+    "city": null,
+    "state": "Karnataka",
+    "nirfRank": null
+  },
+  {
+    "name": "R V S College of Engineering and Technology",
+    "city": null,
+    "state": "Puducherry",
+    "nirfRank": null
+  },
+  {
+    "name": "R.H. Patel Institute of Management",
+    "city": "Kheda",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Radha Govind University",
+    "city": null,
+    "state": "Jharkhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Raghu Engineering College",
+    "city": null,
+    "state": "Andhra Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Raipur Institute of Technology",
+    "city": null,
+    "state": "Chhattisgarh",
+    "nirfRank": null
+  },
+  {
+    "name": "Rajagiri School of Engineering & Technology",
+    "city": null,
+    "state": "Kerala",
+    "nirfRank": null
+  },
+  {
+    "name": "Rajalakshmi Engineering College",
+    "city": null,
+    "state": "Tamil Nadu",
+    "nirfRank": null
+  },
+  {
+    "name": "Rajasthan University",
+    "city": "Jaipur",
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "Rajasthan University of Health Sciences",
+    "city": "Jaipur",
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "Rajeev Gandhi Memorial College of Engineering and",
+    "city": null,
+    "state": "Andhra Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Rajiv Gandhi College of Engineering and Technology, Pondicherry",
+    "city": null,
+    "state": "Puducherry",
+    "nirfRank": null
+  },
+  {
+    "name": "Rajiv Gandhi Government Polytechnic",
+    "city": null,
+    "state": "Arunachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Rajiv Gandhi govt. Engineering college",
+    "city": "Kangra",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Rajiv Gandhi govt. Engineering college, Kangra",
+    "city": null,
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Rajiv Gandhi Institute of Petroleum Technology",
+    "city": "Amethi",
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Rajiv Gandhi National University of Law",
+    "city": "Patiala",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Rajiv Gandhi Proudyogiki Vishwavidyalaya",
+    "city": "Bhopal",
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Rajiv Gandhi University",
+    "city": null,
+    "state": "Arunachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Rajiv Gandhi University of Knowledge Technologies,",
+    "city": null,
+    "state": "Andhra Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Rama University, Kanpur",
+    "city": null,
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Ramaiah Institute of Technology",
+    "city": null,
+    "state": "Karnataka",
+    "nirfRank": null
+  },
+  {
+    "name": "Ramchandra Chandarvansi Institute of Technology",
+    "city": null,
+    "state": "Jharkhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Ramgarh Engineering College",
+    "city": null,
+    "state": "Jharkhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Ramgovind Institute of Technology, Kodarma",
+    "city": null,
+    "state": "Jharkhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Ramrao Adik Institute of Technology",
+    "city": null,
+    "state": "Maharashtra",
+    "nirfRank": null
+  },
+  {
+    "name": "Ras Bihari Bose Subharti University",
+    "city": "Dehradun",
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Rashtrakavi Ramdhari Singh Dinkar College of Engineering",
+    "city": null,
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Rashtrasant Tukadoji Maharaj Nagpur University",
+    "city": null,
+    "state": "Maharashtra",
+    "nirfRank": null
+  },
+  {
+    "name": "Rayat Bahra University, Mohali",
+    "city": null,
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "RDJM Medical College & Hospital",
+    "city": "Muzaffarpur",
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Regency Institute of Technology, Yanam",
+    "city": null,
+    "state": "Puducherry",
+    "nirfRank": null
+  },
+  {
+    "name": "Regional Institute of Science and Technolog",
+    "city": null,
+    "state": "Meghalaya",
+    "nirfRank": null
+  },
+  {
+    "name": "REVA University, Bangalore",
+    "city": null,
+    "state": "Karnataka",
+    "nirfRank": null
+  },
+  {
+    "name": "Rewa Engineering College",
+    "city": "Rewa",
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "RIMT University",
+    "city": "Gobindgarh",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "RIMT University, Gobindgarh",
+    "city": null,
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "RK University",
+    "city": null,
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "RKDF University, Bhopal",
+    "city": null,
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "RKDF University, Ranchi",
+    "city": null,
+    "state": "Jharkhand",
+    "nirfRank": null
+  },
+  {
+    "name": "RNT Medical College",
+    "city": "Udaipur",
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "Roorkee Institute of Technology",
+    "city": "Roorkee",
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Royal Global University",
+    "city": null,
+    "state": "Assam",
+    "nirfRank": null
+  },
+  {
+    "name": "Royal School of Engineering and Technology",
+    "city": null,
+    "state": "Assam",
+    "nirfRank": null
+  },
+  {
+    "name": "RP Sharma Institute of Technology, Patna",
+    "city": null,
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "RSR Rungta College of Engineering and Technology",
+    "city": null,
+    "state": "Chhattisgarh",
+    "nirfRank": null
+  },
+  {
+    "name": "RTC Institute of Technology",
+    "city": null,
+    "state": "Jharkhand",
+    "nirfRank": null
+  },
+  {
+    "name": "RTM Nagpur University",
+    "city": "Nagpur",
+    "state": "Maharashtra",
+    "nirfRank": null
+  },
+  {
+    "name": "RUHS College of Medical Sciences",
+    "city": "Jaipur",
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "Rungta College of Engineering and Technology",
+    "city": null,
+    "state": "Chhattisgarh",
+    "nirfRank": null
+  },
+  {
+    "name": "RV College of Architecture",
+    "city": "Bangalore",
+    "state": "Karnataka",
+    "nirfRank": null
+  },
+  {
+    "name": "RVS College of Engineering and Technology",
+    "city": null,
+    "state": "Jharkhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Sagi Ramakrishnam Raju Engineering College",
+    "city": null,
+    "state": "Andhra Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Saharsa College of Engineering",
+    "city": null,
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Sahibzada Ajit Singh Group of Institutions",
+    "city": "Mohali",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Sahrdaya College of Engineering",
+    "city": null,
+    "state": "Kerala",
+    "nirfRank": null
+  },
+  {
+    "name": "Sai Nath University, Ranchi",
+    "city": null,
+    "state": "Jharkhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Saintgits College of Engineering, Kottayam",
+    "city": null,
+    "state": "Kerala",
+    "nirfRank": null
+  },
+  {
+    "name": "SAL Education Campus",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Sandip University, Madhuban",
+    "city": null,
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Sangam University, School of Management Studies",
+    "city": "Bhilwara",
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "Sanjay Gandhi Postgraduate Institute of Medical Sciences",
+    "city": "Lucknow",
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Sanskriti University",
+    "city": null,
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Sant Baba Bhag Singh University",
+    "city": "Jalandhar",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Sarala Birla University",
+    "city": null,
+    "state": "Jharkhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Sardar Patel Medical College",
+    "city": "Bikaner",
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "Sardar Patel University",
+    "city": "Vallabh Vidyanagar",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Sardar Vallabhbhai National Institute of Technology",
+    "city": "Surat",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Sarojini Naidu Medical College",
+    "city": "Agra",
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Sarvajanik University",
+    "city": "Surat",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "SASTRA University",
+    "city": "Thanjavur",
+    "state": "Tamil Nadu",
+    "nirfRank": null
+  },
+  {
+    "name": "SASTRA University, Thanjavur",
+    "city": null,
+    "state": "Tamil Nadu",
+    "nirfRank": null
+  },
+  {
+    "name": "Saurashtra University",
+    "city": "Rajkot",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Saveetha Engineering College",
+    "city": null,
+    "state": "Tamil Nadu",
+    "nirfRank": null
+  },
+  {
+    "name": "SCD Government College",
+    "city": "Ludhiana",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Scholar's Institute of Technology and Management",
+    "city": null,
+    "state": "Assam",
+    "nirfRank": null
+  },
+  {
+    "name": "School of Engineering and Technology, NCU",
+    "city": null,
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "School of Law, Christ University",
+    "city": "Bangalore",
+    "state": "Karnataka",
+    "nirfRank": null
+  },
+  {
+    "name": "School of Management - IIT Mandi",
+    "city": "Mandi",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Seacom Skills University",
+    "city": null,
+    "state": "West Bengal",
+    "nirfRank": null
+  },
+  {
+    "name": "Seemanta Engineering College, Mayurbhanj",
+    "city": null,
+    "state": "Odisha",
+    "nirfRank": null
+  },
+  {
+    "name": "Seth Jai Parkash Mukand Lal Institute of",
+    "city": null,
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "Shaheed Bhagat Singh Evening College",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "Sharda University, School of Medical Sciences and Research",
+    "city": "Greater Noida",
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Sher-e-Kashmir University of Agricultural Sciences and Technology",
+    "city": null,
+    "state": "Jammu and Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Sher-e-Kashmir University of Agricultural Sciences and Technology of Jammu",
+    "city": "Jammu",
+    "state": "Jammu & Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Sher-e-Kashmir University of Agricultural Sciences and Technology of Kashmir",
+    "city": "Srinagar",
+    "state": "Jammu & Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Sher-i-Kashmir Institute of Medical Sciences",
+    "city": "Srinagar",
+    "state": "Jammu & Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Shershah College of Engineering",
+    "city": null,
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Shillong Polytechnic, Mawlai",
+    "city": null,
+    "state": "Meghalaya",
+    "nirfRank": null
+  },
+  {
+    "name": "Shiva Group of Institutions, Bilaspur",
+    "city": null,
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Shivaji College",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "Shivalik College of Engineering",
+    "city": "Dehradun",
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Shobhit University, Meerut",
+    "city": null,
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Shoolini University",
+    "city": "Solan",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Shree Narayan Medical Institute & Hospital",
+    "city": "Saharsa",
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Shree Rayeshwar Institute of Engineering and Information Technology, North Goa",
+    "city": null,
+    "state": "Goa",
+    "nirfRank": null
+  },
+  {
+    "name": "Shri Govind Guru University",
+    "city": "Godhra",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Shri Govindram Seksaria Institute of Technology and",
+    "city": "Indore",
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Shri Guru Ram Rai Institute of Medical and Health Sciences",
+    "city": "Dehradun",
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Shri Guru Ram Rai University",
+    "city": "Dehradun",
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Shri Krishna Medical College",
+    "city": "Muzaffarpur",
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Shri Lal Bahadur Shastri Government Medical College & Hospital",
+    "city": "Mandi",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Shri Mata Vaishno Devi University",
+    "city": "Katra",
+    "state": "Jammu & Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Shri Ram College of Commerce",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "Shri Ramdeobaba College of Engineering and Management",
+    "city": null,
+    "state": "Maharashtra",
+    "nirfRank": null
+  },
+  {
+    "name": "Shri Rawatpura Sarkar University",
+    "city": null,
+    "state": "Chhattisgarh",
+    "nirfRank": null
+  },
+  {
+    "name": "Shri Shankaracharya Group of Institutions",
+    "city": null,
+    "state": "Chhattisgarh",
+    "nirfRank": null
+  },
+  {
+    "name": "Shri Shankaracharya Institute of Professional Management and",
+    "city": null,
+    "state": "Chhattisgarh",
+    "nirfRank": null
+  },
+  {
+    "name": "Shri Vaishnav Institute of Management and Science",
+    "city": "Indore",
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Shri Vishnu Engineering College for Women",
+    "city": null,
+    "state": "Andhra Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Shridhar University, Pilani",
+    "city": null,
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "Shrimant Rajmata Vijayaraje Scindia Medical College Shivpuri",
+    "city": "Shivpuri",
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Siddaganga Institute of Technology",
+    "city": null,
+    "state": "Karnataka",
+    "nirfRank": null
+  },
+  {
+    "name": "Sikkim Manipal University",
+    "city": null,
+    "state": "Sikkim",
+    "nirfRank": null
+  },
+  {
+    "name": "Silicon Institute of Technology",
+    "city": null,
+    "state": "Odisha",
+    "nirfRank": null
+  },
+  {
+    "name": "Siliguri Institute of Technology",
+    "city": null,
+    "state": "West Bengal",
+    "nirfRank": null
+  },
+  {
+    "name": "Singhania University, Jhunjhunu",
+    "city": null,
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "Sister Nivedita University",
+    "city": null,
+    "state": "West Bengal",
+    "nirfRank": null
+  },
+  {
+    "name": "Sitamarhi Institute of Technology",
+    "city": "Sitamarhi",
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Sityog Institute of Technology",
+    "city": "Aurangabad",
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Sityog Institute of Technology, Aurangabad",
+    "city": null,
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "SMS Medical College",
+    "city": "Jaipur",
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "SOIL Institute of Management",
+    "city": "Gurgaon",
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "Sona College of Technology, Salem",
+    "city": null,
+    "state": "Tamil Nadu",
+    "nirfRank": null
+  },
+  {
+    "name": "Sophia Homeopathic Medical College and Research Center",
+    "city": "Gwalior",
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "SRCC Delhi",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "Sree Chitra Thirunal College of Engineering",
+    "city": null,
+    "state": "Kerala",
+    "nirfRank": null
+  },
+  {
+    "name": "Sree Vidyanikethan Engineering College",
+    "city": null,
+    "state": "Andhra Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Sreenidhi Institute of Science and Technology",
+    "city": null,
+    "state": "Telangana",
+    "nirfRank": null
+  },
+  {
+    "name": "Sri Aurobindo Institute of Medical Sciences",
+    "city": "Indore",
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Sri Chakra Maritime College, Pondicherry",
+    "city": null,
+    "state": "Puducherry",
+    "nirfRank": null
+  },
+  {
+    "name": "Sri Guru Granth Sahib World University",
+    "city": "Fatehgarh Sahib",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Sri Guru Ram Das Institute of Medical Sciences & Research",
+    "city": "Amritsar",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Sri Guru Ram Das University of Health Sciences",
+    "city": "Amritsar",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Sri Jayachamarajendra College of Engineering",
+    "city": null,
+    "state": "Karnataka",
+    "nirfRank": null
+  },
+  {
+    "name": "Sri Krishna College of Engineering and Technology",
+    "city": null,
+    "state": "Tamil Nadu",
+    "nirfRank": null
+  },
+  {
+    "name": "Sri Manakula Vinayagar Engineering College, Pondicherry",
+    "city": null,
+    "state": "Puducherry",
+    "nirfRank": null
+  },
+  {
+    "name": "Sri Manakula Vinayagar Polytechnic College, Pondicherry",
+    "city": null,
+    "state": "Puducherry",
+    "nirfRank": null
+  },
+  {
+    "name": "Sri Ramakrishna Engineering College",
+    "city": null,
+    "state": "Tamil Nadu",
+    "nirfRank": null
+  },
+  {
+    "name": "Sri Sai College of Education",
+    "city": "Pathankot",
+    "state": "Punjab",
+    "nirfRank": null
+  },
+  {
+    "name": "Sri Sai University",
+    "city": null,
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Sri Sairam Engineering College, Chennai",
+    "city": null,
+    "state": "Tamil Nadu",
+    "nirfRank": null
+  },
+  {
+    "name": "Sri Vasavi Engineering College",
+    "city": null,
+    "state": "Andhra Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Sri Venkateswara University College of Engineering, Tirupati",
+    "city": null,
+    "state": "Andhra Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "SRM Engineering College, Kanchipuram",
+    "city": null,
+    "state": "Tamil Nadu",
+    "nirfRank": null
+  },
+  {
+    "name": "SRM Institute of Science and Technology Kattankulathur",
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "nirfRank": null
+  },
+  {
+    "name": "SRM University AP Amaravati",
+    "city": "Amaravati",
+    "state": "Andhra Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "SRM University Delhi NCR, Sonepat",
+    "city": "Sonepat",
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "SRM University Sikkim, Gangtok",
+    "city": null,
+    "state": "Sikkim",
+    "nirfRank": null
+  },
+  {
+    "name": "SS Jain Subodh PG College",
+    "city": "Jaipur",
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "SSM College of Engineering and Technology",
+    "city": "Baramulla",
+    "state": "Jammu & Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "SSN College of Engineering",
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "nirfRank": null
+  },
+  {
+    "name": "St Aloysius College",
+    "city": "Jabalpur",
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "St Bede's College",
+    "city": "Shimla",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "St Joseph's University",
+    "city": "Bangalore",
+    "state": "Karnataka",
+    "nirfRank": null
+  },
+  {
+    "name": "St Martin's Engineering College, Secunderabad",
+    "city": null,
+    "state": "Telangana",
+    "nirfRank": null
+  },
+  {
+    "name": "St Wilfred's PG College",
+    "city": "Jaipur",
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "St. Andrews Institute of Technology and Management",
+    "city": null,
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "St. Joseph College Of Engineering, Kanchipuram",
+    "city": null,
+    "state": "Tamil Nadu",
+    "nirfRank": null
+  },
+  {
+    "name": "St. Joseph's College of Commerce",
+    "city": "Bangalore",
+    "state": "Karnataka",
+    "nirfRank": null
+  },
+  {
+    "name": "St. Thomas College of Engineering and Technology-",
+    "city": null,
+    "state": "Kerala",
+    "nirfRank": null
+  },
+  {
+    "name": "St.Joseph University, Dimapur",
+    "city": null,
+    "state": "Nagaland",
+    "nirfRank": null
+  },
+  {
+    "name": "Starex University, Gurgaon",
+    "city": null,
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "Sumandeep Vidyapeeth",
+    "city": "Vadodara",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "SunRise University",
+    "city": null,
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "Supaul College of Engineering",
+    "city": null,
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Suresh Gyan Vihar University",
+    "city": null,
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "Sushant University / Ansal University, Gurgaon",
+    "city": null,
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "Swami Keshvanand Institute of Technology, Management and",
+    "city": null,
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "Swami Rama Himalayan University",
+    "city": null,
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Swami Vishwatamanand Saraswati Degree College",
+    "city": "Rajauri",
+    "state": "Jammu & Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Swami Vivekanand Group Of Institutes",
+    "city": null,
+    "state": "Chandigarh",
+    "nirfRank": null
+  },
+  {
+    "name": "Swami Vivekanand Industrial Training Centre",
+    "city": null,
+    "state": "Chandigarh",
+    "nirfRank": null
+  },
+  {
+    "name": "Swami Vivekanand Institute of Engineering & Technology",
+    "city": "Chandigarh",
+    "state": "Chandigarh",
+    "nirfRank": null
+  },
+  {
+    "name": "Swami Vivekanand Polytechnic College",
+    "city": null,
+    "state": "Chandigarh",
+    "nirfRank": null
+  },
+  {
+    "name": "Swami Vivekanand University, Sagar",
+    "city": null,
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Tamil Nadu Veterinary and Animal Sciences University",
+    "city": null,
+    "state": "Tamil Nadu",
+    "nirfRank": null
+  },
+  {
+    "name": "Tantia University, Sriganganagar",
+    "city": null,
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "Taxila Business School",
+    "city": "Jaipur",
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "Techno College of Engineering Agartala",
+    "city": null,
+    "state": "Tripura",
+    "nirfRank": null
+  },
+  {
+    "name": "Techno India Salt Lake, Kolkata",
+    "city": null,
+    "state": "West Bengal",
+    "nirfRank": null
+  },
+  {
+    "name": "Techno India University, Kolkata",
+    "city": null,
+    "state": "West Bengal",
+    "nirfRank": null
+  },
+  {
+    "name": "Teerthanker Mahaveer Medical College and Research Center",
+    "city": "Moradabad",
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Tezpur University, School of Engineering Tezpur, Sonitpur",
+    "city": null,
+    "state": "Assam",
+    "nirfRank": null
+  },
+  {
+    "name": "Thakur College of Engineering and Technology",
+    "city": null,
+    "state": "Maharashtra",
+    "nirfRank": null
+  },
+  {
+    "name": "THDC Institute of Hydro Power Engineering and",
+    "city": null,
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "The Business School University of Jammu",
+    "city": "Jammu",
+    "state": "Jammu & Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "The Global Open University",
+    "city": null,
+    "state": "Nagaland",
+    "nirfRank": null
+  },
+  {
+    "name": "The Global University, Itanagar",
+    "city": null,
+    "state": "Arunachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "The LNM Institute of Information Technology",
+    "city": "Jaipur",
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "The Neotia University",
+    "city": null,
+    "state": "West Bengal",
+    "nirfRank": null
+  },
+  {
+    "name": "Thejus Engineering College, Thrissur",
+    "city": null,
+    "state": "Kerala",
+    "nirfRank": null
+  },
+  {
+    "name": "Thiagarajar College of Engineering",
+    "city": null,
+    "state": "Tamil Nadu",
+    "nirfRank": null
+  },
+  {
+    "name": "TIFR Mumbai",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "nirfRank": null
+  },
+  {
+    "name": "TKM College of Engineering",
+    "city": null,
+    "state": "Kerala",
+    "nirfRank": null
+  },
+  {
+    "name": "Tomi Polytechnic College, Basar",
+    "city": null,
+    "state": "Arunachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Trident Academy of Technology, Bhubaneswar",
+    "city": null,
+    "state": "Odisha",
+    "nirfRank": null
+  },
+  {
+    "name": "Trinity College of Engineering, Trivendrum",
+    "city": null,
+    "state": "Kerala",
+    "nirfRank": null
+  },
+  {
+    "name": "Tripura Institute of Technology, Agartala",
+    "city": null,
+    "state": "Tripura",
+    "nirfRank": null
+  },
+  {
+    "name": "Tripura University, West Tripura",
+    "city": null,
+    "state": "Tripura",
+    "nirfRank": null
+  },
+  {
+    "name": "TTAADC Polytechnic Institute, West Tripura",
+    "city": null,
+    "state": "Tripura",
+    "nirfRank": null
+  },
+  {
+    "name": "Tula's Institute",
+    "city": "Dehradun",
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Tula's Institute, Dehradun",
+    "city": null,
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Tura Polytechnic College, Tura",
+    "city": null,
+    "state": "Meghalaya",
+    "nirfRank": null
+  },
+  {
+    "name": "UEI Global",
+    "city": "Lucknow",
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Ujjain Engineering College",
+    "city": null,
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Uka Tarsadia University, Bardoli",
+    "city": null,
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "UNIRAJ- University of Rajasthan",
+    "city": "Jaipur",
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "Universal Polytechnic College, Chandigarh",
+    "city": null,
+    "state": "Chandigarh",
+    "nirfRank": null
+  },
+  {
+    "name": "University Business School, Panjab University",
+    "city": "Chandigarh",
+    "state": "Chandigarh",
+    "nirfRank": null
+  },
+  {
+    "name": "University College of Engineering and Technology, Vinoba",
+    "city": null,
+    "state": "Jharkhand",
+    "nirfRank": null
+  },
+  {
+    "name": "University Institute of Engineering and Technology, Maharshi",
+    "city": null,
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "University Institute of Information Technology, Himachal Pradesh University",
+    "city": "Shimla",
+    "state": "Himachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "University Institute of Legal Studies, Panjab University",
+    "city": "Chandigarh",
+    "state": "Chandigarh",
+    "nirfRank": null
+  },
+  {
+    "name": "University Institute of Technology, Rajiv Gandhi Proudyogiki",
+    "city": null,
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "University Institute of Technology, University Of Burdwan",
+    "city": null,
+    "state": "West Bengal",
+    "nirfRank": null
+  },
+  {
+    "name": "University Institute of Tourism and Hospitality Management, Chandigarh University",
+    "city": "Chandigarh",
+    "state": "Chandigarh",
+    "nirfRank": null
+  },
+  {
+    "name": "University of Delhi, Department of Financial Studies",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "University of Petroleum and Energy Studies",
+    "city": null,
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "University School of Law and Legal Studies",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "UPES Dehradun",
+    "city": "Dehradun",
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "UPES, School of Business",
+    "city": "Dehradun",
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "UPES, School of Engineering",
+    "city": "Dehradun",
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Uttaranchal University",
+    "city": "Dehradun",
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Vaagdevi College of Engineering",
+    "city": null,
+    "state": "Telangana",
+    "nirfRank": null
+  },
+  {
+    "name": "Vallurupalli Nageswara Rao Vignana Jyothi Institute of",
+    "city": null,
+    "state": "Telangana",
+    "nirfRank": null
+  },
+  {
+    "name": "Vardhaman College of Engineering",
+    "city": null,
+    "state": "Telangana",
+    "nirfRank": null
+  },
+  {
+    "name": "Vardhman Institute of Medical Sciences",
+    "city": "Nalanda",
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Vardhman Mahavir Medical College",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "Vasavi College of Engineering",
+    "city": null,
+    "state": "Telangana",
+    "nirfRank": null
+  },
+  {
+    "name": "Veer Chandra Singh Garhwali Government Institute Of Medical Science and Research",
+    "city": "Srinagar",
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Veer Narmad South Gujarat University",
+    "city": "Surat",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Veer Surendra Sai University of Technology",
+    "city": null,
+    "state": "Odisha",
+    "nirfRank": null
+  },
+  {
+    "name": "Veermata Jijabai Technological Institute",
+    "city": null,
+    "state": "Maharashtra",
+    "nirfRank": null
+  },
+  {
+    "name": "VEL Tech, Chennai",
+    "city": null,
+    "state": "Tamil Nadu",
+    "nirfRank": null
+  },
+  {
+    "name": "Velagapudi Ramakrishna Siddhartha Engineering College",
+    "city": null,
+    "state": "Andhra Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Venkateshwara Open University",
+    "city": null,
+    "state": "Arunachal Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "VGU Faculty of Engineering & Technology",
+    "city": "Jaipur",
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "Vidya Memorial Institute of Technology",
+    "city": null,
+    "state": "Jharkhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Vidya Vihar Institute of Technology",
+    "city": null,
+    "state": "Bihar",
+    "nirfRank": null
+  },
+  {
+    "name": "Vignan Institute of Technology And Management, Berhampur",
+    "city": null,
+    "state": "Odisha",
+    "nirfRank": null
+  },
+  {
+    "name": "Vinayaka Missions Sikkim University",
+    "city": null,
+    "state": "Sikkim",
+    "nirfRank": null
+  },
+  {
+    "name": "Vishwakarma Government Engineering College",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "nirfRank": null
+  },
+  {
+    "name": "Vishwakarma Institute of Information Technology",
+    "city": null,
+    "state": "Maharashtra",
+    "nirfRank": null
+  },
+  {
+    "name": "Vishwakarma Institute of Technology, Pune",
+    "city": null,
+    "state": "Maharashtra",
+    "nirfRank": null
+  },
+  {
+    "name": "Visvesvaraya National Institute of Technology",
+    "city": null,
+    "state": "Maharashtra",
+    "nirfRank": null
+  },
+  {
+    "name": "VIT AP Amaravati",
+    "city": "Amaravati",
+    "state": "Andhra Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "VIT Bhopal",
+    "city": "Bhopal",
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "VIT Bhopal University, Bhopal",
+    "city": null,
+    "state": "Madhya Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "VIT Chennai",
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "nirfRank": null
+  },
+  {
+    "name": "VIT University",
+    "city": null,
+    "state": "Andhra Pradesh",
+    "nirfRank": null
+  },
+  {
+    "name": "Vivekananda Global University",
+    "city": "Jaipur",
+    "state": "Rajasthan",
+    "nirfRank": null
+  },
+  {
+    "name": "VJTI Mumbai",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "nirfRank": null
+  },
+  {
+    "name": "Walchand College of Engineering",
+    "city": null,
+    "state": "Maharashtra",
+    "nirfRank": null
+  },
+  {
+    "name": "Wildlife Institute of India",
+    "city": "Dehradun",
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "William Carey University",
+    "city": null,
+    "state": "Meghalaya",
+    "nirfRank": null
+  },
+  {
+    "name": "Women Institute of Technology",
+    "city": null,
+    "state": "Uttarakhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Women’s Polytechnic College",
+    "city": null,
+    "state": "Puducherry",
+    "nirfRank": null
+  },
+  {
+    "name": "World University of Design",
+    "city": "Sonepat",
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "Woxsen University",
+    "city": "Hyderabad",
+    "state": "Telangana",
+    "nirfRank": null
+  },
+  {
+    "name": "Xavier University",
+    "city": null,
+    "state": "Odisha",
+    "nirfRank": null
+  },
+  {
+    "name": "XLRI - Xavier School Of Management Delhi-NCR Campus",
+    "city": "Jhajjar",
+    "state": "Haryana",
+    "nirfRank": null
+  },
+  {
+    "name": "XLRI Jamshedpur",
+    "city": "Jamshedpur",
+    "state": "Jharkhand",
+    "nirfRank": null
+  },
+  {
+    "name": "YBN University",
+    "city": null,
+    "state": "Jharkhand",
+    "nirfRank": null
+  },
+  {
+    "name": "Yeshwantrao Chavan College of Engineering",
+    "city": null,
+    "state": "Maharashtra",
+    "nirfRank": null
+  },
+  {
+    "name": "Yogananda College of Engineering & Technology",
+    "city": "Jammu",
+    "state": "Jammu & Kashmir",
+    "nirfRank": null
+  },
+  {
+    "name": "Zakir Husain Delhi College",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "nirfRank": null
+  },
+  {
+    "name": "Zakir Hussain College of Engineering and Technology",
+    "city": "Aligarh",
+    "state": "Uttar Pradesh",
+    "nirfRank": null
+  }
+]

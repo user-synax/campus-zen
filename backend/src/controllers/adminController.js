@@ -162,6 +162,15 @@ export const adminController = {
     });
   }),
 
+  seedIndiaColleges: asyncHandler(async (req, res) => {
+    const data = await adminService.seedIndiaColleges();
+    res.json({
+      success: true,
+      message: `Seeded ${data.inserted} colleges (${data.alreadyPresent} already present)`,
+      data,
+    });
+  }),
+
   setUserVerified: asyncHandler(async (req, res) => {
     const { isVerified } = req.body || {};
     const user = await adminService.setUserVerified(req.params.id, isVerified);

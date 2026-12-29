@@ -7,6 +7,7 @@
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
     "seed": "node src/utils/seed.js",
+    "college:seed-india": "node scripts/college-seed.js",
     "college:report": "node scripts/college-report.js",
     "college:merge": "node scripts/college-merge.js"
   },

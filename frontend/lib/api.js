@@ -981,6 +981,9 @@ export const api = {
       method: "PATCH",
       body: payload,
     }),
+  // One-click curated-India directory seed (upsert-only, safe to re-run).
+  adminSeedIndiaColleges: () =>
+    request("/api/admin/colleges/seed-india", { method: "POST" }),
   adminSetVerified: (id, isVerified) =>
     request(`/api/admin/users/${encodeURIComponent(id)}/verified`, {
       method: "PATCH",

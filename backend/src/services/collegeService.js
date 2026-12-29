@@ -108,6 +108,44 @@ export const collegeService = {
     return doc;
   },
 
+  // Bulk-seed College docs from a name list (admin dataset import).
+  // Idempotent upsert by slug ($setOnInsert, like ensureCollege): existing
+  // docs — curated names, aliases, counters, bans — are never touched.
+  async seedColleges(rows = []) {
+    const seen = new Set();
+    const ops = [];
+    let invalid = 0;
+    let duplicates = 0;
+    for (const row of rows) {
+      const name = cleanCollegeName(row?.name);
+      const slug = slugifyCollege(row?.name);
+      if (!name || !slug) invalid += 1;
+      else if (seen.has(slug)) duplicates += 1;
+      else {
+        seen.add(slug);
+        ops.push({
+          updateOne: {
+            filter: { slug },
+            update: { $setOnInsert: { name, slug } },
+            upsert: true,
+          },
+        });
+      }
+    }
+    const result = ops.length
+      ? await College.bulkWrite(ops, { ordered: false })
+      : { upsertedCount: 0, matchedCount: 0, writeErrors: [] };
+    return {
+      total: rows.length,
+      attempted: ops.length,
+      inserted: result.upsertedCount || 0,
+      alreadyPresent: result.matchedCount || 0,
+      invalid,
+      duplicates,
+      writeErrors: result.writeErrors?.length || 0,
+    };
+  },
+
   // Backfill collegeSlug on users + College docs from distinct user input.
   // Safe to run repeatedly; only touches users missing collegeSlug.
   async backfill() {
