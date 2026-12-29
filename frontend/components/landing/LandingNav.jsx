@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ThemeToggle } from "@/components/app/ThemeToggle";
 import { BrandLockup, BrandMark } from "@/components/BrandLogo";
 
 // No base `inline-flex` here — it would fight `hidden` below md.
@@ -48,7 +47,6 @@ export function LandingNav() {
           >
             Create account
           </Link>
-          <ThemeToggle className="h-[36px] w-[36px] text-zinc-300 hover:bg-white/10 hover:text-white" />
         </nav>
       </div>
     </header>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { HeroVisual } from "./HeroVisual";
+import { RegionDach } from "@/components/region-dach";
 import { Reveal } from "./Reveal";
 
 const hubs = [
@@ -20,11 +20,11 @@ const hubs = [
   },
 ];
 
-/** Always-dark centred hero, modelled on the reference: serif headline,
- *  pill CTAs, cropped phone with floating cards, wordmark row. */
+/** Centred hero (landing is always dark): serif headline, pill CTAs,
+ *  the India map in place of the phone illustration, wordmark row. */
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-[#050709] text-white">
+    <section className="relative overflow-hidden text-white">
       <div className="relative mx-auto w-full max-w-[1080px] px-4 pt-14 text-center sm:pt-20">
         <Reveal>
           <h1 className="mx-auto font-serif text-[42px] leading-[1.06] font-medium tracking-[-0.01em] text-balance sm:text-[60px] lg:text-[68px]">
@@ -58,8 +58,11 @@ export function Hero() {
         </Reveal>
 
         <Reveal delay={0.12} y={16}>
-          <div className="mt-10 sm:mt-12">
-            <HeroVisual />
+          <div className="mx-auto mt-12 max-w-[540px] sm:mt-16">
+            <RegionDach defaultRegion="in" showSwitcher={false} />
+            <p className="mt-2 pb-2 text-[14px] leading-[20px] text-zinc-400">
+              Colleges across India. Find yours.
+            </p>
           </div>
         </Reveal>
       </div>

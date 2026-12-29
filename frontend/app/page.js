@@ -17,7 +17,7 @@ export const metadata = {
 
 export default function Home() {
   return (
-    <div className="cz-landing relative flex min-h-dvh flex-col bg-[var(--cz-bg)] text-[var(--cz-text-primary)]">
+    <div className="cz-landing dark relative flex min-h-dvh flex-col bg-[var(--cz-bg)] text-[var(--cz-text-primary)]">
       <LandingRedirect />
       <LandingNav />
       <Hero />

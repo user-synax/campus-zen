@@ -25,7 +25,7 @@ const faqs = [
 
 export function Faq() {
   return (
-    <section className="border-t border-[var(--cz-border-strong)] py-12 sm:py-16">
+    <section className="py-14 sm:py-20">
       <h2 className="text-[28px] leading-[1.12] font-extrabold tracking-[-0.03em] text-[var(--cz-text-primary)] sm:text-[36px]">
         Questions, answered.
       </h2>
