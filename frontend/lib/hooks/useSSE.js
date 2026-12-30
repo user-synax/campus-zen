@@ -136,7 +136,7 @@ export function useSSE(enabled = true) {
         } catch {}
       });
 
-      for (const eventName of ["chat:message", "chat:read", "chat:typing"]) {
+      for (const eventName of ["chat:message", "chat:read", "chat:typing", "chat:presence"]) {
         evtSource.addEventListener(eventName, (e) => {
           try {
             lastEventId = e.lastEventId || lastEventId;

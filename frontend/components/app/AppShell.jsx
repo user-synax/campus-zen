@@ -75,6 +75,18 @@ export function AppShell({ children, requireAuth = false }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const closeDrawer = useCallback(() => setDrawerOpen(false), []);
 
+  // An open DM chat takes the full mobile screen (X-style): the messages
+  // page announces it so the shell drops its top bar, the floating tab
+  // pill and the spacer that made room for it.
+  const [chatOpen, setChatOpen] = useState(false);
+  useEffect(() => {
+    const onChatOpen = (event) =>
+      setChatOpen(Boolean(event.detail?.open));
+    window.addEventListener("cz:chat-open", onChatOpen);
+    return () => window.removeEventListener("cz:chat-open", onChatOpen);
+  }, []);
+  const hideMobileChrome = isMessages && chatOpen;
+
   // One live-notification stream for the whole shell.
   useSSE(!suspended);
 
@@ -143,6 +155,7 @@ export function AppShell({ children, requireAuth = false }) {
           No hairline under it on home — the feed tabs sit flush
           below the logo bar, like X. */}
       <header
+        style={hideMobileChrome ? { display: "none" } : undefined}
         className={cn(
           "sticky top-0 z-30 grid h-[60px] grid-cols-[1fr_auto_1fr] items-center bg-[var(--cz-bg)]/85 px-4 backdrop-blur md:hidden",
           pathname !== "/app" && "border-b border-[var(--cz-border)]",
@@ -220,7 +233,13 @@ export function AppShell({ children, requireAuth = false }) {
           )}
         >
           {/* room for the floating mobile tab pill */}
-          <div className="pb-[calc(68px+env(safe-area-inset-bottom))] md:pb-0">
+          <div
+            className={
+              hideMobileChrome
+                ? "pb-0"
+                : "pb-[calc(68px+env(safe-area-inset-bottom))] md:pb-0"
+            }
+          >
             {requireAuth && suspended && !onMenu ? (
               <AccountSuspended user={user} />
             ) : (
@@ -237,7 +256,7 @@ export function AppShell({ children, requireAuth = false }) {
         )}
       </div>
 
-      <BottomNav />
+      {hideMobileChrome ? null : <BottomNav />}
       <MobileDrawer user={user} open={drawerOpen} onClose={closeDrawer} />
     </div>
   );

@@ -24,6 +24,27 @@ function publicUser(user) {
   };
 }
 
+// Deleted accounts vanish from populate — never hand the client a
+// half-empty participant (it rendered as "@undefined"). Deactivated/
+// banned accounts stay visible but flagged unavailable.
+function participantForViewer(otherUser) {
+  if (!otherUser) {
+    return {
+      _id: null,
+      fullName: "Deleted user",
+      username: "deleted",
+      avatarUrl: null,
+      online: false,
+      deleted: true,
+    };
+  }
+  return {
+    ...publicUser(otherUser),
+    online: isUserOnline(otherUser._id),
+    unavailable: Boolean(otherUser.isDeactivated || otherUser.isBanned),
+  };
+}
+
 function conversationForViewer(conversation, viewerId, otherUser, lastMessage) {
   const unreadValue = conversation.unreadCounts?.get?.(String(viewerId))
     ?? conversation.unreadCounts?.[String(viewerId)]
@@ -31,7 +52,7 @@ function conversationForViewer(conversation, viewerId, otherUser, lastMessage) {
   const unread = Number(unreadValue);
   return {
     _id: conversation._id,
-    participant: { ...publicUser(otherUser), online: isUserOnline(otherUser?._id) },
+    participant: participantForViewer(otherUser),
     lastMessage: lastMessage
       ? {
           _id: lastMessage._id,
@@ -76,14 +97,16 @@ export const chatService = {
         .sort({ lastMessageAt: -1 })
         .skip((pg - 1) * lim)
         .limit(lim)
-        .populate("participants", "fullName username avatarUrl")
+        .populate("participants", "fullName username avatarUrl isDeactivated isBanned")
         .populate("lastMessage", "text sender createdAt deletedAt")
         .lean(),
       Conversation.countDocuments(query),
     ]);
     return {
       conversations: conversations.map((conversation) => {
-        const other = conversation.participants.find((user) => String(user._id) !== String(viewerId));
+        const other = conversation.participants.find(
+          (user) => user && String(user._id) !== String(viewerId),
+        );
         return conversationForViewer(conversation, viewerId, other, conversation.lastMessage);
       }),
       page: pg,
@@ -115,12 +138,15 @@ export const chatService = {
         conversation = await Conversation.findOne({ participantKey: key });
       }
     }
-    return { conversation, participant: publicUser(participant) };
+    return {
+      conversation,
+      participant: { ...publicUser(participant), online: isUserOnline(participant._id) },
+    };
   },
 
   async getMessages(viewerId, conversationId, { page = 1, limit = 50 } = {}) {
     const conversation = await Conversation.findOne({ _id: conversationId, participants: viewerId })
-      .populate("participants", "fullName username avatarUrl")
+      .populate("participants", "fullName username avatarUrl isDeactivated isBanned")
       .lean();
     if (!conversation) throw new AppError("Conversation not found.", 404, "CONVERSATION_NOT_FOUND");
     const pg = Math.max(1, Number(page));
@@ -134,11 +160,13 @@ export const chatService = {
         .lean(),
       Message.countDocuments({ conversation: conversationId }),
     ]);
-    const other = conversation.participants.find((user) => String(user._id) !== String(viewerId));
+    const other = conversation.participants.find(
+      (user) => user && String(user._id) !== String(viewerId),
+    );
     return {
       conversation: {
         _id: conversation._id,
-        participant: { ...publicUser(other), online: isUserOnline(other?._id) },
+        participant: participantForViewer(other),
       },
       messages: messages.reverse().map((message) => ({
         ...message,

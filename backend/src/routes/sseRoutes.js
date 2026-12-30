@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { verifyAccessToken } from "../utils/jwt.js";
 import { User } from "../models/User.js";
+import { Conversation } from "../models/Conversation.js";
 
 const router = Router();
 
@@ -39,6 +40,26 @@ function broadcast(userId, event, data) {
     }
   }
   if (clients.size === 0) sseClients.delete(key);
+}
+
+// DM presence: on the 0->1 / 1->0 connection transitions, tell everyone
+// this user has ever conversed with so their chat list dot flips instantly
+// instead of waiting for a poll.
+async function notifyChatPresence(userId, online) {
+  try {
+    const conversations = await Conversation.find({ participants: userId })
+      .select("participants")
+      .lean();
+    const others = new Set();
+    for (const conversation of conversations) {
+      for (const id of conversation.participants) {
+        if (String(id) !== String(userId)) others.add(String(id));
+      }
+    }
+    for (const otherId of others) {
+      broadcast(otherId, "chat:presence", { userId, online });
+    }
+  } catch {}
 }
 
 // Auth for EventSource: cookies (same-origin) OR ?token= / Authorization Bearer
@@ -125,6 +146,7 @@ async function handleSSE(req, res) {
     sseClients.set(userId, set);
   }
   set.add(res);
+  if (set.size === 1) notifyChatPresence(userId, true).catch(() => {});
 
   // College presence: this tab counts the user "online" on their college
   // page's active-now strip, and receives updates for it until it closes.
@@ -152,7 +174,10 @@ async function handleSSE(req, res) {
     closed = true;
     clearInterval(heartbeat);
     set.delete(res);
-    if (set.size === 0) sseClients.delete(userId);
+    if (set.size === 0) {
+      sseClients.delete(userId);
+      notifyChatPresence(userId, false).catch(() => {});
+    }
     if (presenceService) {
       presenceService.removeListener(res, slug);
       presenceService.leave(userId, slug).catch(() => {});

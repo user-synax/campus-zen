@@ -2,18 +2,22 @@
 
 import {
   ArrowLeft,
+  ArrowUp,
   Loader2,
   MessageCircle,
   MoreVertical,
+  Plus,
   Search,
   Send,
   Trash2,
 } from "lucide-react";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { toast } from "sonner";
 import { CzImage } from "@/components/app/CzImage";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { UserBadge } from "@/components/ui/verified-badge";
 import { api } from "@/lib/api";
 import { useRequireSession } from "@/lib/hooks/useRequireSession";
 
@@ -21,9 +25,13 @@ function Avatar({ user, size = 40 }) {
   const initials = (user?.fullName || user?.username || "U")
     .slice(0, 1)
     .toUpperCase();
+  // Green dot when online, grey when offline. No dot for deleted/
+  // unavailable accounts, where a status would be meaningless.
+  const showDot =
+    typeof user?.online === "boolean" && !user?.deleted && !user?.unavailable;
   return (
     <span
-      className="grid shrink-0 place-items-center overflow-hidden rounded-full bg-[var(--cz-border-strong)] font-bold text-[var(--cz-text-primary)]"
+      className="relative grid shrink-0 place-items-center overflow-hidden rounded-full bg-[var(--cz-border-strong)] font-bold text-[var(--cz-text-primary)]"
       style={{ width: size, height: size }}
     >
       {user?.avatarUrl ? (
@@ -36,6 +44,16 @@ function Avatar({ user, size = 40 }) {
       ) : (
         initials
       )}
+      {showDot ? (
+        <span
+          aria-hidden
+          className={`absolute right-0 bottom-0 h-[11px] w-[11px] rounded-full ring-2 ring-[var(--cz-bg)] ${
+            user.online
+              ? "bg-[var(--cz-success)]"
+              : "bg-[var(--cz-text-secondary)]"
+          }`}
+        />
+      ) : null}
     </span>
   );
 }
@@ -58,13 +76,36 @@ export default function MessagesPage() {
   const typingTimer = useRef(null);
   const endRef = useRef(null);
   const searchTimer = useRef(null);
+  // Per-conversation message cache: reopening a chat paints instantly from
+  // here while a fresh copy loads in the background.
+  const messagesCache = useRef(new Map());
 
-  const selected = useMemo(
-    () =>
-      conversations.find(
-        (conversation) => String(conversation._id) === String(selectedId),
-      ),
-    [conversations, selectedId],
+  const applyMessages = useCallback(
+    (conversationId, updater) => {
+      const key = String(conversationId);
+      const next = updater(messagesCache.current.get(key) || []);
+      messagesCache.current.set(key, next);
+      if (key === String(selectedId)) setMessages(next);
+      return next;
+    },
+    [selectedId],
+  );
+
+  // Full-screen mobile chat: tell the shell to drop its top bar + bottom
+  // nav while a conversation is open (and restore them on the way out).
+  useEffect(() => {
+    window.dispatchEvent(
+      new CustomEvent("cz:chat-open", { detail: { open: Boolean(selectedId) } }),
+    );
+  }, [selectedId]);
+
+  useEffect(
+    () => () => {
+      window.dispatchEvent(
+        new CustomEvent("cz:chat-open", { detail: { open: false } }),
+      );
+    },
+    [],
   );
 
   useEffect(() => {
@@ -161,25 +202,8 @@ export default function MessagesPage() {
     } catch {}
   };
 
-  useEffect(() => {
-    if (!user) return undefined;
-    const refreshPresence = async () => {
-      try {
-        const response = await api.listConversations();
-        const rows = response.data?.conversations || [];
-        setConversations((current) =>
-          current.map(
-            (conversation) =>
-              rows.find((row) => row._id === conversation._id) || conversation,
-          ),
-        );
-        const active = rows.find((row) => row._id === selectedId);
-        if (active?.participant) setParticipant(active.participant);
-      } catch {}
-    };
-    const timer = setInterval(refreshPresence, 30000);
-    return () => clearInterval(timer);
-  }, [selectedId, user]);
+  // Presence is live via SSE (`cz:chat:presence`, listener below) — the
+  // old 30s poll of the whole conversation list is gone.
 
   useEffect(() => {
     if (!selectedId) {
@@ -187,33 +211,37 @@ export default function MessagesPage() {
       return;
     }
     let cancelled = false;
+    const key = String(selectedId);
+    const cached = messagesCache.current.get(key);
+    if (cached) setMessages(cached);
     (async () => {
       const response = await api.getConversationMessages(selectedId);
       if (cancelled) return;
-      setMessages(response.data?.messages || []);
-      setParticipant(
-        response.data?.conversation?.participant ||
-          selected?.participant ||
-          null,
-      );
+      const rows = response.data?.messages || [];
+      messagesCache.current.set(key, rows);
+      setMessages(rows);
+      const fetchedParticipant = response.data?.conversation?.participant;
+      if (fetchedParticipant) setParticipant(fetchedParticipant);
       await api.markConversationRead(selectedId);
-      setConversations((rows) =>
-        rows.map((row) =>
-          row._id === selectedId ? { ...row, unreadCount: 0 } : row,
+      setConversations((current) =>
+        current.map((row) =>
+          String(row._id) === key ? { ...row, unreadCount: 0 } : row,
         ),
       );
     })().catch(() => {});
     return () => {
       cancelled = true;
     };
-  }, [selectedId, selected?.participant]);
+    // Only the conversation id drives loading — depending on the selected
+    // row re-fetched messages whenever the list refreshed.
+  }, [selectedId]);
 
   useEffect(() => {
     const onMessage = (event) => {
       const message = event.detail;
       if (!message?.conversationId) return;
       if (String(message.conversationId) === String(selectedId)) {
-        setMessages((rows) =>
+        applyMessages(message.conversationId, (rows) =>
           rows.some((row) => row._id === message._id)
             ? rows
             : [...rows, { ...message, isOwn: false }],
@@ -240,13 +268,31 @@ export default function MessagesPage() {
       if (String(event.detail?.conversationId) === String(selectedId))
         setTyping(Boolean(event.detail?.isTyping));
     };
+    const onPresence = (event) => {
+      const { userId, online } = event.detail || {};
+      if (!userId) return;
+      setParticipant((current) =>
+        current && String(current._id) === String(userId)
+          ? { ...current, online }
+          : current,
+      );
+      setConversations((rows) =>
+        rows.map((row) =>
+          row.participant && String(row.participant._id) === String(userId)
+            ? { ...row, participant: { ...row.participant, online } }
+            : row,
+        ),
+      );
+    };
     window.addEventListener("cz:chat:message", onMessage);
     window.addEventListener("cz:chat:typing", onTyping);
+    window.addEventListener("cz:chat:presence", onPresence);
     return () => {
       window.removeEventListener("cz:chat:message", onMessage);
       window.removeEventListener("cz:chat:typing", onTyping);
+      window.removeEventListener("cz:chat:presence", onPresence);
     };
-  }, [selectedId]);
+  }, [selectedId, applyMessages]);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: scroll whenever messages or typing state changes
   useEffect(() => {
@@ -275,7 +321,7 @@ export default function MessagesPage() {
       const response = await api.sendMessage(selectedId, text);
       const message = response.data?.message;
       if (message) {
-        setMessages((rows) => [...rows, message]);
+        applyMessages(selectedId, (rows) => [...rows, message]);
         setConversations((rows) =>
           rows.map((row) =>
             row._id === selectedId
@@ -297,12 +343,29 @@ export default function MessagesPage() {
 
   if (checking || !user) return null;
 
+  const participantName =
+    participant?.fullName ||
+    (participant?.username ? `@${participant.username}` : "Deleted user");
+  const participantStatus = typing
+    ? "typing…"
+    : participant?.deleted || participant?.unavailable
+      ? "Unavailable"
+      : participant?.online
+        ? "Online"
+        : "Offline";
+
   return (
-    <div className="flex h-[calc(100dvh-106px)] min-h-0 flex-col md:h-dvh md:flex-row">
+    <div
+      className={`flex min-h-0 flex-col overflow-hidden md:h-dvh md:flex-row ${
+        selectedId
+          ? "h-[100dvh]"
+          : "h-[calc(100dvh-60px-68px-env(safe-area-inset-bottom))]"
+      }`}
+    >
       <aside
-        className={`w-full border-b border-[var(--cz-border)] md:w-[320px] md:border-r md:border-b-0 ${selectedId ? "hidden md:block" : ""}`}
+        className={`flex min-h-0 w-full flex-1 flex-col border-b border-[var(--cz-border)] md:w-[350px] md:flex-none md:shrink-0 md:border-r md:border-b-0 ${selectedId ? "hidden md:flex" : ""}`}
       >
-        <div className="border-b border-[var(--cz-border)] px-4 py-4">
+        <div className="shrink-0 border-b border-[var(--cz-border)] px-4 py-4">
           <h1 className="text-xl font-extrabold">Messages</h1>
           <div className="relative mt-3">
             <Search
@@ -356,30 +419,37 @@ export default function MessagesPage() {
             <Loader2 className="h-5 w-5 animate-spin" />
           </div>
         ) : conversations.length ? (
-          conversations.map((conversation) => (
-            <button
-              type="button"
-              key={conversation._id}
-              onClick={() => setSelectedId(conversation._id)}
-              className={`flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-[var(--cz-surface-strong)] ${selectedId === conversation._id ? "bg-[var(--cz-surface-strong)]" : ""}`}
-            >
-              <Avatar user={conversation.participant} />
-              <span className="min-w-0 flex-1">
-                <span className="block truncate font-bold">
-                  {conversation.participant?.fullName ||
-                    `@${conversation.participant?.username}`}
+          <div className="scrollbar-none min-h-0 flex-1 overflow-y-auto">
+            {conversations.map((conversation) => (
+              <button
+                type="button"
+                key={conversation._id}
+                onClick={() => {
+                  setParticipant(conversation.participant);
+                  setSelectedId(conversation._id);
+                }}
+                className={`flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-[var(--cz-surface-strong)] ${selectedId === conversation._id ? "bg-[var(--cz-surface-strong)]" : ""}`}
+              >
+                <Avatar user={conversation.participant} />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate font-bold">
+                    {conversation.participant?.fullName ||
+                      (conversation.participant?.username
+                        ? `@${conversation.participant.username}`
+                        : "Deleted user")}
+                  </span>
+                  <span className="block truncate text-sm text-[var(--cz-text-secondary)]">
+                    {conversation.lastMessage?.text || "Start a conversation"}
+                  </span>
                 </span>
-                <span className="block truncate text-sm text-[var(--cz-text-secondary)]">
-                  {conversation.lastMessage?.text || "Start a conversation"}
-                </span>
-              </span>
-              {conversation.unreadCount > 0 ? (
-                <span className="rounded-full bg-[var(--cz-accent)] px-2 py-0.5 text-xs font-bold text-white">
-                  {conversation.unreadCount}
-                </span>
-              ) : null}
-            </button>
-          ))
+                {conversation.unreadCount > 0 ? (
+                  <span className="rounded-full bg-[var(--cz-accent)] px-2 py-0.5 text-xs font-bold text-white">
+                    {conversation.unreadCount}
+                  </span>
+                ) : null}
+              </button>
+            ))}
+          </div>
         ) : (
           <div className="p-8 text-center text-sm text-[var(--cz-text-secondary)]">
             <MessageCircle className="mx-auto mb-2 h-7 w-7" />
@@ -389,38 +459,53 @@ export default function MessagesPage() {
       </aside>
 
       <section
-        className={`flex min-h-0 min-w-0 flex-1 flex-col ${selectedId ? "" : "hidden md:flex"}`}
+        className={`relative flex min-h-0 min-w-0 flex-1 flex-col ${selectedId ? "" : "hidden md:flex"}`}
       >
         {selectedId && participant ? (
           <>
-            <header className="flex items-center gap-3 border-b border-[var(--cz-border)] px-4 py-3">
-              <button
-                type="button"
-                className="md:hidden"
-                onClick={() => setSelectedId(null)}
-                aria-label="Back to conversations"
-              >
-                <ArrowLeft className="h-5 w-5" />
-              </button>
-              <Avatar user={participant} size={38} />
-              <div>
-                <p className="font-bold">
-                  {participant.fullName || `@${participant.username}`}
-                </p>
-                <p className="text-sm text-[var(--cz-text-secondary)]">
-                  {participant.online ? "Online" : `@${participant.username}`}
-                  {typing ? " · typing…" : ""}
-                </p>
+            <header className="absolute inset-x-0 top-0 z-20 bg-[color-mix(in_srgb,var(--cz-bg)_70%,transparent)] backdrop-blur-xl md:static md:border-b md:border-[var(--cz-border)] md:bg-transparent md:backdrop-blur-none">
+              {/* Mobile: back left, pfp + name + badge centered, right empty.
+                  The header floats over the messages (blur shows them
+                  scrolling underneath), X-style. */}
+              <div className="relative h-[104px] md:hidden">
+                <button
+                  type="button"
+                  className="absolute top-2.5 left-3 grid h-10 w-10 place-items-center rounded-full bg-[var(--cz-surface-strong)] transition-transform active:scale-95"
+                  onClick={() => setSelectedId(null)}
+                  aria-label="Back to conversations"
+                >
+                  <ArrowLeft className="h-5 w-5" aria-hidden />
+                </button>
+                <div className="absolute inset-x-0 top-2.5 flex flex-col items-center">
+                  <Avatar user={participant} size={44} />
+                  <p className="mt-1 flex max-w-[220px] items-center gap-1 text-[15px] leading-[18px] font-bold">
+                    <span className="truncate">{participantName}</span>
+                    <UserBadge user={participant} size="sm" />
+                  </p>
+                  <p className="text-[12px] leading-[14px] text-[var(--cz-text-secondary)]">
+                    {participantStatus}
+                  </p>
+                </div>
+              </div>
+              {/* Desktop: unchanged row header. */}
+              <div className="hidden items-center gap-3 px-4 py-3 md:flex">
+                <Avatar user={participant} size={38} />
+                <div>
+                  <p className="font-bold">{participantName}</p>
+                  <p className="text-sm text-[var(--cz-text-secondary)]">
+                    {participantStatus}
+                  </p>
+                </div>
               </div>
             </header>
-            <div className="min-h-0 flex-1 space-y-2 overflow-y-auto px-4 py-5">
+            <div className="scrollbar-none min-h-0 flex-1 space-y-2 overflow-x-hidden overflow-y-auto px-4 pt-[112px] pb-5 md:py-5">
               {messages.map((message) => (
                 <div
                   key={message._id}
                   className={`group flex ${message.isOwn ? "justify-end" : "justify-start"}`}
                 >
                   <div
-                    className={`relative max-w-[75%] rounded-2xl px-3 py-2 text-[15px] ${message.isOwn ? "bg-[var(--cz-accent)] text-white" : "bg-[var(--cz-surface-strong)]"}`}
+                    className={`relative max-w-[75%] whitespace-pre-wrap break-words rounded-2xl px-3 py-2 text-[15px] ${message.isOwn ? "bg-[var(--cz-accent)] text-white" : "bg-[var(--cz-surface-strong)]"}`}
                   >
                     {message.text}
                     {message.isOwn && !message.deletedAt ? (
@@ -432,7 +517,7 @@ export default function MessagesPage() {
                           api
                             .deleteMessage(message._id)
                             .then(() =>
-                              setMessages((rows) =>
+                              applyMessages(selectedId, (rows) =>
                                 rows.map((row) =>
                                   row._id === message._id
                                     ? {
@@ -457,21 +542,43 @@ export default function MessagesPage() {
             </div>
             <form
               onSubmit={send}
-              className="flex shrink-0 gap-2 border-t border-[var(--cz-border)] bg-[var(--cz-bg)] p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]"
+              className="flex shrink-0 items-center gap-2 px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] md:border-t md:border-[var(--cz-border)] md:bg-[var(--cz-bg)] md:p-3 md:pb-[calc(0.75rem+env(safe-area-inset-bottom))]"
             >
+              <button
+                type="button"
+                onClick={() => toast("Attachments coming soon")}
+                aria-label="Add attachment"
+                className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[var(--cz-surface-strong)] text-[var(--cz-text-primary)] transition-transform active:scale-95 md:hidden"
+              >
+                <Plus className="h-5 w-5" aria-hidden />
+              </button>
               <Input
                 value={draft}
                 onChange={handleDraftChange}
                 maxLength={2000}
-                placeholder={`Message @${participant.username}`}
+                disabled={participant.deleted || participant.unavailable}
+                placeholder={
+                  participant.deleted || participant.unavailable
+                    ? "This user is unavailable"
+                    : `Message @${participant.username}`
+                }
                 aria-label="Message"
+                className="flex-1 rounded-full px-4 md:rounded-[4px]"
               />
               <Button
                 type="submit"
-                disabled={sending || !draft.trim()}
+                size="iconLg"
+                disabled={
+                  sending ||
+                  !draft.trim() ||
+                  participant.deleted ||
+                  participant.unavailable
+                }
                 aria-label="Send message"
+                className="shrink-0 rounded-full"
               >
-                <Send className="h-4 w-4" />
+                <ArrowUp className="h-5 w-5 md:hidden" aria-hidden />
+                <Send className="hidden h-4 w-4 md:block" aria-hidden />
               </Button>
             </form>
           </>
