@@ -8,6 +8,28 @@ import { Button } from "@/components/ui/button";
 import { api } from "@/lib/api";
 import { useCurrentUser } from "@/lib/hooks/useRequireSession";
 
+// Deterministic gradient per college (by slug) so the directory doesn't
+// look like a column of identical grey circles. Inline style, so the
+// colors never depend on Tailwind generating dynamic classes.
+const COLLEGE_AVATAR_GRADIENTS = [
+  ["#f59e0b", "#ea580c"],
+  ["#ec4899", "#8b5cf6"],
+  ["#06b6d4", "#2563eb"],
+  ["#10b981", "#059669"],
+  ["#f43f5e", "#db2777"],
+  ["#8b5cf6", "#6366f1"],
+  ["#14b8a6", "#0284c7"],
+  ["#eab308", "#f97316"],
+];
+
+function collegeGradient(seed) {
+  const s = String(seed || "C");
+  let hash = 0;
+  for (let i = 0; i < s.length; i++) hash += s.charCodeAt(i) * (i + 1);
+  const [from, to] = COLLEGE_AVATAR_GRADIENTS[hash % COLLEGE_AVATAR_GRADIENTS.length];
+  return `linear-gradient(135deg, ${from}, ${to})`;
+}
+
 export default function CollegesDirectoryPage() {
   const [colleges, setColleges] = useState([]);
   const [q, setQ] = useState("");
@@ -118,22 +140,38 @@ export default function CollegesDirectoryPage() {
           description="Colleges appear automatically once students add them to their profile."
         />
       ) : (
-        <div>
+        <div className="grid gap-3 p-4 sm:grid-cols-2">
           {colleges.map((c) => (
             <Link
               key={c._id || c.slug}
               href={`/c/${encodeURIComponent(c.slug)}`}
-              className="cz-row flex items-center gap-3 px-4 py-3 transition-colors hover:bg-[var(--cz-surface-strong)]"
+              aria-label={`View ${c.name || c.slug}`}
+              className="flex flex-col gap-3 rounded-[16px] border border-[var(--cz-border)] p-4 transition-colors hover:bg-[color-mix(in_srgb,var(--cz-surface-strong)_50%,transparent)]"
             >
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--cz-surface-strong)] text-[15px] font-bold text-[var(--cz-text-primary)]">
-                {(c.name || c.slug || "C").trim().slice(0, 1).toUpperCase()}
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-[15px] font-bold leading-[20px] text-[var(--cz-text-primary)]">
+              <span className="flex min-w-0 items-center gap-3">
+                <span
+                  aria-hidden
+                  style={{ background: collegeGradient(c.slug || c.name) }}
+                  className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-[15px] font-bold text-white"
+                >
+                  {(c.name || c.slug || "C").trim().slice(0, 1).toUpperCase()}
+                </span>
+                <span className="line-clamp-2 min-w-0 flex-1 text-[15px] font-bold leading-[20px] text-[var(--cz-text-primary)]">
                   {c.name}
                 </span>
-                <span className="block truncate text-[15px] leading-[20px] text-[var(--cz-text-secondary)]">
-                  {c.memberCount ?? 0} student{c.memberCount === 1 ? "" : "s"}
+              </span>
+              <span className="mt-auto flex items-center gap-4 text-[13px] leading-[16px]">
+                <span>
+                  <b className="font-bold text-[var(--cz-text-primary)]">
+                    {c.memberCount ?? 0}
+                  </b>{" "}
+                  <span className="text-[var(--cz-text-secondary)]">Students</span>
+                </span>
+                <span>
+                  <b className="font-bold text-[var(--cz-text-primary)]">
+                    {c.postCount ?? 0}
+                  </b>{" "}
+                  <span className="text-[var(--cz-text-secondary)]">Posts</span>
                 </span>
               </span>
             </Link>
