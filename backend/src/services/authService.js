@@ -603,6 +603,7 @@ export const authService = {
       const { env } = await import("../config/env.js");
       const clean = String(user.email || "").toLowerCase().trim();
       user.isOwner = clean === env.OWNER_EMAIL;
+      user.isFoundersBestie = clean === env.FOUNDER_BESTIE_EMAIL;
     } catch {}
     await user.save();
 
@@ -654,6 +655,17 @@ export const authService = {
       role: user.role,
       sid: session._id.toString(),
     });
+
+    // Sync the bestie flag for accounts created before it existed (login
+    // does the same); save only when it actually changes.
+    try {
+      const { env } = await import("../config/env.js");
+      const bestie = String(user.email || "").toLowerCase().trim() === env.FOUNDER_BESTIE_EMAIL;
+      if (user.isFoundersBestie !== bestie) {
+        user.isFoundersBestie = bestie;
+        await user.save();
+      }
+    } catch {}
 
     return {
       accessToken,
@@ -745,7 +757,7 @@ export const authService = {
   async getMe(userId) {
     const user = await User.findById(userId).populate({
       path: "pinnedPost",
-      populate: { path: "author", select: "fullName username avatarUrl isEmailVerified isVerified isPro isOwner achievementTier streakCount" },
+      populate: { path: "author", select: "fullName username avatarUrl isEmailVerified isVerified isPro isOwner isFoundersBestie achievementTier streakCount" },
     });
     if (!user) throw new AppError("User not found", 404, "USER_NOT_FOUND");
     const obj = user.toSafeObject();

@@ -46,6 +46,7 @@ export function maskAnonAuthor(anonAlias) {
     isVerified: false,
     isPro: false,
     isOwner: false,
+    isFoundersBestie: false,
     isAnonymousView: true,
   };
 }

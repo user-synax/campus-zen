@@ -8,7 +8,7 @@ import { presenceService } from "./presenceService.js";
 
 // Default profile CARD projection — never leaks email/private fields.
 const USER_FIELDS =
-  "fullName username avatarUrl isEmailVerified isVerified isPro isOwner achievementTier streakCount";
+  "fullName username avatarUrl isEmailVerified isVerified isPro isOwner isFoundersBestie achievementTier streakCount";
 
 function cleanSlug(slug) {
   return String(slug || "").toLowerCase().trim().slice(0, 80);

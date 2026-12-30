@@ -26,6 +26,8 @@ export const env = {
   // Owner badge (red) — exactly one account. Compared case-insensitively
   // against the user's email; synced on signup (pre-save) and login.
   OWNER_EMAIL: (process.env.OWNER_EMAIL || "usersynax@gmail.com").toLowerCase().trim(),
+  // Founder's Bestie badge (pink) — exactly one account, same sync as OWNER_EMAIL.
+  FOUNDER_BESTIE_EMAIL: (process.env.FOUNDER_BESTIE_EMAIL || "lalchand13958@gmail.com").toLowerCase().trim(),
   COOKIE_SECURE: process.env.COOKIE_SECURE === "true",
   // lax for same-origin prod, "none" when frontend and API live on different hosts
   COOKIE_SAMESITE: ["lax", "strict", "none"].includes(process.env.COOKIE_SAMESITE)

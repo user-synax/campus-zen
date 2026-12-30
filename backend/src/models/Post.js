@@ -122,7 +122,7 @@ postSchema.pre(/^find/, function () {
     select: "text media imageUrl kind slug title description isSensitive isAnonymous anonAlias createdAt author",
     populate: {
       path: "author",
-      select: "fullName username avatarUrl isEmailVerified isVerified isPro isOwner achievementTier streakCount",
+      select: "fullName username avatarUrl isEmailVerified isVerified isPro isOwner isFoundersBestie achievementTier streakCount",
     },
   });
 });
