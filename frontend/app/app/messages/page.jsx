@@ -3,23 +3,45 @@
 import {
   ArrowLeft,
   ArrowUp,
+  Clock,
+  Copy,
+  Flag,
   Loader2,
   MessageCircle,
+  MoreHorizontal,
   MoreVertical,
   Plus,
+  Reply,
   Search,
   Send,
   Trash2,
+  X,
 } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { CzImage } from "@/components/app/CzImage";
+import { ReportDialog } from "@/components/app/ReportDialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { UserBadge } from "@/components/ui/verified-badge";
 import { api } from "@/lib/api";
 import { useRequireSession } from "@/lib/hooks/useRequireSession";
+
+const MONTHS = [
+  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+];
+
+// "Sent Oct 24 at 3:48 AM" — the timestamp row in the message menu.
+function sentAtLabel(iso) {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  const hour12 = d.getHours() % 12 || 12;
+  const ampm = d.getHours() >= 12 ? "PM" : "AM";
+  const minutes = String(d.getMinutes()).padStart(2, "0");
+  return `${MONTHS[d.getMonth()]} ${d.getDate()} at ${hour12}:${minutes} ${ampm}`;
+}
 
 function Avatar({ user, size = 40 }) {
   const initials = (user?.fullName || user?.username || "U")
@@ -73,12 +95,18 @@ export default function MessagesPage() {
   const [search, setSearch] = useState("");
   const [searchResults, setSearchResults] = useState([]);
   const [searching, setSearching] = useState(false);
+  const [menu, setMenu] = useState(null);
+  const [replyTo, setReplyTo] = useState(null);
+  const [reportFor, setReportFor] = useState(null);
+  const [pressedId, setPressedId] = useState(null);
   const typingTimer = useRef(null);
   const endRef = useRef(null);
   const searchTimer = useRef(null);
   // Per-conversation message cache: reopening a chat paints instantly from
   // here while a fresh copy loads in the background.
   const messagesCache = useRef(new Map());
+  const holdRef = useRef({ timer: null, x: 0, y: 0 });
+  const inputRef = useRef(null);
 
   const applyMessages = useCallback(
     (conversationId, updater) => {
@@ -90,6 +118,104 @@ export default function MessagesPage() {
     },
     [selectedId],
   );
+
+  const closeMenu = useCallback(() => setMenu(null), []);
+
+  const openMenuForMessage = (message, anchorRect) => {
+    const width = 240;
+    const estimatedHeight = 242;
+    const left = Math.min(
+      Math.max(8, message.isOwn ? anchorRect.right - width : anchorRect.left),
+      window.innerWidth - width - 8,
+    );
+    let top = anchorRect.bottom + 6;
+    if (top + estimatedHeight > window.innerHeight - 8) {
+      top = Math.max(8, anchorRect.top - estimatedHeight - 6);
+    }
+    setMenu({ message, left, top });
+  };
+
+  // The menu is viewport-fixed: any scroll/resize leaves it floating away
+  // from its bubble, so close it instead of tracking.
+  useEffect(() => {
+    if (!menu) return undefined;
+    const close = () => setMenu(null);
+    const onKey = (event) => {
+      if (event.key === "Escape") setMenu(null);
+    };
+    window.addEventListener("scroll", close, true);
+    window.addEventListener("resize", close);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("scroll", close, true);
+      window.removeEventListener("resize", close);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [menu]);
+
+  const cancelHold = useCallback(() => {
+    clearTimeout(holdRef.current.timer);
+    holdRef.current.timer = null;
+    setPressedId(null);
+  }, []);
+
+  const startHold = (event, message) => {
+    if (event.pointerType === "mouse" || message.deletedAt) return;
+    holdRef.current.x = event.clientX;
+    holdRef.current.y = event.clientY;
+    // Capture now: currentTarget is null by the time the timer fires.
+    const rect = event.currentTarget.getBoundingClientRect();
+    setPressedId(message._id);
+    clearTimeout(holdRef.current.timer);
+    holdRef.current.timer = setTimeout(() => {
+      holdRef.current.timer = null;
+      setPressedId(null);
+      try {
+        navigator.vibrate?.(10);
+      } catch {}
+      openMenuForMessage(message, rect);
+    }, 450);
+  };
+
+  const moveHold = (event) => {
+    if (!holdRef.current.timer) return;
+    const dx = event.clientX - holdRef.current.x;
+    const dy = event.clientY - holdRef.current.y;
+    if (dx * dx + dy * dy > 100) cancelHold();
+  };
+
+  const deleteMessage = (message) => {
+    api
+      .deleteMessage(message._id)
+      .then(() =>
+        applyMessages(selectedId, (rows) =>
+          rows.map((row) =>
+            row._id === message._id
+              ? {
+                  ...row,
+                  text: "Message deleted",
+                  deletedAt: new Date().toISOString(),
+                }
+              : row,
+          ),
+        ),
+      )
+      .catch(() => toast.error("Couldn't delete message"));
+  };
+
+  const copyMessage = async (message) => {
+    try {
+      await navigator.clipboard.writeText(message.text);
+      toast.success("Copied");
+    } catch {
+      toast.error("Couldn't copy message");
+    }
+  };
+
+  const startReply = (message) => {
+    setReplyTo(message);
+    inputRef.current?.focus();
+  };
 
   // Full-screen mobile chat: tell the shell to drop its top bar + bottom
   // nav while a conversation is open (and restore them on the way out).
@@ -318,7 +444,7 @@ export default function MessagesPage() {
     if (!text || !selectedId || sending) return;
     setSending(true);
     try {
-      const response = await api.sendMessage(selectedId, text);
+      const response = await api.sendMessage(selectedId, text, replyTo?._id);
       const message = response.data?.message;
       if (message) {
         applyMessages(selectedId, (rows) => [...rows, message]);
@@ -335,6 +461,7 @@ export default function MessagesPage() {
         );
       }
       setDraft("");
+      setReplyTo(null);
       await api.setConversationTyping(selectedId, false).catch(() => {});
     } finally {
       setSending(false);
@@ -353,6 +480,11 @@ export default function MessagesPage() {
       : participant?.online
         ? "Online"
         : "Offline";
+  const replyingToLabel = !replyTo
+    ? ""
+    : String(replyTo.sender?._id || "") === String(user?._id)
+      ? "yourself"
+      : replyTo.sender?.fullName || replyTo.sender?.username || participantName;
 
   return (
     <div
@@ -499,87 +631,141 @@ export default function MessagesPage() {
               </div>
             </header>
             <div className="scrollbar-none min-h-0 flex-1 space-y-2 overflow-x-hidden overflow-y-auto px-4 pt-[112px] pb-5 md:py-5">
-              {messages.map((message) => (
-                <div
-                  key={message._id}
-                  className={`group flex ${message.isOwn ? "justify-end" : "justify-start"}`}
-                >
-                  <div
-                    className={`relative max-w-[75%] whitespace-pre-wrap break-words rounded-2xl px-3 py-2 text-[15px] ${message.isOwn ? "bg-[var(--cz-accent)] text-white" : "bg-[var(--cz-surface-strong)]"}`}
+              {messages.map((message) => {
+                const quote = message.replyTo;
+                const quoteLabel = !quote?.sender
+                  ? "Message"
+                  : String(quote.sender._id) === String(user._id)
+                    ? "You"
+                    : quote.sender.fullName ||
+                      quote.sender.username ||
+                      participantName;
+                const dotsButton = (
+                  <button
+                    type="button"
+                    aria-label="Message options"
+                    onClick={(event) =>
+                      openMenuForMessage(
+                        message,
+                        event.currentTarget.getBoundingClientRect(),
+                      )
+                    }
+                    className="hidden h-8 w-8 shrink-0 place-items-center rounded-full text-[var(--cz-text-secondary)] opacity-0 transition-opacity hover:bg-[var(--cz-surface-strong)] hover:text-[var(--cz-text-primary)] focus-visible:opacity-100 group-hover:opacity-100 md:grid"
                   >
-                    {message.text}
-                    {message.isOwn && !message.deletedAt ? (
-                      <button
-                        type="button"
-                        className="absolute -right-7 top-1 opacity-0 group-hover:opacity-100"
-                        aria-label="Delete message"
-                        onClick={() =>
-                          api
-                            .deleteMessage(message._id)
-                            .then(() =>
-                              applyMessages(selectedId, (rows) =>
-                                rows.map((row) =>
-                                  row._id === message._id
-                                    ? {
-                                        ...row,
-                                        text: "Message deleted",
-                                        deletedAt: new Date().toISOString(),
-                                      }
-                                    : row,
-                                ),
-                              ),
-                            )
-                            .catch(() => {})
+                    <MoreHorizontal className="h-[18px] w-[18px]" aria-hidden />
+                  </button>
+                );
+                return (
+                  <div
+                    key={message._id}
+                    className={`group flex items-center gap-1 ${message.isOwn ? "justify-end" : "justify-start"}`}
+                  >
+                    {message.isOwn && !message.deletedAt ? dotsButton : null}
+                    {/* biome-ignore lint/a11y/noStaticElementInteractions: long-press opens the message menu; the three-dots button is the keyboard path */}
+                    <div
+                      onPointerDown={(event) => startHold(event, message)}
+                      onPointerUp={cancelHold}
+                      onPointerCancel={cancelHold}
+                      onPointerLeave={cancelHold}
+                      onPointerMove={moveHold}
+                      onContextMenu={(event) => {
+                        if (window.matchMedia("(hover: none)").matches) {
+                          event.preventDefault();
                         }
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                      </button>
-                    ) : null}
+                      }}
+                      className={`relative max-w-[75%] whitespace-pre-wrap break-words rounded-2xl px-3 py-2 text-[15px] select-none [-webkit-touch-callout:none] transition-transform duration-150 ${
+                        pressedId === message._id ? "scale-[0.95]" : "scale-100"
+                      } ${message.isOwn ? "bg-[var(--cz-accent)] text-white" : "bg-[var(--cz-surface-strong)]"}`}
+                    >
+                      {quote ? (
+                        <div className="mb-1.5 min-w-0 rounded-lg bg-[color-mix(in_srgb,var(--cz-bg)_16%,transparent)] px-2 py-1.5">
+                          <p className="truncate text-[12px] leading-[14px] font-bold">
+                            {quoteLabel}
+                          </p>
+                          <p
+                            className={`line-clamp-2 text-[13px] leading-[16px] ${
+                              quote.deletedAt ? "italic opacity-70" : ""
+                            }`}
+                          >
+                            {quote.text}
+                          </p>
+                        </div>
+                      ) : null}
+                      {message.text}
+                    </div>
+                    {!message.isOwn && !message.deletedAt ? dotsButton : null}
                   </div>
-                </div>
-              ))}
+                );
+              })}
               <div ref={endRef} />
             </div>
             <form
               onSubmit={send}
-              className="flex shrink-0 items-center gap-2 px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] md:border-t md:border-[var(--cz-border)] md:bg-[var(--cz-bg)] md:p-3 md:pb-[calc(0.75rem+env(safe-area-inset-bottom))]"
+              className="shrink-0 px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] md:border-t md:border-[var(--cz-border)] md:bg-[var(--cz-bg)] md:p-3 md:pb-[calc(0.75rem+env(safe-area-inset-bottom))]"
             >
-              <button
-                type="button"
-                onClick={() => toast("Attachments coming soon")}
-                aria-label="Add attachment"
-                className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[var(--cz-surface-strong)] text-[var(--cz-text-primary)] transition-transform active:scale-95 md:hidden"
-              >
-                <Plus className="h-5 w-5" aria-hidden />
-              </button>
-              <Input
-                value={draft}
-                onChange={handleDraftChange}
-                maxLength={2000}
-                disabled={participant.deleted || participant.unavailable}
-                placeholder={
-                  participant.deleted || participant.unavailable
-                    ? "This user is unavailable"
-                    : `Message @${participant.username}`
-                }
-                aria-label="Message"
-                className="flex-1 rounded-full px-4 md:rounded-[4px]"
-              />
-              <Button
-                type="submit"
-                size="iconLg"
-                disabled={
-                  sending ||
-                  !draft.trim() ||
-                  participant.deleted ||
-                  participant.unavailable
-                }
-                aria-label="Send message"
-                className="shrink-0 rounded-full"
-              >
-                <ArrowUp className="h-5 w-5 md:hidden" aria-hidden />
-                <Send className="hidden h-4 w-4 md:block" aria-hidden />
-              </Button>
+              {replyTo ? (
+                <div className="mb-2 flex items-center gap-3 rounded-xl bg-[var(--cz-surface-strong)] px-3 py-2">
+                  <Reply
+                    className="h-4 w-4 shrink-0 text-[var(--cz-text-secondary)]"
+                    aria-hidden
+                  />
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-[13px] leading-[16px] font-bold">
+                      Replying to {replyingToLabel}
+                    </p>
+                    <p className="truncate text-[13px] leading-[16px] text-[var(--cz-text-secondary)]">
+                      {replyTo.text}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setReplyTo(null)}
+                    aria-label="Cancel reply"
+                    className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-[var(--cz-text-secondary)] transition-colors hover:bg-[var(--cz-border)] hover:text-[var(--cz-text-primary)]"
+                  >
+                    <X className="h-4 w-4" aria-hidden />
+                  </button>
+                </div>
+              ) : null}
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => toast("Attachments coming soon")}
+                  aria-label="Add attachment"
+                  className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[var(--cz-surface-strong)] text-[var(--cz-text-primary)] transition-transform active:scale-95 md:hidden"
+                >
+                  <Plus className="h-5 w-5" aria-hidden />
+                </button>
+                <Input
+                  ref={inputRef}
+                  value={draft}
+                  onChange={handleDraftChange}
+                  maxLength={2000}
+                  disabled={participant.deleted || participant.unavailable}
+                  placeholder={
+                    participant.deleted || participant.unavailable
+                      ? "This user is unavailable"
+                      : `Message @${participant.username}`
+                  }
+                  aria-label="Message"
+                  className="flex-1 rounded-full px-4 md:rounded-[4px]"
+                />
+                <Button
+                  type="submit"
+                  size="iconLg"
+                  disabled={
+                    sending ||
+                    !draft.trim() ||
+                    participant.deleted ||
+                    participant.unavailable
+                  }
+                  aria-label="Send message"
+                  className="shrink-0 rounded-full"
+                >
+                  <ArrowUp className="h-5 w-5 md:hidden" aria-hidden />
+                  <Send className="hidden h-4 w-4 md:block" aria-hidden />
+                </Button>
+              </div>
             </form>
           </>
         ) : (
@@ -591,6 +777,89 @@ export default function MessagesPage() {
           </div>
         )}
       </section>
+
+      {menu ? (
+        <>
+          <button
+            type="button"
+            aria-label="Close menu"
+            onClick={closeMenu}
+            className="fixed inset-0 z-40 cursor-default bg-transparent"
+          />
+          <div
+            role="menu"
+            className="fixed z-50 w-[240px] rounded-2xl border border-[var(--cz-border)] bg-[var(--cz-elevated)] p-1.5 shadow-[var(--shadow-pop)]"
+            style={{ left: menu.left, top: menu.top }}
+          >
+            {menu.message.isOwn ? (
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  deleteMessage(menu.message);
+                  closeMenu();
+                }}
+                className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[15px] font-medium text-[var(--cz-error)] hover:bg-[var(--cz-surface-strong)]"
+              >
+                <Trash2 className="h-[18px] w-[18px] shrink-0" aria-hidden />
+                Delete for me
+              </button>
+            ) : (
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setReportFor(menu.message);
+                  closeMenu();
+                }}
+                className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[15px] font-medium hover:bg-[var(--cz-surface-strong)]"
+              >
+                <Flag className="h-[18px] w-[18px] shrink-0" aria-hidden />
+                Report
+              </button>
+            )}
+            <div className="mx-3 my-1.5 border-t border-[var(--cz-border)]" />
+            <div className="flex items-center gap-3 px-3 py-2 text-[13px] text-[var(--cz-text-secondary)]">
+              <Clock className="h-4 w-4 shrink-0" aria-hidden />
+              <span>Sent {sentAtLabel(menu.message.createdAt)}</span>
+            </div>
+            <div className="mx-3 my-1.5 border-t border-[var(--cz-border)]" />
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => {
+                copyMessage(menu.message);
+                closeMenu();
+              }}
+              className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[15px] font-medium hover:bg-[var(--cz-surface-strong)]"
+            >
+              <Copy className="h-[18px] w-[18px] shrink-0" aria-hidden />
+              Copy
+            </button>
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => {
+                startReply(menu.message);
+                closeMenu();
+              }}
+              className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[15px] font-medium hover:bg-[var(--cz-surface-strong)]"
+            >
+              <Reply className="h-[18px] w-[18px] shrink-0" aria-hidden />
+              Reply
+            </button>
+          </div>
+        </>
+      ) : null}
+
+      <ReportDialog
+        open={Boolean(reportFor)}
+        targetType="message"
+        targetId={reportFor?._id}
+        targetLabel={reportFor?.text}
+        onClose={() => setReportFor(null)}
+        onSubmitted={() => setReportFor(null)}
+      />
     </div>
   );
 }

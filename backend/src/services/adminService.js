@@ -5,6 +5,7 @@ import { VerificationRequest } from "../models/VerificationRequest.js";
 import { collegeRequestService } from "./collegeRequestService.js";
 import { collegeService } from "./collegeService.js";
 import { Post } from "../models/Post.js";
+import { Message } from "../models/Message.js";
 import { User, ACCOUNT_STATUSES } from "../models/User.js";
 import { Comment } from "../models/Comment.js";
 import { Like } from "../models/Like.js";
@@ -573,6 +574,19 @@ export const adminService = {
               .populate("author", "fullName username avatarUrl isSuspended isBanned")
               .lean();
             return { ...r, target: post || null, targetMissing: !post };
+          }
+          if (r.targetType === "message") {
+            const msg = await Message.findById(r.targetId)
+              .populate("sender", "fullName username avatarUrl")
+              .lean();
+            // shaped like a post target so the admin preview works as-is
+            return {
+              ...r,
+              target: msg
+                ? { _id: msg._id, text: msg.text, author: msg.sender, createdAt: msg.createdAt }
+                : null,
+              targetMissing: !msg,
+            };
           }
           const user = await User.findById(r.targetId)
             .select(

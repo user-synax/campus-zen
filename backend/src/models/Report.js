@@ -6,7 +6,7 @@ export const REPORT_STATUSES = ["open", "dismissed", "actioned"];
 const reportSchema = new mongoose.Schema(
   {
     reporter: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true, index: true },
-    targetType: { type: String, enum: ["post", "user"], required: true },
+    targetType: { type: String, enum: ["post", "user", "message"], required: true },
     targetId: { type: mongoose.Schema.Types.ObjectId, required: true, index: true },
     reason: { type: String, enum: REPORT_REASONS, required: true },
     details: { type: String, trim: true, maxlength: 500, default: null },

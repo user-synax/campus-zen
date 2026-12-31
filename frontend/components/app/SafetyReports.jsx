@@ -66,7 +66,9 @@ export function SafetyReports() {
                 <p className="mt-1 text-[14px] font-bold">{STATUS_LABEL[r.status] || r.status}</p>
                 {r.target ? (
                   <p className="mt-1 truncate text-[13px] text-[var(--cz-text-secondary)]">
-                    {r.targetType === "post" ? r.target.text || "(media post)" : `@${r.target.username}`}
+                    {r.targetType === "post" || r.targetType === "message"
+                      ? r.target.text || "(no text)"
+                      : `@${r.target.username}`}
                   </p>
                 ) : null}
                 {r.appeal ? (

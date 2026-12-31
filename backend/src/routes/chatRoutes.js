@@ -13,7 +13,10 @@ const pagination = z.object({
   limit: z.coerce.number().int().min(1).max(50).optional().default(50),
 });
 const createSchema = z.object({ participantId: z.string().regex(/^[a-f\d]{24}$/i, "Invalid participant id") });
-const messageSchema = z.object({ text: z.string().trim().min(1).max(2000) });
+const messageSchema = z.object({
+  text: z.string().trim().min(1).max(2000),
+  replyTo: z.string().regex(/^[a-f\d]{24}$/i, "Invalid reply parent id").optional(),
+});
 const typingSchema = z.object({ isTyping: z.boolean() });
 const participantSearchQuery = z.object({
   q: z.string().trim().min(2).max(100),

@@ -157,6 +157,11 @@ export const chatService = {
         .skip((pg - 1) * lim)
         .limit(lim)
         .populate("sender", "fullName username avatarUrl")
+        .populate({
+          path: "replyTo",
+          select: "text sender deletedAt",
+          populate: { path: "sender", select: "fullName username avatarUrl" },
+        })
         .lean(),
       Message.countDocuments({ conversation: conversationId }),
     ]);
@@ -173,6 +178,16 @@ export const chatService = {
         text: message.deletedAt ? "Message deleted" : message.text,
         sender: publicUser(message.sender),
         isOwn: String(message.sender?._id || message.sender) === String(viewerId),
+        replyTo: message.replyTo
+          ? {
+              _id: message.replyTo._id,
+              text: message.replyTo.deletedAt ? "Message deleted" : message.replyTo.text,
+              deletedAt: message.replyTo.deletedAt || null,
+              sender: message.replyTo.sender
+                ? publicUser(message.replyTo.sender)
+                : { _id: message.replyTo.sender },
+            }
+          : null,
       })),
       page: pg,
       limit: lim,
@@ -181,7 +196,7 @@ export const chatService = {
     };
   },
 
-  async sendMessage(viewerId, conversationId, text) {
+  async sendMessage(viewerId, conversationId, text, replyToId = null) {
     const conversation = await Conversation.findOne({ _id: conversationId, participants: viewerId });
     if (!conversation) throw new AppError("Conversation not found.", 404, "CONVERSATION_NOT_FOUND");
     const recipientId = conversation.participants.find((id) => String(id) !== String(viewerId));
@@ -190,23 +205,40 @@ export const chatService = {
     if (!recipient || recipient.isBanned || recipient.isDeactivated) {
       throw new AppError("This user is unavailable.", 404, "USER_NOT_FOUND");
     }
+    let replyParent = null;
+    if (replyToId) {
+      replyParent = await Message.findOne({ _id: replyToId, conversation: conversationId })
+        .select("text sender deletedAt")
+        .lean();
+      if (!replyParent) throw new AppError("Message to reply to not found.", 404, "REPLY_NOT_FOUND");
+    }
     const message = await Message.create({
       conversation: conversationId,
       sender: viewerId,
       recipient: recipientId,
       text: String(text).trim(),
+      replyTo: replyParent?._id || null,
     });
     conversation.lastMessage = message._id;
     conversation.lastMessageAt = message.createdAt;
     const unreadKey = String(recipientId);
     conversation.unreadCounts.set(unreadKey, Number(conversation.unreadCounts.get(unreadKey) || 0) + 1);
     await conversation.save();
+    const replyTo = replyParent
+      ? {
+          _id: replyParent._id,
+          text: replyParent.deletedAt ? "Message deleted" : replyParent.text,
+          deletedAt: replyParent.deletedAt || null,
+          sender: { _id: replyParent.sender },
+        }
+      : null;
     const payload = {
       _id: message._id,
       conversationId: conversation._id,
       text: message.text,
       sender: { _id: viewerId },
       recipient: recipientId,
+      replyTo,
       createdAt: message.createdAt,
     };
     pushChatMessage(recipientId, payload);

@@ -10,7 +10,7 @@ import { APPEAL_TYPES } from "../models/Appeal.js";
 const router = Router();
 
 const fileSchema = z.object({
-  targetType: z.enum(["post", "user"]),
+  targetType: z.enum(["post", "user", "message"]),
   targetId: z.string().regex(/^[a-f\d]{24}$/i, "Invalid id"),
   reason: z.enum(REPORT_REASONS),
   details: z.string().trim().max(500).optional(),

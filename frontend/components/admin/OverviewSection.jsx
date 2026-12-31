@@ -114,10 +114,11 @@ function PulseRow({ label, value, total, hint }) {
 }
 
 function reportTargetLabel(report) {
-  if (report.targetType === "post") {
+  if (report.targetType === "post" || report.targetType === "message") {
+    const noun = report.targetType === "message" ? "message" : "post";
     return report.target?.author?.username
-      ? `post by @${report.target.author.username}`
-      : "a post";
+      ? `${noun} by @${report.target.author.username}`
+      : `a ${noun}`;
   }
   return report.target?.username ? `@${report.target.username}` : "an account";
 }

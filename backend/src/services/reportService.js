@@ -2,6 +2,7 @@ import { Report, REPORT_REASONS } from "../models/Report.js";
 import { Appeal } from "../models/Appeal.js";
 import { Post } from "../models/Post.js";
 import { User } from "../models/User.js";
+import { Message } from "../models/Message.js";
 import { AppError } from "../utils/AppError.js";
 import { notificationService } from "./notificationService.js";
 import { cache, CacheKeys } from "../utils/cache.js";
@@ -70,12 +71,16 @@ export const reportService = {
     if (targetType === "user" && String(reporterId) === String(targetId)) {
       throw new AppError("You cannot report yourself", 400, "SELF_REPORT");
     }
-    const Target = targetType === "post" ? Post : User;
-    const target = await Target.findById(targetId).select("_id author");
-    if (!target) throw new AppError(`${targetType === "post" ? "Post" : "User"} not found`, 404, "REPORT_TARGET_NOT_FOUND");
+    const Target = targetType === "post" ? Post : targetType === "message" ? Message : User;
+    const targetLabel = targetType === "post" ? "Post" : targetType === "message" ? "Message" : "User";
+    const target = await Target.findById(targetId).select("_id author sender");
+    if (!target) throw new AppError(`${targetLabel} not found`, 404, "REPORT_TARGET_NOT_FOUND");
     // reporting your own post is pointless — reject quietly as duplicate-like
     if (targetType === "post" && target.author && String(target.author) === String(reporterId)) {
       throw new AppError("You cannot report your own post", 400, "SELF_REPORT");
+    }
+    if (targetType === "message" && target.sender && String(target.sender) === String(reporterId)) {
+      throw new AppError("You cannot report your own message", 400, "SELF_REPORT");
     }
 
     try {
@@ -110,6 +115,11 @@ export const reportService = {
             target = await Post.findById(r.targetId)
               .select("text author createdAt")
               .populate("author", "username fullName")
+              .lean();
+          } else if (r.targetType === "message") {
+            target = await Message.findById(r.targetId)
+              .select("text sender createdAt deletedAt")
+              .populate("sender", "username fullName avatarUrl")
               .lean();
           } else {
             target = await User.findById(r.targetId).select("username fullName avatarUrl isSuspended").lean();

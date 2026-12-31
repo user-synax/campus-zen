@@ -228,7 +228,9 @@ export function ReportsSection({ refreshStats, onOpenUser }) {
         <div className="flex flex-col gap-3">
           {reports.map((report) => {
             const busy = Boolean(acting[report._id]);
-            const isPost = report.targetType === "post";
+            const isPost =
+              report.targetType === "post" || report.targetType === "message";
+            const isMessage = report.targetType === "message";
             const targetUser = isPost
               ? report.target?.author
               : report.target || null;
@@ -241,7 +243,7 @@ export function ReportsSection({ refreshStats, onOpenUser }) {
                     ) : (
                       <UserRound className="h-3 w-3" aria-hidden />
                     )}
-                    {isPost ? "Post" : "Account"}
+                    {isMessage ? "Message" : isPost ? "Post" : "Account"}
                   </Chip>
                   <Chip className="capitalize">{report.reason}</Chip>
                   <Chip tone={REPORT_STATUS_TONE[report.status] || "neutral"}>
@@ -269,7 +271,7 @@ export function ReportsSection({ refreshStats, onOpenUser }) {
                     </span>
                     {isPost ? (
                       <span className="font-bold">
-                        a post
+                        {isMessage ? "a message" : "a post"}
                         {targetUser?.username
                           ? ` by @${targetUser.username}`
                           : ""}

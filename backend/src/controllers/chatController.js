@@ -20,7 +20,12 @@ export const chatController = {
     res.json({ success: true, data });
   }),
   send: asyncHandler(async (req, res) => {
-    const message = await chatService.sendMessage(req.user._id, req.params.id, req.body.text);
+    const message = await chatService.sendMessage(
+      req.user._id,
+      req.params.id,
+      req.body.text,
+      req.body.replyTo || null,
+    );
     res.status(201).json({ success: true, data: { message } });
   }),
   read: asyncHandler(async (req, res) => {

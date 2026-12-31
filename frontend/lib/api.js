@@ -199,12 +199,12 @@ export const api = {
       `/api/conversations/${encodeURIComponent(conversationId)}/messages${query ? `?${query}` : ""}`,
     );
   },
-  sendMessage: (conversationId, text) =>
+  sendMessage: (conversationId, text, replyToId) =>
     request(
       `/api/conversations/${encodeURIComponent(conversationId)}/messages`,
       {
         method: "POST",
-        body: { text },
+        body: replyToId ? { text, replyTo: replyToId } : { text },
       },
     ),
   markConversationRead: (conversationId) =>
