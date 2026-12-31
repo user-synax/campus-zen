@@ -23,6 +23,7 @@
   "menuAccent": "subtle",
   "registries": {
     "@iconiq": "https://iconiqui.com/r/{name}.json",
-    "@forgeui": "https://forgeui.in/r/{name}.json"
+    "@forgeui": "https://forgeui.in/r/{name}.json",
+    "@react-bits": "https://reactbits.dev/r/{name}.json"
   }
 }

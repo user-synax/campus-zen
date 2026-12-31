@@ -13,6 +13,7 @@ import { PushEnableBanner } from "@/components/app/PushEnableBanner";
 import { RightMinimal } from "@/components/app/RightMinimal";
 import { ThemeToggle } from "@/components/app/ThemeToggle";
 import { BrandMark, BrandWordmark } from "@/components/BrandLogo";
+import { NewYearBanner, Snowfall } from "@/components/NewYearSnow";
 import {
   formatAccountDateTime,
   isRestrictionActive,
@@ -149,6 +150,8 @@ export function AppShell({ children, requireAuth = false }) {
 
   return (
     <div className="min-h-dvh bg-[var(--cz-bg)] text-[var(--cz-text-primary)]">
+      <NewYearBanner />
+      <Snowfall />
       <OfflineBanner />
       {user && !suspended ? <PushEnableBanner /> : null}
       {/* mobile top bar: avatar (drawer) · centered logo · theme.

@@ -9,6 +9,7 @@ import { LandingFooter } from "@/components/landing/LandingFooter";
 import { LandingNav } from "@/components/landing/LandingNav";
 import { LandingRedirect } from "@/components/landing/LandingRedirect";
 import { Safety } from "@/components/landing/Safety";
+import { NewYearBanner, Snowfall } from "@/components/NewYearSnow";
 
 export const metadata = {
   description:
@@ -19,6 +20,8 @@ export default function Home() {
   return (
     <div className="cz-landing dark relative flex min-h-dvh flex-col bg-[var(--cz-bg)] text-[var(--cz-text-primary)]">
       <LandingRedirect />
+      <NewYearBanner />
+      <Snowfall />
       <LandingNav />
       <Hero />
       <main className="relative z-10 mx-auto w-full max-w-[1080px] flex-1 px-4">
