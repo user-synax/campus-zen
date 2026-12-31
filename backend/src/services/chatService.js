@@ -21,6 +21,12 @@ function publicUser(user) {
     fullName: user.fullName,
     username: user.username,
     avatarUrl: user.avatarUrl || null,
+    createdAt: user.createdAt || null,
+    followersCount: user.followersCount ?? 0,
+    isVerified: Boolean(user.isVerified),
+    isPro: Boolean(user.isPro),
+    isOwner: Boolean(user.isOwner),
+    isFoundersBestie: Boolean(user.isFoundersBestie),
   };
 }
 
@@ -34,6 +40,8 @@ function participantForViewer(otherUser) {
       fullName: "Deleted user",
       username: "deleted",
       avatarUrl: null,
+      createdAt: null,
+      followersCount: 0,
       online: false,
       deleted: true,
     };
@@ -97,7 +105,7 @@ export const chatService = {
         .sort({ lastMessageAt: -1 })
         .skip((pg - 1) * lim)
         .limit(lim)
-        .populate("participants", "fullName username avatarUrl isDeactivated isBanned")
+        .populate("participants", "fullName username avatarUrl isDeactivated isBanned createdAt followersCount isVerified isPro isOwner isFoundersBestie")
         .populate("lastMessage", "text sender createdAt deletedAt")
         .lean(),
       Conversation.countDocuments(query),
@@ -120,7 +128,9 @@ export const chatService = {
     if (String(viewerId) === String(participantId)) {
       throw new AppError("You cannot message yourself.", 400, "SELF_MESSAGE");
     }
-    const participant = await User.findById(participantId).select("fullName username avatarUrl isBanned isDeactivated");
+    const participant = await User.findById(participantId).select(
+      "fullName username avatarUrl isBanned isDeactivated createdAt followersCount isVerified isPro isOwner isFoundersBestie",
+    );
     if (!participant || participant.isBanned || participant.isDeactivated) {
       throw new AppError("This user is unavailable.", 404, "USER_NOT_FOUND");
     }
@@ -146,7 +156,7 @@ export const chatService = {
 
   async getMessages(viewerId, conversationId, { page = 1, limit = 50 } = {}) {
     const conversation = await Conversation.findOne({ _id: conversationId, participants: viewerId })
-      .populate("participants", "fullName username avatarUrl isDeactivated isBanned")
+      .populate("participants", "fullName username avatarUrl isDeactivated isBanned createdAt followersCount isVerified isPro isOwner isFoundersBestie")
       .lean();
     if (!conversation) throw new AppError("Conversation not found.", 404, "CONVERSATION_NOT_FOUND");
     const pg = Math.max(1, Number(page));

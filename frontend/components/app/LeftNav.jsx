@@ -64,7 +64,10 @@ export function LeftNav({ user, compact = false }) {
       <Link
         href="/app"
         aria-label="CampusZen home"
-        className="my-1 grid h-[50px] w-[50px] shrink-0 place-items-center rounded-full transition-opacity hover:opacity-70"
+        className={cn(
+          "my-1 grid h-[50px] w-[50px] shrink-0 place-items-center rounded-full transition-opacity hover:opacity-70",
+          compact && "mx-auto",
+        )}
       >
         <BrandMark size={30} priority />
       </Link>
@@ -125,7 +128,7 @@ export function LeftNav({ user, compact = false }) {
           aria-label="Create post"
           className={cn(
             "mt-3 flex h-[52px] shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-[var(--cz-text-primary)] text-[17px] font-extrabold text-[var(--cz-brand-contrast)] transition-opacity hover:opacity-90",
-            compact ? "w-[50px] px-0" : "px-6",
+            compact ? "mx-auto w-[50px] px-0" : "px-6",
           )}
         >
           <Plus
@@ -175,7 +178,12 @@ export function Avatar({ user, size = 40 }) {
 export function LeftUserCard({ user, compact = false }) {
   if (!user) return null;
   return (
-    <div className="flex items-center gap-3 rounded-full px-2 py-1.5 transition-colors hover:bg-[var(--cz-surface-strong)] lg:px-3">
+    <div
+      className={cn(
+        "flex items-center gap-3 rounded-full px-2 py-1.5 transition-colors hover:bg-[var(--cz-surface-strong)] lg:px-3",
+        compact && "justify-center px-0 lg:px-0",
+      )}
+    >
       <Link
         href="/app/profile"
         aria-label={`Your profile, @${user.username}`}
@@ -195,7 +203,10 @@ export function LeftUserCard({ user, compact = false }) {
       <Link
         href="/app/menu"
         aria-label="More options and settings"
-        className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full text-[var(--cz-text-primary)] transition-colors hover:bg-[var(--cz-border)]"
+        className={cn(
+          "grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full text-[var(--cz-text-primary)] transition-colors hover:bg-[var(--cz-border)]",
+          compact && "hidden",
+        )}
       >
         <Settings className="h-[18px] w-[18px]" aria-hidden />
       </Link>

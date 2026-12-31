@@ -3,6 +3,7 @@
 import {
   ArrowLeft,
   ArrowUp,
+  ChevronDown,
   Clock,
   Copy,
   Flag,
@@ -14,9 +15,11 @@ import {
   Reply,
   Search,
   Send,
+  SquarePen,
   Trash2,
   X,
 } from "lucide-react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
@@ -32,6 +35,34 @@ const MONTHS = [
   "Jan", "Feb", "Mar", "Apr", "May", "Jun",
   "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
 ];
+
+// X-style compact counts: 999 -> "999", 1700 -> "1.7K".
+function formatCount(n) {
+  const v = Number(n || 0);
+  if (v >= 1_000_000)
+    return `${(v / 1_000_000).toFixed(1).replace(/\.0$/, "")}M`;
+  if (v >= 1000) return `${(v / 1000).toFixed(1).replace(/\.0$/, "")}K`;
+  return String(v);
+}
+
+// Right-aligned recency label in the chat list: now / 5m / 2h / 3d / 2w.
+function timeAgoLabel(iso) {
+  const then = new Date(iso).getTime();
+  if (!iso || Number.isNaN(then)) return "";
+  const diff = Date.now() - then;
+  const minutes = Math.floor(diff / 60_000);
+  if (minutes < 1) return "now";
+  if (minutes < 60) return `${minutes}m`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours}h`;
+  const days = Math.floor(hours / 24);
+  if (days < 7) return `${days}d`;
+  const weeks = Math.floor(days / 7);
+  if (weeks < 5) return `${weeks}w`;
+  const months = Math.floor(days / 30);
+  if (months < 12) return `${months}mo`;
+  return `${Math.floor(days / 365)}y`;
+}
 
 // "Sent Oct 24 at 3:48 AM" — the timestamp row in the message menu.
 function sentAtLabel(iso) {
@@ -95,6 +126,10 @@ export default function MessagesPage() {
   const [search, setSearch] = useState("");
   const [searchResults, setSearchResults] = useState([]);
   const [searching, setSearching] = useState(false);
+  const [listFilter, setListFilter] = useState("all");
+  const [filterOpen, setFilterOpen] = useState(false);
+  const [suggested, setSuggested] = useState([]);
+  const [suggestedHidden, setSuggestedHidden] = useState(false);
   const [menu, setMenu] = useState(null);
   const [replyTo, setReplyTo] = useState(null);
   const [reportFor, setReportFor] = useState(null);
@@ -107,6 +142,7 @@ export default function MessagesPage() {
   const messagesCache = useRef(new Map());
   const holdRef = useRef({ timer: null, x: 0, y: 0 });
   const inputRef = useRef(null);
+  const searchInputRef = useRef(null);
 
   const applyMessages = useCallback(
     (conversationId, updater) => {
@@ -278,6 +314,20 @@ export default function MessagesPage() {
       cancelled = true;
     };
   }, [requestedUserId]);
+
+  useEffect(() => {
+    if (!user) return;
+    let cancelled = false;
+    api
+      .getSuggestions({ limit: 8 })
+      .then((response) => {
+        if (!cancelled) setSuggested(response.data?.users || []);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [user]);
 
   useEffect(() => {
     const query = search.trim();
@@ -485,6 +535,17 @@ export default function MessagesPage() {
     : String(replyTo.sender?._id || "") === String(user?._id)
       ? "yourself"
       : replyTo.sender?.fullName || replyTo.sender?.username || participantName;
+  const visibleConversations =
+    listFilter === "unread"
+      ? conversations.filter((c) => c.unreadCount > 0)
+      : conversations;
+  const suggestedVisible = suggested.filter(
+    (u) =>
+      String(u._id) !== String(user._id) &&
+      !conversations.some(
+        (c) => String(c.participant?._id) === String(u._id),
+      ),
+  );
 
   return (
     <div
@@ -495,16 +556,81 @@ export default function MessagesPage() {
       }`}
     >
       <aside
-        className={`flex min-h-0 w-full flex-1 flex-col border-b border-[var(--cz-border)] md:w-[350px] md:flex-none md:shrink-0 md:border-r md:border-b-0 ${selectedId ? "hidden md:flex" : ""}`}
+        className={`flex min-h-0 w-full flex-1 flex-col border-b border-[var(--cz-border)] md:w-[320px] md:flex-none md:shrink-0 md:border-r md:border-b-0 xl:w-[350px] ${selectedId ? "hidden md:flex" : ""}`}
       >
-        <div className="shrink-0 border-b border-[var(--cz-border)] px-4 py-4">
-          <h1 className="text-xl font-extrabold">Messages</h1>
-          <div className="relative mt-3">
+        <div className="shrink-0 border-b border-[var(--cz-border)] px-4 py-4 md:py-3">
+          <div className="relative mb-3 hidden items-center md:flex">
+            <button
+              type="button"
+              onClick={() => searchInputRef.current?.focus()}
+              aria-label="New message"
+              className="grid h-9 w-9 place-items-center rounded-full transition-colors hover:bg-[var(--cz-surface-strong)]"
+            >
+              <SquarePen className="h-5 w-5" aria-hidden />
+            </button>
+            <h1 className="absolute left-1/2 -translate-x-1/2 text-[19px] leading-[22px] font-extrabold">
+              Chat
+            </h1>
+            <div className="relative ml-auto">
+              <button
+                type="button"
+                onClick={() => setFilterOpen((value) => !value)}
+                aria-haspopup="menu"
+                aria-expanded={filterOpen}
+                className="flex items-center gap-1 rounded-full px-2 py-1 text-[15px] font-medium transition-colors hover:bg-[var(--cz-surface-strong)]"
+              >
+                {listFilter === "unread" ? "Unread" : "All"}
+                <ChevronDown className="h-4 w-4" aria-hidden />
+              </button>
+              {filterOpen ? (
+                <>
+                  <button
+                    type="button"
+                    aria-label="Close filter"
+                    onClick={() => setFilterOpen(false)}
+                    className="fixed inset-0 z-20 cursor-default bg-transparent"
+                  />
+                  <div
+                    role="menu"
+                    className="absolute top-[calc(100%+6px)] right-0 z-30 w-[170px] rounded-xl border border-[var(--cz-border)] bg-[var(--cz-elevated)] p-1 shadow-[var(--shadow-pop)]"
+                  >
+                    {[
+                      ["all", "All messages"],
+                      ["unread", "Unread"],
+                    ].map(([value, label]) => (
+                      <button
+                        key={value}
+                        type="button"
+                        role="menuitem"
+                        onClick={() => {
+                          setListFilter(value);
+                          setFilterOpen(false);
+                        }}
+                        className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-[15px] ${
+                          listFilter === value
+                            ? "font-bold"
+                            : "hover:bg-[var(--cz-surface-strong)]"
+                        }`}
+                      >
+                        {label}
+                        {listFilter === value ? (
+                          <span className="h-2 w-2 rounded-full bg-[var(--cz-accent)]" />
+                        ) : null}
+                      </button>
+                    ))}
+                  </div>
+                </>
+              ) : null}
+            </div>
+          </div>
+          <h1 className="text-xl font-extrabold md:hidden">Messages</h1>
+          <div className="relative mt-3 md:mt-0">
             <Search
               className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[var(--cz-text-secondary)]"
               aria-hidden
             />
             <Input
+              ref={searchInputRef}
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Search students to chat"
@@ -551,36 +677,102 @@ export default function MessagesPage() {
             <Loader2 className="h-5 w-5 animate-spin" />
           </div>
         ) : conversations.length ? (
-          <div className="scrollbar-none min-h-0 flex-1 overflow-y-auto">
-            {conversations.map((conversation) => (
-              <button
-                type="button"
-                key={conversation._id}
-                onClick={() => {
-                  setParticipant(conversation.participant);
-                  setSelectedId(conversation._id);
-                }}
-                className={`flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-[var(--cz-surface-strong)] ${selectedId === conversation._id ? "bg-[var(--cz-surface-strong)]" : ""}`}
-              >
-                <Avatar user={conversation.participant} />
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate font-bold">
-                    {conversation.participant?.fullName ||
-                      (conversation.participant?.username
-                        ? `@${conversation.participant.username}`
-                        : "Deleted user")}
+          <div className="scrollbar-none min-h-0 flex-1 overflow-y-auto md:px-2 md:py-2">
+            {visibleConversations.map((conversation) => {
+              const isOwnLast =
+                conversation.lastMessage?.sender &&
+                String(conversation.lastMessage.sender) === String(user._id);
+              return (
+                <button
+                  type="button"
+                  key={conversation._id}
+                  onClick={() => {
+                    setParticipant(conversation.participant);
+                    setSelectedId(conversation._id);
+                  }}
+                  className={`flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-[var(--cz-surface-strong)] md:rounded-2xl md:px-2 ${
+                    selectedId === conversation._id
+                      ? "bg-[var(--cz-surface-strong)]"
+                      : ""
+                  }`}
+                >
+                  <Avatar user={conversation.participant} />
+                  <span className="min-w-0 flex-1">
+                    <span className="flex items-center gap-1">
+                      <span className="min-w-0 truncate font-bold">
+                        {conversation.participant?.fullName ||
+                          (conversation.participant?.username
+                            ? `@${conversation.participant.username}`
+                            : "Deleted user")}
+                      </span>
+                      <UserBadge user={conversation.participant} size="sm" />
+                    </span>
+                    <span className="block truncate text-sm text-[var(--cz-text-secondary)]">
+                      {isOwnLast ? "You: " : ""}
+                      {conversation.lastMessage?.text ||
+                        "Start a conversation"}
+                    </span>
                   </span>
-                  <span className="block truncate text-sm text-[var(--cz-text-secondary)]">
-                    {conversation.lastMessage?.text || "Start a conversation"}
+                  <span className="flex shrink-0 flex-col items-end gap-1 self-start pt-1">
+                    {conversation.lastMessageAt ? (
+                      <span className="text-[12px] leading-[14px] text-[var(--cz-text-secondary)]">
+                        {timeAgoLabel(conversation.lastMessageAt)}
+                      </span>
+                    ) : null}
+                    {conversation.unreadCount > 0 ? (
+                      <span className="rounded-full bg-[var(--cz-accent)] px-2 py-0.5 text-xs font-bold text-white">
+                        {conversation.unreadCount}
+                      </span>
+                    ) : null}
                   </span>
-                </span>
-                {conversation.unreadCount > 0 ? (
-                  <span className="rounded-full bg-[var(--cz-accent)] px-2 py-0.5 text-xs font-bold text-white">
-                    {conversation.unreadCount}
-                  </span>
-                ) : null}
-              </button>
-            ))}
+                </button>
+              );
+            })}
+            {visibleConversations.length === 0 ? (
+              <p className="px-4 py-6 text-center text-sm text-[var(--cz-text-secondary)]">
+                No unread conversations.
+              </p>
+            ) : null}
+            {!suggestedHidden && suggestedVisible.length ? (
+              <div className="hidden md:block">
+                <div className="flex items-center justify-between px-4 pt-4 pb-1">
+                  <h2 className="text-[15px] font-extrabold">Suggested</h2>
+                  <button
+                    type="button"
+                    onClick={() => setSuggestedHidden(true)}
+                    className="text-[13px] text-[var(--cz-text-secondary)] hover:underline"
+                  >
+                    Snooze
+                  </button>
+                </div>
+                {suggestedVisible.map((u) => (
+                  <div
+                    key={u._id}
+                    className="flex items-center gap-3 rounded-2xl px-4 py-2.5 hover:bg-[var(--cz-surface-strong)]"
+                  >
+                    <Avatar user={u} />
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-center gap-1">
+                        <span className="min-w-0 truncate font-bold">
+                          {u.fullName || u.username}
+                        </span>
+                        <UserBadge user={u} size="sm" />
+                      </span>
+                      <span className="block truncate text-sm text-[var(--cz-text-secondary)]">
+                        {u.suggestReason || "Suggested for you"}
+                      </span>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => openParticipant(u)}
+                      className="shrink-0 rounded-full bg-[var(--cz-surface-strong)] px-4 py-1.5 text-[14px] font-bold transition-colors hover:bg-[var(--cz-border)]"
+                    >
+                      Chat
+                    </button>
+                  </div>
+                ))}
+              </div>
+            ) : null}
           </div>
         ) : (
           <div className="p-8 text-center text-sm text-[var(--cz-text-secondary)]">
@@ -608,7 +800,7 @@ export default function MessagesPage() {
                 >
                   <ArrowLeft className="h-5 w-5" aria-hidden />
                 </button>
-                <div className="absolute inset-x-0 top-2.5 flex flex-col items-center">
+                <div className="pointer-events-none absolute inset-x-0 top-2.5 flex flex-col items-center">
                   <Avatar user={participant} size={44} />
                   <p className="mt-1 flex max-w-[220px] items-center gap-1 text-[15px] leading-[18px] font-bold">
                     <span className="truncate">{participantName}</span>
@@ -623,7 +815,10 @@ export default function MessagesPage() {
               <div className="hidden items-center gap-3 px-4 py-3 md:flex">
                 <Avatar user={participant} size={38} />
                 <div>
-                  <p className="font-bold">{participantName}</p>
+                  <p className="flex items-center gap-1 font-bold">
+                    {participantName}
+                    <UserBadge user={participant} size="sm" />
+                  </p>
                   <p className="text-sm text-[var(--cz-text-secondary)]">
                     {participantStatus}
                   </p>
@@ -631,7 +826,32 @@ export default function MessagesPage() {
               </div>
             </header>
             <div className="scrollbar-none min-h-0 flex-1 space-y-2 overflow-x-hidden overflow-y-auto px-4 pt-[112px] pb-5 md:py-5">
-              {messages.map((message) => {
+              {participant.createdAt &&
+              !participant.deleted &&
+              !participant.unavailable ? (
+                <div className="hidden flex-col items-center gap-0.5 pb-3 text-center md:flex">
+                  <p className="text-[13px] leading-[16px] text-[var(--cz-text-secondary)]">
+                    Joined{" "}
+                    {new Date(participant.createdAt).toLocaleDateString(
+                      "en-US",
+                      { month: "long", year: "numeric" },
+                    )}
+                  </p>
+                  <p className="text-[13px] leading-[16px] text-[var(--cz-text-secondary)]">
+                    <span className="font-bold text-[var(--cz-text-primary)]">
+                      {formatCount(participant.followersCount)}
+                    </span>{" "}
+                    Followers
+                  </p>
+                  <Link
+                    href={`/u/${participant.username}`}
+                    className="mt-2 rounded-full bg-[var(--cz-surface-strong)] px-4 py-1.5 text-[14px] leading-[18px] font-bold transition-colors hover:bg-[var(--cz-border)]"
+                  >
+                    View Profile
+                  </Link>
+                </div>
+              ) : null}
+              {messages.map((message, idx) => {
                 const quote = message.replyTo;
                 const quoteLabel = !quote?.sender
                   ? "Message"
@@ -655,11 +875,29 @@ export default function MessagesPage() {
                     <MoreHorizontal className="h-[18px] w-[18px]" aria-hidden />
                   </button>
                 );
+                const dayKey = message.createdAt
+                  ? new Date(message.createdAt).toDateString()
+                  : "";
+                const prevMessage = messages[idx - 1];
+                const prevDayKey = prevMessage?.createdAt
+                  ? new Date(prevMessage.createdAt).toDateString()
+                  : null;
+                const showDaySeparator = Boolean(
+                  dayKey && dayKey !== prevDayKey,
+                );
+                const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
                 return (
-                  <div
-                    key={message._id}
-                    className={`group flex items-center gap-1 ${message.isOwn ? "justify-end" : "justify-start"}`}
-                  >
+                  <div key={message._id} className="flex flex-col gap-2">
+                    {showDaySeparator ? (
+                      <p className="pt-2 text-center text-[13px] leading-[16px] text-[var(--cz-text-secondary)]">
+                        {
+                          weekdays[new Date(message.createdAt).getDay()]
+                        }, {sentAtLabel(message.createdAt)}
+                      </p>
+                    ) : null}
+                    <div
+                      className={`group flex items-center gap-1 ${message.isOwn ? "justify-end" : "justify-start"}`}
+                    >
                     {message.isOwn && !message.deletedAt ? dotsButton : null}
                     {/* biome-ignore lint/a11y/noStaticElementInteractions: long-press opens the message menu; the three-dots button is the keyboard path */}
                     <div
@@ -694,6 +932,7 @@ export default function MessagesPage() {
                       {message.text}
                     </div>
                     {!message.isOwn && !message.deletedAt ? dotsButton : null}
+                    </div>
                   </div>
                 );
               })}

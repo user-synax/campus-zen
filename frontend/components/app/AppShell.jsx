@@ -216,14 +216,18 @@ export function AppShell({ children, requireAuth = false }) {
       <div
         className={cn(
           "mx-auto grid w-full max-w-[1300px]",
-          "md:grid-cols-[240px_minmax(0,1fr)]",
+          isMessages
+            ? "md:grid-cols-[72px_minmax(0,1fr)]"
+            : "md:grid-cols-[240px_minmax(0,1fr)]",
           hideRightRail
-            ? "xl:grid-cols-[240px_minmax(0,1fr)]"
+            ? isMessages
+              ? "xl:grid-cols-[72px_minmax(0,1fr)]"
+              : "xl:grid-cols-[240px_minmax(0,1fr)]"
             : "xl:grid-cols-[260px_minmax(0,660px)_380px]",
         )}
       >
         <aside className="sticky top-0 hidden h-[100dvh] min-h-0 flex-col border-r border-[var(--cz-border)] md:flex">
-          <LeftNav user={user} />
+          <LeftNav user={user} compact={isMessages} />
         </aside>
 
         <main
