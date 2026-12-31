@@ -1,11 +1,38 @@
 /* CampusZen service worker — served at /sw.js (public/sw.js).
  * Must stay dependency-free and version-agnostic: no Next.js imports.
  * 1. Web Push handling for closed tabs (OS-level notifications).
- * 2. 60-minute runtime cache for cross-origin post images/avatars via the
+ * 2. Offline fallback for page navigations: an installed PWA shows
+ *    /offline.html when the network is down.
+ * 3. 60-minute runtime cache for cross-origin post images/avatars via the
  *    Cache API — repeat views skip the CDN round-trip entirely, which matters
  *    on the free-tier backend setup. Videos, API and same-origin requests are
  *    never intercepted.
  */
+
+// ─── Offline shell ──────────────────────────────────────────────────────────
+
+const SHELL_CACHE = "cz-shell-v1";
+const OFFLINE_URL = "/offline.html";
+const OFFLINE_ASSETS = [OFFLINE_URL, "/icons/icon-192.png"];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    (async () => {
+      try {
+        const cache = await caches.open(SHELL_CACHE);
+        await Promise.all(
+          OFFLINE_ASSETS.map(async (url) => {
+            try {
+              const res = await fetch(new Request(url, { cache: "reload" }));
+              if (res.ok) await cache.put(url, res);
+            } catch {}
+          }),
+        );
+      } catch {}
+      await self.skipWaiting();
+    })(),
+  );
+});
 
 // ─── Push ─────────────────────────────────────────────────────────────────────
 
@@ -92,13 +119,20 @@ const MEDIA_HOST_RE =
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     (async () => {
-      // drop older media cache versions on update
+      // drop older media and shell cache versions on update
       const names = await caches.keys();
       await Promise.all(
         names
-          .filter((n) => n.startsWith("cz-media-") && n !== MEDIA_CACHE)
+          .filter(
+            (n) =>
+              (n.startsWith("cz-media-") && n !== MEDIA_CACHE) ||
+              (n.startsWith("cz-shell-") && n !== SHELL_CACHE),
+          )
           .map((n) => caches.delete(n)),
       );
+      try {
+        await self.clients.claim();
+      } catch {}
     })(),
   );
 });
@@ -106,20 +140,43 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
-  // <img> resources only — avatars + post media. Fetch/XHR/audio/video and
-  // navigation pass through untouched.
-  if (req.destination !== "image") return;
   let url;
   try {
     url = new URL(req.url);
   } catch {
     return;
   }
+  // Page loads: always network first so the app stays fresh; only when the
+  // network is down (offline) show the cached offline page.
+  if (req.mode === "navigate") {
+    if (url.origin !== self.location.origin) return;
+    event.respondWith(handleNavigate(req));
+    return;
+  }
+  // <img> resources only — avatars + post media. Fetch/XHR/audio/video and
+  // same-origin requests pass through untouched.
+  if (req.destination !== "image") return;
   if (url.protocol !== "https:") return;
   if (url.origin === self.location.origin) return; // Next.js owns same-origin caching
   if (!MEDIA_HOST_RE.test(url.hostname)) return;
   event.respondWith(serveMedia(req));
 });
+
+async function handleNavigate(req) {
+  try {
+    return await fetch(req);
+  } catch {
+    try {
+      const cache = await caches.open(SHELL_CACHE);
+      const offline = await cache.match(OFFLINE_URL);
+      if (offline) return offline;
+    } catch {}
+    return new Response("You are offline.", {
+      status: 503,
+      headers: { "content-type": "text/plain; charset=utf-8" },
+    });
+  }
+}
 
 function tsKeyFor(href) {
   return MEDIA_TS_HOST + encodeURIComponent(href);

@@ -11,7 +11,10 @@ export function PushRegistrar() {
   useEffect(() => {
     if (!("serviceWorker" in navigator)) return;
     // Skip re-register churn in dev; SW still works in prod builds.
-    navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {});
+    navigator.serviceWorker
+      .register("/sw.js", { scope: "/", updateViaCache: "none" })
+      .then((reg) => reg.update())
+      .catch(() => {});
     // Handle push-click navigation fallback via postMessage.
     const onMessage = (event) => {
       if (event.data?.type === "PUSH_NAVIGATE" && event.data?.url) {

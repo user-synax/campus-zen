@@ -37,9 +37,13 @@ export const metadata = {
     canonical: "/",
   },
   icons: {
-    icon: [{ url: "/campusZen.png", type: "image/svg+xml" }],
-    shortcut: "/campusZen.png",
-    apple: [{ url: "/campusZen.png", type: "image/svg+xml" }],
+    icon: [
+      { url: "/icons/icon-192.png", type: "image/png", sizes: "192x192" },
+      { url: "/icons/icon-512.png", type: "image/png", sizes: "512x512" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    shortcut: [{ url: "/icons/icon-192.png", type: "image/png", sizes: "192x192" }],
+    apple: [{ url: "/icons/apple-touch-icon.png", type: "image/png", sizes: "180x180" }],
   },
   manifest: "/manifest.webmanifest",
   openGraph: {
@@ -106,7 +110,7 @@ const orgJsonLd = {
 // the client runtime, which painted one theme and flipped to the other on
 // refresh. suppressHydrationWarning on <html> covers the attributes React
 // would otherwise flag the script as having changed.
-const appearanceBootstrapScript = `(function(){try{var c=document.cookie;var d=document.documentElement;if(/(?:^|;\\s*)${THEME_COOKIE}=dark(?:;|$)/.test(c))d.classList.add("dark");var a=c.match(/(?:^|;\\s*)${ACCENT_COOKIE}=([a-z]+)(?:;|$)/);if(a&&a[1]!=="blue")d.setAttribute("data-cz-accent",a[1]);if(/(?:^|;\\s*)${MOTION_COOKIE}=reduced(?:;|$)/.test(c))d.setAttribute("data-cz-motion","reduced")}catch(e){}})()`;
+const appearanceBootstrapScript = `(function(){try{var c=document.cookie;var d=document.documentElement;var dark=/(?:^|;\\s*)${THEME_COOKIE}=dark(?:;|$)/.test(c);if(dark)d.classList.add("dark");var m=d.querySelectorAll('meta[name="theme-color"]');for(var i=0;i<m.length;i++)m[i].setAttribute("content",dark?"#000000":"#ffffff");var a=c.match(/(?:^|;\\s*)${ACCENT_COOKIE}=([a-z]+)(?:;|$)/);if(a&&a[1]!=="blue")d.setAttribute("data-cz-accent",a[1]);if(/(?:^|;\\s*)${MOTION_COOKIE}=reduced(?:;|$)/.test(c))d.setAttribute("data-cz-motion","reduced")}catch(e){}})()`;
 
 export default function RootLayout({ children }) {
   return (
