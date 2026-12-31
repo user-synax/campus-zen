@@ -210,17 +210,22 @@ export const chatService = {
     const conversation = await Conversation.findOne({ _id: conversationId, participants: viewerId });
     if (!conversation) throw new AppError("Conversation not found.", 404, "CONVERSATION_NOT_FOUND");
     const recipientId = conversation.participants.find((id) => String(id) !== String(viewerId));
-    await blockService.assertNoBlock(viewerId, recipientId, "You can't message this account.");
-    const recipient = await User.findById(recipientId).select("_id isBanned isDeactivated");
+    // Independent checks run together — every sequential round-trip here
+    // is delivery latency for the recipient.
+    const [, recipient, replyParent] = await Promise.all([
+      blockService.assertNoBlock(viewerId, recipientId, "You can't message this account."),
+      User.findById(recipientId).select("_id isBanned isDeactivated"),
+      replyToId
+        ? Message.findOne({ _id: replyToId, conversation: conversationId })
+            .select("text sender deletedAt")
+            .lean()
+        : null,
+    ]);
     if (!recipient || recipient.isBanned || recipient.isDeactivated) {
       throw new AppError("This user is unavailable.", 404, "USER_NOT_FOUND");
     }
-    let replyParent = null;
-    if (replyToId) {
-      replyParent = await Message.findOne({ _id: replyToId, conversation: conversationId })
-        .select("text sender deletedAt")
-        .lean();
-      if (!replyParent) throw new AppError("Message to reply to not found.", 404, "REPLY_NOT_FOUND");
+    if (replyToId && !replyParent) {
+      throw new AppError("Message to reply to not found.", 404, "REPLY_NOT_FOUND");
     }
     const message = await Message.create({
       conversation: conversationId,
@@ -229,11 +234,6 @@ export const chatService = {
       text: String(text).trim(),
       replyTo: replyParent?._id || null,
     });
-    conversation.lastMessage = message._id;
-    conversation.lastMessageAt = message.createdAt;
-    const unreadKey = String(recipientId);
-    conversation.unreadCounts.set(unreadKey, Number(conversation.unreadCounts.get(unreadKey) || 0) + 1);
-    await conversation.save();
     const replyTo = replyParent
       ? {
           _id: replyParent._id,
@@ -251,7 +251,14 @@ export const chatService = {
       replyTo,
       createdAt: message.createdAt,
     };
+    // Push before the conversation bookkeeping save: the recipient sees
+    // the message one round-trip earlier.
     pushChatMessage(recipientId, payload);
+    conversation.lastMessage = message._id;
+    conversation.lastMessageAt = message.createdAt;
+    const unreadKey = String(recipientId);
+    conversation.unreadCounts.set(unreadKey, Number(conversation.unreadCounts.get(unreadKey) || 0) + 1);
+    await conversation.save();
     return { ...payload, isOwn: true };
   },
 

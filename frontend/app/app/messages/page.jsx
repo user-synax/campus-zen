@@ -144,16 +144,18 @@ export default function MessagesPage() {
   const inputRef = useRef(null);
   const searchInputRef = useRef(null);
 
-  const applyMessages = useCallback(
-    (conversationId, updater) => {
-      const key = String(conversationId);
-      const next = updater(messagesCache.current.get(key) || []);
-      messagesCache.current.set(key, next);
-      if (key === String(selectedId)) setMessages(next);
-      return next;
-    },
-    [selectedId],
-  );
+  const selectedIdRef = useRef(null);
+  useEffect(() => {
+    selectedIdRef.current = selectedId;
+  }, [selectedId]);
+
+  const applyMessages = useCallback((conversationId, updater) => {
+    const key = String(conversationId);
+    const next = updater(messagesCache.current.get(key) || []);
+    messagesCache.current.set(key, next);
+    if (key === String(selectedIdRef.current)) setMessages(next);
+    return next;
+  }, []);
 
   const closeMenu = useCallback(() => setMenu(null), []);
 
@@ -492,15 +494,47 @@ export default function MessagesPage() {
     event.preventDefault();
     const text = draft.trim();
     if (!text || !selectedId || sending) return;
+    const convId = selectedId;
+    const replySnapshot = replyTo;
+    const tempId = `tmp-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    // Optimistic: show the message instantly, swap in the server copy
+    // when it lands, roll back (and restore the draft) on failure.
+    const optimistic = {
+      _id: tempId,
+      conversationId: convId,
+      text,
+      sender: {
+        _id: user._id,
+        fullName: user.fullName,
+        username: user.username,
+        avatarUrl: user.avatarUrl || null,
+      },
+      isOwn: true,
+      replyTo: replySnapshot
+        ? {
+            _id: replySnapshot._id,
+            text: replySnapshot.text,
+            deletedAt: replySnapshot.deletedAt || null,
+            sender: replySnapshot.sender,
+          }
+        : null,
+      createdAt: new Date().toISOString(),
+      pending: true,
+    };
     setSending(true);
+    applyMessages(convId, (rows) => [...rows, optimistic]);
+    setDraft("");
+    setReplyTo(null);
     try {
-      const response = await api.sendMessage(selectedId, text, replyTo?._id);
+      const response = await api.sendMessage(convId, text, replySnapshot?._id);
       const message = response.data?.message;
       if (message) {
-        applyMessages(selectedId, (rows) => [...rows, message]);
+        applyMessages(convId, (rows) =>
+          rows.map((row) => (row._id === tempId ? message : row)),
+        );
         setConversations((rows) =>
           rows.map((row) =>
-            row._id === selectedId
+            String(row._id) === String(convId)
               ? {
                   ...row,
                   lastMessage: message,
@@ -510,9 +544,14 @@ export default function MessagesPage() {
           ),
         );
       }
-      setDraft("");
-      setReplyTo(null);
-      await api.setConversationTyping(selectedId, false).catch(() => {});
+      api.setConversationTyping(convId, false).catch(() => {});
+    } catch {
+      applyMessages(convId, (rows) =>
+        rows.filter((row) => row._id !== tempId),
+      );
+      setDraft(text);
+      setReplyTo(replySnapshot);
+      toast.error("Couldn't send message");
     } finally {
       setSending(false);
     }
@@ -913,7 +952,7 @@ export default function MessagesPage() {
                       }}
                       className={`relative max-w-[75%] whitespace-pre-wrap break-words rounded-2xl px-3 py-2 text-[15px] select-none [-webkit-touch-callout:none] transition-transform duration-150 ${
                         pressedId === message._id ? "scale-[0.95]" : "scale-100"
-                      } ${message.isOwn ? "bg-[var(--cz-accent)] text-white" : "bg-[var(--cz-surface-strong)]"}`}
+                      } ${message.pending ? "opacity-70" : ""} ${message.isOwn ? "bg-[var(--cz-accent)] text-white" : "bg-[var(--cz-surface-strong)]"}`}
                     >
                       {quote ? (
                         <div className="mb-1.5 min-w-0 rounded-lg bg-[color-mix(in_srgb,var(--cz-bg)_16%,transparent)] px-2 py-1.5">
