@@ -5,6 +5,8 @@ import { PushRegistrar } from "@/components/app/PushRegistrar";
 import { ConsentAwareAnalytics } from "@/components/ConsentAwareAnalytics";
 import { QueryProvider } from "@/components/providers/query-provider";
 import { CzToaster } from "@/components/ui/sonner";
+import { ACCENT_COOKIE } from "@/lib/accent";
+import { MOTION_COOKIE } from "@/lib/motion";
 import { THEME_COOKIE } from "@/lib/theme";
 
 // TwitterChirp is proprietary — Inter is the documented substitute.
@@ -98,12 +100,13 @@ const orgJsonLd = {
 // later). Moving the read here restores static rendering: sidebar links get
 // prefetched in the viewport and swaps happen with zero roundtrip.
 //
-// The script runs synchronously during HTML parse, i.e. before first paint,
-// so the very first paint is still already in the right theme — same
-// guarantee as the server-side class, with no flash and no hydration cost.
-// suppressHydrationWarning on <html> covers the attribute React would
-// otherwise flag the script as having changed.
-const themeBootstrapScript = `(function(){try{if(/(?:^|;\\s*)${THEME_COOKIE}=dark(?:;|$)/.test(document.cookie))document.documentElement.classList.add("dark")}catch(e){}})()`;
+// A plain inline <script> (not next/script) runs synchronously during HTML
+// parse, so the first paint already has the right appearance — theme, accent
+// color and motion. next/script's beforeInteractive queued inline code behind
+// the client runtime, which painted one theme and flipped to the other on
+// refresh. suppressHydrationWarning on <html> covers the attributes React
+// would otherwise flag the script as having changed.
+const appearanceBootstrapScript = `(function(){try{var c=document.cookie;var d=document.documentElement;if(/(?:^|;\\s*)${THEME_COOKIE}=dark(?:;|$)/.test(c))d.classList.add("dark");var a=c.match(/(?:^|;\\s*)${ACCENT_COOKIE}=([a-z]+)(?:;|$)/);if(a&&a[1]!=="blue")d.setAttribute("data-cz-accent",a[1]);if(/(?:^|;\\s*)${MOTION_COOKIE}=reduced(?:;|$)/.test(c))d.setAttribute("data-cz-motion","reduced")}catch(e){}})()`;
 
 export default function RootLayout({ children }) {
   return (
@@ -113,11 +116,9 @@ export default function RootLayout({ children }) {
       className={`${inter.variable} h-full antialiased`}
     >
       <body className="min-h-dvh flex flex-col">
-        <Script
-          id="theme-bootstrap"
-          strategy="beforeInteractive"
-          // biome-ignore lint/security/noDangerouslySetInnerHtml: trusted constant, theme bootstrap
-          dangerouslySetInnerHTML={{ __html: themeBootstrapScript }}
+        <script
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: trusted constant, appearance bootstrap
+          dangerouslySetInnerHTML={{ __html: appearanceBootstrapScript }}
         />
         <Script
           id="organization-jsonld"

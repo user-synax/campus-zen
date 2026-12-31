@@ -22,12 +22,18 @@ import { DevicesSettings } from "@/components/app/DevicesSettings";
 import { FollowRequests } from "@/components/app/FollowRequests";
 import { PageHeader } from "@/components/app/PageHeader";
 import { PrivacySettings } from "@/components/app/PrivacySettings";
-import { ProfileStyle } from "@/components/app/ProfileStyle";
 import { PushSettings } from "@/components/app/PushSettings";
 import { SafetyReports } from "@/components/app/SafetyReports";
 import { UserBadge } from "@/components/ui/verified-badge";
+import {
+  ACCENT_COLORS,
+  applyAccent,
+  persistAccent,
+  readAccent,
+} from "@/lib/accent";
 import { api } from "@/lib/api";
 import { useBlocks, useMe } from "@/lib/hooks/queries";
+import { applyMotion, persistMotion, readMotion } from "@/lib/motion";
 import { applyTheme, persistTheme, readTheme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 import { SECTIONS } from "../sections";
@@ -112,7 +118,7 @@ function SectionBody({ id, user }) {
     case "account":
       return <AccountSection user={user} />;
     case "appearance":
-      return <AppearanceSection user={user} />;
+      return <AppearanceSection />;
     case "notifications":
       return <PushSettings />;
     case "content":
@@ -252,17 +258,34 @@ function AccountSection({ user }) {
   );
 }
 
-function AppearanceSection({ user }) {
+function AppearanceSection() {
   const [theme, setTheme] = useState("light");
+  const [accent, setAccent] = useState("blue");
+  const [motion, setMotion] = useState("full");
 
   useEffect(() => {
     setTheme(readTheme());
+    setAccent(readAccent());
+    setMotion(readMotion());
   }, []);
 
   const setThemeAndApply = (next) => {
     setTheme(next);
     applyTheme(next);
     persistTheme(next);
+  };
+
+  const setAccentAndApply = (next) => {
+    setAccent(next);
+    applyAccent(next);
+    persistAccent(next);
+  };
+
+  const toggleMotion = () => {
+    const next = motion === "reduced" ? "full" : "reduced";
+    setMotion(next);
+    applyMotion(next);
+    persistMotion(next);
   };
 
   return (
@@ -294,7 +317,70 @@ function AppearanceSection({ user }) {
         })}
       </div>
 
-      <ProfileStyle user={user} />
+      <section aria-label="Color" className={`${card} px-4 py-4`}>
+        <p className="text-[13px] leading-[18px] font-bold text-[var(--cz-text-secondary)]">
+          Color
+        </p>
+        <p className="mt-0.5 text-[13px] leading-[18px] text-[var(--cz-text-secondary)]">
+          Primary color for buttons, links and highlights.
+        </p>
+        <div className="mt-3.5 flex flex-wrap items-center gap-3.5">
+          {ACCENT_COLORS.map((item) => {
+            const on = accent === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                title={item.label}
+                aria-label={item.label}
+                aria-pressed={on}
+                onClick={() => setAccentAndApply(item.id)}
+                className="h-8 w-8 cursor-pointer rounded-full transition-transform duration-150 ease-[var(--ease-smooth-out)] hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cz-text-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--cz-bg)]"
+                style={{
+                  backgroundColor: item.swatch,
+                  boxShadow: on
+                    ? `0 0 0 2px var(--cz-bg), 0 0 0 4px ${item.swatch}`
+                    : undefined,
+                }}
+              />
+            );
+          })}
+        </div>
+      </section>
+
+      <section
+        aria-label="Reduce motion"
+        className={`${card} flex items-center justify-between gap-3 px-4 py-4`}
+      >
+        <div className="min-w-0">
+          <p className="text-[15px] leading-[20px] font-bold">
+            Reduce motion
+          </p>
+          <p className="mt-0.5 text-[13px] leading-[18px] text-[var(--cz-text-secondary)]">
+            Turn off animations and sliding effects.
+          </p>
+        </div>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={motion === "reduced"}
+          aria-label="Reduce motion"
+          onClick={toggleMotion}
+          className={cn(
+            "relative h-[28px] w-[48px] shrink-0 cursor-pointer rounded-full transition-colors",
+            motion === "reduced"
+              ? "bg-[var(--cz-accent)]"
+              : "bg-[var(--cz-border-strong)]",
+          )}
+        >
+          <span
+            className={cn(
+              "absolute top-[3px] h-[22px] w-[22px] rounded-full bg-white transition-all",
+              motion === "reduced" ? "left-[23px]" : "left-[3px]",
+            )}
+          />
+        </button>
+      </section>
     </>
   );
 }

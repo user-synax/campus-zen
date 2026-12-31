@@ -32,9 +32,9 @@ export const SECTIONS = [
   {
     id: "appearance",
     title: "Appearance",
-    sub: "App theme and profile style",
+    sub: "Theme, color and motion",
     keywords:
-      "theme dark light mode color colour display accent profile banner handle style pro cosmetic",
+      "theme dark light mode color colour accent primary blue yellow pink purple orange green highlight reduce motion animation display",
     Icon: Palette,
   },
   {

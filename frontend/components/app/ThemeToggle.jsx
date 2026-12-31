@@ -13,10 +13,11 @@ import { cn } from "@/lib/utils";
  */
 export function ThemeToggle({ className }) {
   const [theme, setTheme] = useState(null);
-  const [mounted, setMounted] = useState(false);
 
+  // Sync once on mount so the icon matches the theme the bootstrap script
+  // already stamped (it starts dark, not light).
   useEffect(() => {
-    setMounted(true);
+    setTheme(readTheme());
   }, []);
 
   const toggle = () => {
@@ -26,7 +27,7 @@ export function ThemeToggle({ className }) {
     persistTheme(next);
   };
 
-  const isDark = mounted && readTheme() === "dark";
+  const isDark = theme === "dark";
 
   return (
     <button
@@ -40,7 +41,7 @@ export function ThemeToggle({ className }) {
     >
       <span
         className="t-icon-swap"
-        data-state={theme === null ? "a" : theme === "dark" ? "b" : "a"}
+        data-state={theme === "dark" ? "b" : "a"}
       >
         <Sun className="t-icon h-[24px] w-[24px]" data-icon="a" aria-hidden />
         <Moon className="t-icon h-[24px] w-[24px]" data-icon="b" aria-hidden />

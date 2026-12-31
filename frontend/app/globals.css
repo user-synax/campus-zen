@@ -422,6 +422,84 @@
   --sidebar-border: #2f3336;
 }
 
+/* ── Accent choices ──────────────────────────────────────────
+   Set by Appearance > Color through `data-cz-accent` on <html>. Blue is
+   the default from :root, so only the other five hues are listed here.
+   The attribute selector outranks `.dark`, so the soft tints follow the
+   chosen hue in both themes while surfaces stay unchanged. */
+:root[data-cz-accent="yellow"] {
+  --cz-accent: #ffd400;
+  --cz-accent-hover: color-mix(in srgb, #ffd400 86%, #000000);
+  --cz-accent-press: color-mix(in srgb, #ffd400 74%, #000000);
+  --cz-accent-soft: color-mix(in srgb, #ffd400 12%, transparent);
+  --cz-accent-softer: color-mix(in srgb, #ffd400 6%, transparent);
+  --cz-border-focus: #ffd400;
+  --primary: #ffd400;
+  --ring: #ffd400;
+  --sidebar-primary: #ffd400;
+  --sidebar-ring: #ffd400;
+}
+:root[data-cz-accent="pink"] {
+  --cz-accent: #f91880;
+  --cz-accent-hover: color-mix(in srgb, #f91880 86%, #000000);
+  --cz-accent-press: color-mix(in srgb, #f91880 74%, #000000);
+  --cz-accent-soft: color-mix(in srgb, #f91880 12%, transparent);
+  --cz-accent-softer: color-mix(in srgb, #f91880 6%, transparent);
+  --cz-border-focus: #f91880;
+  --primary: #f91880;
+  --ring: #f91880;
+  --sidebar-primary: #f91880;
+  --sidebar-ring: #f91880;
+}
+:root[data-cz-accent="purple"] {
+  --cz-accent: #7856ff;
+  --cz-accent-hover: color-mix(in srgb, #7856ff 86%, #000000);
+  --cz-accent-press: color-mix(in srgb, #7856ff 74%, #000000);
+  --cz-accent-soft: color-mix(in srgb, #7856ff 12%, transparent);
+  --cz-accent-softer: color-mix(in srgb, #7856ff 6%, transparent);
+  --cz-border-focus: #7856ff;
+  --primary: #7856ff;
+  --ring: #7856ff;
+  --sidebar-primary: #7856ff;
+  --sidebar-ring: #7856ff;
+}
+:root[data-cz-accent="orange"] {
+  --cz-accent: #ff7a1a;
+  --cz-accent-hover: color-mix(in srgb, #ff7a1a 86%, #000000);
+  --cz-accent-press: color-mix(in srgb, #ff7a1a 74%, #000000);
+  --cz-accent-soft: color-mix(in srgb, #ff7a1a 12%, transparent);
+  --cz-accent-softer: color-mix(in srgb, #ff7a1a 6%, transparent);
+  --cz-border-focus: #ff7a1a;
+  --primary: #ff7a1a;
+  --ring: #ff7a1a;
+  --sidebar-primary: #ff7a1a;
+  --sidebar-ring: #ff7a1a;
+}
+:root[data-cz-accent="green"] {
+  --cz-accent: #00ba7c;
+  --cz-accent-hover: color-mix(in srgb, #00ba7c 86%, #000000);
+  --cz-accent-press: color-mix(in srgb, #00ba7c 74%, #000000);
+  --cz-accent-soft: color-mix(in srgb, #00ba7c 12%, transparent);
+  --cz-accent-softer: color-mix(in srgb, #00ba7c 6%, transparent);
+  --cz-border-focus: #00ba7c;
+  --primary: #00ba7c;
+  --ring: #00ba7c;
+  --sidebar-primary: #00ba7c;
+  --sidebar-ring: #00ba7c;
+}
+
+/* Appearance > Reduce motion: shorten every animation and transition. */
+:root[data-cz-motion="reduced"] *,
+:root[data-cz-motion="reduced"] *::before,
+:root[data-cz-motion="reduced"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  animation-delay: 0ms !important;
+  transition-duration: 0.001ms !important;
+  transition-delay: 0ms !important;
+  scroll-behavior: auto !important;
+}
+
 /* ── Base ────────────────────────────────────────────────── */
 * {
   font-variant-ligatures: common-ligatures;
@@ -985,19 +1063,18 @@ body {
 }
 
 /* ── Right rail cards ──────────────────────────────────────
-   Shaded sections in the desktop rail: a soft vertical shade
-   (lighter at the top, settling to the surface below) plus a
-   whisper of drop shadow, so the cards read as raised panels
-   instead of flat color blocks on the page. */
+   Shaded sections in the desktop rail: a barely-there vertical shade
+   plus a whisper of drop shadow, so the cards read as quiet panels
+   defined by their hairline border, not as bright blocks. */
 .cz-rail-card {
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--cz-surface-strong) 90%, var(--cz-text-primary) 10%) 0%,
-    color-mix(in srgb, var(--cz-surface-strong) 96%, var(--cz-text-primary) 4%) 100%
+    color-mix(in srgb, var(--cz-surface-strong) 97%, var(--cz-text-primary) 3%) 0%,
+    color-mix(in srgb, var(--cz-surface-strong) 99%, var(--cz-text-primary) 1%) 100%
   );
   box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    0 1px 2px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
 }
 
 /* ── Transitions: menu / popover ─────────────────────────
