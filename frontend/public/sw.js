@@ -52,7 +52,7 @@ self.addEventListener("push", (event) => {
   const options = {
     body: data.body || "You have a new notification",
     icon: data.icon || "/campusZen.png",
-    badge: data.badge || "/icon.svg",
+    badge: data.badge || "/icons/icon-192.png",
     tag: data.tag || "campuszen",
     data: {
       url: data.url || "/app/notifications",
